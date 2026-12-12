@@ -1,23 +1,23 @@
 # 331.2 — X.509 Certificates for Encryption, Signing and Authentication
 
-(Next sequential objective) (Weight: 4) (Apache HTTP Server 2.4+)
+**Objective weight: 4**
 
-This is the second objective in Topic 331, Cryptography. It builds directly on yesterday's PKI lesson, but moves from issuing certificates to deploying them in real TLS services.
+This is the second objective in Topic 331, Cryptography. It builds directly on the previous PKI chapter (331.1), but moves from issuing certificates to deploying them in real TLS services.
 
-The official LPI objective requires you to understand SSL/TLS versions and ciphers, configure Apache HTTPD with `mod_ssl`, implement SNI and HSTS, serve certificate chains, authenticate users with client certificates, configure OCSP stapling, and use OpenSSL for client and server testing. [Linux Professional Institute (LPI)](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)
+The official LPI objective requires you to understand SSL/TLS versions and ciphers, configure Apache HTTPD with `mod_ssl`, implement SNI and HSTS, serve certificate chains, authenticate users with client certificates, configure OCSP stapling, and use OpenSSL for client and server testing. [Linux Professional Institute (LPI)](https://www.lpi.org/our-certifications/exam-303-objectives/)
 
-The emphasis today is on the boundary between cryptographic identity and application-level authorisation. A TLS handshake can prove possession of a private key, but it does not automatically mean that the authenticated identity is authorised to access a particular application resource.
+The emphasis of this chapter is on the boundary between cryptographic identity and application-level authorisation. A TLS handshake can prove possession of a private key, but it does not automatically mean that the authenticated identity is authorised to access a particular application resource.
 
 ---
 
-## 1\. Learning objectives
+## 1. Learning objectives
 
-By the end of this lesson, you should be able to\:
+By the end of this lesson, you should be able to:
 
 1. Explain the differences between SSL and TLS and identify obsolete protocol versions.
 2. Explain TLS authentication, key exchange, encryption and integrity protection.
 3. Distinguish TLS 1.2 and TLS 1.3 cipher suite naming and configuration.
-4. Configure Apache HTTP Server 2.4 with `mod_ssl`\.
+4. Configure Apache HTTP Server 2.4 with `mod_ssl`.
 5. Deploy a certificate chain correctly.
 6. Configure multiple HTTPS virtual hosts using SNI.
 7. Implement HSTS and understand its operational consequences.
@@ -26,7 +26,7 @@ By the end of this lesson, you should be able to\:
 10. Configure and troubleshoot OCSP stapling.
 11. Use `openssl s_client` and `openssl s_server` for TLS diagnosis and testing.
 
-## 2\. SSL and TLS architecture
+## 2. SSL and TLS architecture
 
 ### 2.1 SSL versus TLS
 
@@ -43,7 +43,7 @@ SSL (Secure Sockets Layer) was the predecessor to TLS (Transport Layer Security)
 
 TLS 1.0 and 1.1 were formally deprecated by RFC 8996. TLS 1.2 is specified by RFC 5246, while TLS 1.3 is specified by RFC 8446.
 
-The term `SSL` nevertheless remains embedded in many names\:
+The term `SSL` nevertheless remains embedded in many names:
 
 - `mod_ssl`
 - `SSLEngine`
@@ -55,12 +55,12 @@ These names do not mean that SSL 2.0 or SSL 3.0 should be used.
 
 ### 2.2 What TLS provides
 
-TLS primarily provides\:
+TLS primarily provides:
 
-- **Confidentiality\:** encryption prevents passive observers from reading application data.
-- **Integrity\:** cryptographic protection detects modification of transmitted data.
-- **Authentication\:** the server normally proves its identity through a certificate and private-key operation.
-- **Optional client authentication\:** a client can also prove its identity using an X.509 certificate.
+- **Confidentiality:** encryption prevents passive observers from reading application data.
+- **Integrity:** cryptographic protection detects modification of transmitted data.
+- **Authentication:** the server normally proves its identity through a certificate and private-key operation.
+- **Optional client authentication:** a client can also prove its identity using an X.509 certificate.
 
 Server authentication is the usual HTTPS model. Mutual TLS adds certificate-based client authentication.
 
@@ -68,7 +68,7 @@ TLS does not inherently establish that an authenticated user has permission to p
 
 ### 2.3 The TLS handshake
 
-A simplified TLS 1.2 handshake looks like this\:
+A simplified TLS 1.2 handshake looks like this:
 
 ```
 Client                                      Server
@@ -94,7 +94,7 @@ Client                                      Server
 
 This is deliberately simplified. The precise handshake depends on the selected cipher suite, authentication mode, extensions and whether session resumption is used.
 
-A TLS 1.3 handshake is different\:
+A TLS 1.3 handshake is different:
 
 ```
 Client                                      Server
@@ -116,17 +116,17 @@ Client                                      Server
 
 The TLS 1.3 handshake encrypts more of the handshake messages after the ServerHello. Its normal handshake is also more streamlined.
 
-**Important\:** TLS 1.3 does not use the same cipher-suite structure as TLS 1.2.
+**Important:** TLS 1.3 does not use the same cipher-suite structure as TLS 1.2.
 
 ---
 
-## 3\. Cipher suites and cryptographic parameters
+## 3. Cipher suites and cryptographic parameters
 
 A cipher suite defines cryptographic algorithms used by a TLS connection.
 
 ### 3.1 TLS 1.2 cipher suite example
 
-Consider\:
+Consider:
 
 ```
 ECDHE-RSA-AES128-GCM-SHA256
@@ -134,7 +134,7 @@ ECDHE-RSA-AES128-GCM-SHA256
 
 
 
-Its components are\:
+Its components are:
 
 | Component | Meaning |
 |--------|--------|
@@ -152,7 +152,7 @@ Forward secrecy means that compromise of the server's long-term private key at a
 
 TLS 1.3 cipher suite names are different.
 
-For example\:
+For example:
 
 ```
 TLS_AES_128_GCM_SHA256
@@ -160,14 +160,14 @@ TLS_AES_128_GCM_SHA256
 
 
 
-This identifies\:
+This identifies:
 
 - AES-128-GCM as the authenticated encryption algorithm.
 - SHA-256 as the hash algorithm used by the TLS 1.3 key schedule.
 
 It does not specify RSA versus ECDSA authentication or the key exchange algorithm. Those are negotiated separately.
 
-Other important TLS 1.3 suites include\:
+Other important TLS 1.3 suites include:
 
 ```
 TLS_AES_256_GCM_SHA384
@@ -178,7 +178,7 @@ TLS_CHACHA20_POLY1305_SHA256
 
 ### 3.3 Apache protocol configuration
 
-The main directive is\:
+The main directive is:
 
 ```
 SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
@@ -186,7 +186,7 @@ SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
 
 
 
-For a modern deployment where TLS 1.2 and TLS 1.3 are supported\:
+For a modern deployment where TLS 1.2 and TLS 1.3 are supported:
 
 ```
 SSLProtocol -all +TLSv1.2 +TLSv1.3
@@ -196,7 +196,7 @@ SSLProtocol -all +TLSv1.2 +TLSv1.3
 
 This explicitly enables only the two selected versions.
 
-Actual support depends on the Apache build and linked OpenSSL library. Check both\:
+Actual support depends on the Apache build and linked OpenSSL library. Check both:
 
 ```
 apachectl -v
@@ -209,7 +209,7 @@ On some distributions, Apache is linked to a distribution-maintained OpenSSL bui
 
 ### 3.4 Cipher configuration
 
-For TLS 1.2 and earlier, Apache uses\:
+For TLS 1.2 and earlier, Apache uses:
 
 ```
 SSLCipherSuite
@@ -217,7 +217,7 @@ SSLCipherSuite
 
 
 
-For TLS 1.3, Apache provides a separate directive\:
+For TLS 1.3, Apache provides a separate directive:
 
 ```
 SSLCipherSuite TLSv1.3 ...
@@ -225,7 +225,7 @@ SSLCipherSuite TLSv1.3 ...
 
 
 
-An illustrative TLS 1.2 configuration\:
+An illustrative TLS 1.2 configuration:
 
 ```
 SSLCipherSuite ECDHE+AESGCM:ECDHE+CHACHA20
@@ -234,7 +234,7 @@ SSLHonorCipherOrder off
 
 
 
-For TLS 1.3, a possible configuration is\:
+For TLS 1.3, a possible configuration is:
 
 ```
 SSLCipherSuite TLSv1.3 TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
@@ -246,15 +246,15 @@ These are examples, not universal recommendations for every client population. T
 
 LPI explicitly excludes cipher-specific knowledge from this objective. You should understand what cipher suites do and how Apache configures them, but you do not need to memorise individual cipher names.
 
-**Legacy distinction\:** TLS 1.2 cipher-suite configuration is still relevant. Older SSL-era configuration examples that enable weak ciphers or SSLv3 should be recognised as obsolete, not copied into modern systems.
+**Legacy distinction:** TLS 1.2 cipher-suite configuration is still relevant. Older SSL-era configuration examples that enable weak ciphers or SSLv3 should be recognised as obsolete, not copied into modern systems.
 
 ---
 
-## 4\. Apache HTTP Server and mod\_ssl
+## 4. Apache HTTP Server and mod_ssl
 
 ### 4.1 Verify module availability
 
-On Debian and Ubuntu\:
+On Debian and Ubuntu:
 
 ```
 apache2ctl -M | grep ssl
@@ -262,7 +262,7 @@ apache2ctl -M | grep ssl
 
 
 
-Enable the module if necessary\:
+Enable the module if necessary:
 
 ```
 sudo a2enmod ssl
@@ -270,7 +270,7 @@ sudo a2enmod ssl
 
 
 
-On RHEL-compatible distributions\:
+On RHEL-compatible distributions:
 
 ```
 httpd -M | grep ssl
@@ -280,7 +280,7 @@ httpd -M | grep ssl
 
 The package is commonly called `mod_ssl` on RHEL-derived systems.
 
-Check the configuration\:
+Check the configuration:
 
 ```
 sudo apachectl configtest
@@ -288,7 +288,7 @@ sudo apachectl configtest
 
 
 
-or\:
+or:
 
 ```
 sudo apache2ctl configtest
@@ -296,7 +296,7 @@ sudo apache2ctl configtest
 
 
 
-The service name is usually\:
+The service name is usually:
 
 - Debian/Ubuntu: `apache2`
 - RHEL/Rocky/AlmaLinux: `httpd`
@@ -315,7 +315,7 @@ The service name is usually\:
 
 The exact arrangement is distribution-specific. Always inspect the active configuration rather than assuming that a file is included.
 
-Useful commands\:
+Useful commands:
 
 ```
 apachectl -S
@@ -330,14 +330,14 @@ These help identify loaded modules, virtual hosts and configuration problems.
 
 ### 4.3 Basic HTTPS virtual host
 
-Assume\:
+Assume:
 
 - DNS name: `www.example.test`
 - Certificate: `/etc/ssl/certs/www.example.test.crt`
 - Private key: `/etc/ssl/private/www.example.test.key`
 - Intermediate certificate chain: `/etc/ssl/certs/example-intermediates.pem`
 
-A basic configuration\:
+A basic configuration:
 
 ```
 Listen 443
@@ -370,7 +370,7 @@ Listen 443
 
 The `SSLCertificateChainFile` directive is part of older Apache configuration practice. With Apache 2.4.8 and later, intermediate certificates can be included in the file specified by `SSLCertificateFile`, so the separate chain directive is generally unnecessary.
 
-A contemporary configuration commonly uses\:
+A contemporary configuration commonly uses:
 
 ```
 SSLCertificateFile /etc/ssl/certs/fullchain.pem
@@ -387,7 +387,7 @@ Do not normally append the root CA certificate to the chain served by the web se
 
 Private keys must be readable by the Apache process, but not generally readable by ordinary users.
 
-For example\:
+For example:
 
 ```
 sudo chown root:root /etc/ssl/private/www.example.test.key
@@ -398,7 +398,7 @@ sudo chmod 600 /etc/ssl/private/www.example.test.key
 
 Whether Apache can read the key after privilege dropping depends on its startup model and distribution configuration. The master process commonly reads key material before workers drop privileges, but test the actual service.
 
-On SELinux-enabled systems, filesystem labels also matter\:
+On SELinux-enabled systems, filesystem labels also matter:
 
 ```
 ls -Z /etc/ssl/private/
@@ -410,7 +410,7 @@ A correct Unix mode does not compensate for an incorrect SELinux label.
 
 ---
 
-## 5\. SNI — Server Name Indication
+## 5. SNI — Server Name Indication
 
 ### 5.1 Why SNI exists
 
@@ -448,7 +448,7 @@ SNI is defined in RFC 6066.
 
 ### 5.2 Multiple HTTPS virtual hosts
 
-Example\:
+Example:
 
 ```
 <VirtualHost *:443>
@@ -480,7 +480,7 @@ An important limitation: a client that does not send SNI cannot reliably select 
 
 ### 5.3 Test SNI
 
-Use\:
+Use:
 
 ```
 openssl s_client \
@@ -491,7 +491,7 @@ openssl s_client \
 
 
 
-Without SNI\:
+Without SNI:
 
 ```
 openssl s_client \
@@ -503,7 +503,7 @@ openssl s_client \
 
 Compare the certificates presented by the server.
 
-You can also use\:
+You can also use:
 
 ```
 curl -v --resolve api.example.test:443:127.0.0.1 \
@@ -514,17 +514,17 @@ curl -v --resolve api.example.test:443:127.0.0.1 \
 
 `--resolve` directs the hostname to the specified address while preserving the hostname used for TLS verification and HTTP routing.
 
-**Troubleshooting point\:** an incorrect certificate does not necessarily mean the certificate files are wrong. It may mean Apache selected the wrong default virtual host or the client did not send the expected SNI value.
+**Troubleshooting point:** an incorrect certificate does not necessarily mean the certificate files are wrong. It may mean Apache selected the wrong default virtual host or the client did not send the expected SNI value.
 
 ---
 
-## 6\. HSTS — HTTP Strict Transport Security
+## 6. HSTS — HTTP Strict Transport Security
 
 ### 6.1 Purpose
 
 HSTS instructs a browser to use HTTPS for future connections to a domain.
 
-The response header is\:
+The response header is:
 
 ```
 Strict-Transport-Security: max-age=31536000
@@ -534,7 +534,7 @@ Strict-Transport-Security: max-age=31536000
 
 This requests that the browser remember the HTTPS-only policy for one year.
 
-A common configuration is\:
+A common configuration is:
 
 ```
 Header always set Strict-Transport-Security "max-age=31536000"
@@ -542,7 +542,7 @@ Header always set Strict-Transport-Security "max-age=31536000"
 
 
 
-For subdomains\:
+For subdomains:
 
 ```
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -550,7 +550,7 @@ Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains
 
 
 
-For preload eligibility\:
+For preload eligibility:
 
 ```
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
@@ -564,7 +564,7 @@ The `preload` token alone does not submit the domain to browser preload lists. S
 
 HSTS protects against certain downgrade and SSL-stripping attacks by telling browsers not to use plain HTTP for the domain.
 
-However, enabling it has consequences\:
+However, enabling it has consequences:
 
 - The domain must have working HTTPS.
 - The certificate must be valid.
@@ -572,7 +572,7 @@ However, enabling it has consequences\:
 - An excessively long `max-age` makes mistakes harder to reverse.
 - Browser behaviour differs from the behaviour of non-browser clients.
 
-A staged deployment is safer\:
+A staged deployment is safer:
 
 1. Deploy HTTPS correctly.
 2. Test all relevant subdomains.
@@ -582,9 +582,9 @@ A staged deployment is safer\:
 
 ### 6.3 Enable Apache headers
 
-The `Header` directive is provided by `mod_headers`\.
+The `Header` directive is provided by `mod_headers`.
 
-On Debian/Ubuntu\:
+On Debian/Ubuntu:
 
 ```
 sudo a2enmod headers
@@ -592,7 +592,7 @@ sudo a2enmod headers
 
 
 
-Check\:
+Check:
 
 ```
 apachectl -M | grep headers
@@ -600,7 +600,7 @@ apachectl -M | grep headers
 
 
 
-Inspect the response\:
+Inspect the response:
 
 ```
 curl -sSI https://www.example.test |
@@ -613,11 +613,11 @@ HSTS is meaningful when sent over HTTPS. Browsers ignore HSTS headers received o
 
 ---
 
-## 7\. Mutual TLS — client certificate authentication
+## 7. Mutual TLS — client certificate authentication
 
 ### 7.1 Server authentication versus client authentication
 
-Normal HTTPS\:
+Normal HTTPS:
 
 ```
 Client  --->  Server certificate validation
@@ -625,7 +625,7 @@ Client  --->  Server certificate validation
 
 
 
-Mutual TLS\:
+Mutual TLS:
 
 ```
 Client  <--- Server certificate validation
@@ -638,7 +638,7 @@ With mTLS, the server requests a client certificate during the TLS handshake.
 
 The client proves possession of the associated private key. The server validates the certificate chain against its configured client CA trust.
 
-This is useful for\:
+This is useful for:
 
 - Administrative interfaces.
 - Service-to-service authentication.
@@ -650,7 +650,7 @@ A client certificate is not a password. It is a cryptographic credential, and it
 
 ### 7.2 Apache directives
 
-The key directives are\:
+The key directives are:
 
 ```
 SSLCACertificateFile
@@ -660,7 +660,7 @@ SSLVerifyDepth
 
 
 
-A basic configuration\:
+A basic configuration:
 
 ```
 <VirtualHost *:443>
@@ -697,13 +697,13 @@ A basic configuration\:
 
 For a protected endpoint, `require` is generally the appropriate choice when every client must present a certificate.
 
-Apache's documentation describes these modes and their contexts. [Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html?utm_source=chatgpt.com)
+Apache's documentation describes these modes and their contexts. [Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html)
 
 ### 7.4 Certificate identity and authorisation
 
 After certificate validation, Apache can expose certificate information to the application.
 
-Examples include\:
+Examples include:
 
 ```
 SSL_CLIENT_VERIFY
@@ -715,7 +715,7 @@ SSL_CLIENT_M_SERIAL
 
 
 
-A typical verified client might produce\:
+A typical verified client might produce:
 
 ```
 SSL_CLIENT_VERIFY=SUCCESS
@@ -726,7 +726,7 @@ SSL_CLIENT_S_DN_CN=service-account-01
 
 The application can use these values to map the certificate identity to an internal account or role.
 
-Apache also provides\:
+Apache also provides:
 
 ```
 SSLUserName SSL_CLIENT_S_DN_CN
@@ -736,7 +736,7 @@ SSLUserName SSL_CLIENT_S_DN_CN
 
 This selects a certificate field as the username exposed through the relevant Apache authentication integration.
 
-**Security warning\:** do not assume that a Common Name is globally unique or sufficient for authorisation. A production system should define a clear identity mapping, such as a controlled SAN URI or another application-specific identifier, and enforce authorisation independently.
+**Security warning:** do not assume that a Common Name is globally unique or sufficient for authorisation. A production system should define a clear identity mapping, such as a controlled SAN URI or another application-specific identifier, and enforce authorisation independently.
 
 A certificate issued by a trusted CA may still represent a client that is not authorised to access a particular API.
 
@@ -744,7 +744,7 @@ A certificate issued by a trusted CA may still represent a client that is not au
 
 For certificate-based client authentication, revocation checking is particularly important.
 
-Apache supports CRL-related directives, including\:
+Apache supports CRL-related directives, including:
 
 ```
 SSLCARevocationFile /etc/ssl/certs/client-ca.crl
@@ -759,7 +759,7 @@ A CRL must be updated after certificate revocation. Merely configuring the CRL f
 
 ---
 
-## 8\. OCSP stapling
+## 8. OCSP stapling
 
 ### 8.1 The problem
 
@@ -767,7 +767,7 @@ Without stapling, a client may query the certificate issuer's OCSP responder to 
 
 This can create additional network requests and introduce privacy and availability concerns.
 
-OCSP stapling changes the process\:
+OCSP stapling changes the process:
 
 1. Apache retrieves an OCSP response for its certificate.
 2. Apache caches the response.
@@ -778,7 +778,7 @@ The server effectively supplies a signed status response obtained from the CA's 
 
 ### 8.2 Apache configuration
 
-A typical global configuration\:
+A typical global configuration:
 
 ```
 SSLStaplingCache "shmcb:/var/run/apache2/ssl_stapling(32768)"
@@ -787,7 +787,7 @@ SSLUseStapling On
 
 
 
-On RHEL-derived systems, a suitable cache path may instead be\:
+On RHEL-derived systems, a suitable cache path may instead be:
 
 ```
 SSLStaplingCache "shmcb:/run/httpd/ssl_stapling(32768)"
@@ -797,7 +797,7 @@ SSLStaplingCache "shmcb:/run/httpd/ssl_stapling(32768)"
 
 The directory must exist and be accessible to Apache.
 
-The following directive is also relevant\:
+The following directive is also relevant:
 
 ```
 SSLStaplingResponderTimeout 5
@@ -807,11 +807,11 @@ SSLStaplingResponderTimeout 5
 
 It controls the timeout for OCSP responder communication.
 
-Apache documents that a configured `SSLStaplingCache` is a prerequisite for `SSLUseStapling`\. [Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html?utm_source=chatgpt.com)[Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/current/ssl/ssl_howto.html?utm_source=chatgpt.com)
+Apache documents that a configured `SSLStaplingCache` is a prerequisite for `SSLUseStapling`. [Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html)[Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/current/ssl/ssl_howto.html)
 
 ### 8.3 Verify stapling
 
-Use\:
+Use:
 
 ```
 openssl s_client \
@@ -822,7 +822,7 @@ openssl s_client \
 
 
 
-Look for\:
+Look for:
 
 ```
 OCSP response:
@@ -833,9 +833,9 @@ Cert Status: good
 
 
 
-Other possible statuses include `revoked` and `unknown`\.
+Other possible statuses include `revoked` and `unknown`.
 
-The server may not provide a response if\:
+The server may not provide a response if:
 
 - The certificate has no OCSP responder URL.
 - The OCSP responder is unavailable.
@@ -848,17 +848,17 @@ A missing stapled response does not necessarily mean that the server certificate
 
 ### 8.4 Important limitation
 
-Apache's `mod_ssl` implementation documents that the standard stapling response generally covers one certificate in the chain, not necessarily every intermediate certificate. This is worth remembering when investigating chains containing multiple intermediates. [Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html?utm_source=chatgpt.com)
+Apache's `mod_ssl` implementation documents that the standard stapling response generally covers one certificate in the chain, not necessarily every intermediate certificate. This is worth remembering when investigating chains containing multiple intermediates. [Apache HTTP Server Version 2.4](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html)
 
 ---
 
-## 9\. OpenSSL client and server testing
+## 9. OpenSSL client and server testing
 
 These commands are essential for diagnosing TLS problems independently of a browser.
 
 ### 9.1 `openssl s_client`
 
-Connect to a TLS service\:
+Connect to a TLS service:
 
 ```
 openssl s_client \
@@ -868,7 +868,7 @@ openssl s_client \
 
 
 
-Show the server's certificate chain\:
+Show the server's certificate chain:
 
 ```
 openssl s_client \
@@ -879,7 +879,7 @@ openssl s_client \
 
 
 
-Display certificate verification results\:
+Display certificate verification results:
 
 ```
 openssl s_client \
@@ -891,7 +891,7 @@ openssl s_client \
 
 
 
-Test TLS 1.2\:
+Test TLS 1.2:
 
 ```
 openssl s_client \
@@ -902,7 +902,7 @@ openssl s_client \
 
 
 
-Test TLS 1.3\:
+Test TLS 1.3:
 
 ```
 openssl s_client \
@@ -913,7 +913,7 @@ openssl s_client \
 
 
 
-Test OCSP stapling\:
+Test OCSP stapling:
 
 ```
 openssl s_client \
@@ -924,7 +924,7 @@ openssl s_client \
 
 
 
-Test a service requiring client authentication\:
+Test a service requiring client authentication:
 
 ```
 openssl s_client \
@@ -943,7 +943,7 @@ Here, `-CAfile` is used by the client to validate the server. It is not the CA f
 
 OpenSSL can also act as a simple TLS server, useful for isolated testing.
 
-Start a local TLS server\:
+Start a local TLS server:
 
 ```
 openssl s_server \
@@ -955,7 +955,7 @@ openssl s_server \
 
 
 
-Connect to it\:
+Connect to it:
 
 ```
 openssl s_client \
@@ -965,7 +965,7 @@ openssl s_client \
 
 
 
-Test a server requiring client certificates\:
+Test a server requiring client certificates:
 
 ```
 openssl s_server \
@@ -980,7 +980,7 @@ openssl s_server \
 
 `-Verify` requests and requires a client certificate. Be aware that OpenSSL command-line option semantics are case-sensitive: `-verify` and `-Verify` are not interchangeable.
 
-For TLS protocol testing\:
+For TLS protocol testing:
 
 ```
 openssl s_server \
@@ -996,7 +996,7 @@ The available options depend on the installed OpenSSL version.
 
 ### 9.3 Compare with curl
 
-For practical HTTP testing\:
+For practical HTTP testing:
 
 ```
 curl -v https://www.example.test/
@@ -1004,7 +1004,7 @@ curl -v https://www.example.test/
 
 
 
-Specify a CA file\:
+Specify a CA file:
 
 ```
 curl --cacert ca.crt https://www.example.test/
@@ -1012,7 +1012,7 @@ curl --cacert ca.crt https://www.example.test/
 
 
 
-Use a client certificate\:
+Use a client certificate:
 
 ```
 curl \
@@ -1024,7 +1024,7 @@ curl \
 
 
 
-For local SNI testing\:
+For local SNI testing:
 
 ```
 curl --resolve www.example.test:443:127.0.0.1 \
@@ -1037,7 +1037,7 @@ Avoid `curl -k` in normal verification tests. It disables certificate verificati
 
 ---
 
-## 10\. Practical lab: Apache HTTPS, SNI and mTLS
+## 10. Practical lab: Apache HTTPS, SNI and mTLS
 
 This lab assumes an isolated Debian 12/Ubuntu VM or a disposable RHEL-compatible VM. The example uses locally generated certificates from the previous lesson.
 
@@ -1047,7 +1047,7 @@ Do not use production keys or expose the lab CA to the public Internet.
 
 Install Apache and SSL support.
 
-Debian/Ubuntu\:
+Debian/Ubuntu:
 
 ```
 sudo apt update
@@ -1057,7 +1057,7 @@ sudo a2enmod ssl headers
 
 
 
-RHEL family\:
+RHEL family:
 
 ```
 sudo dnf install httpd mod_ssl openssl
@@ -1065,7 +1065,7 @@ sudo dnf install httpd mod_ssl openssl
 
 
 
-Create a test web directory\:
+Create a test web directory:
 
 ```
 sudo mkdir -p /var/www/example
@@ -1076,7 +1076,7 @@ echo "TLS test site" | sudo tee /var/www/example/index.html
 
 Configure a TLS virtual host using the certificate and key created in Lesson 1.
 
-Test the configuration\:
+Test the configuration:
 
 ```
 sudo apachectl configtest
@@ -1084,7 +1084,7 @@ sudo apachectl configtest
 
 
 
-Reload\:
+Reload:
 
 ```
 sudo systemctl reload apache2
@@ -1092,7 +1092,7 @@ sudo systemctl reload apache2
 
 
 
-or\:
+or:
 
 ```
 sudo systemctl reload httpd
@@ -1100,7 +1100,7 @@ sudo systemctl reload httpd
 
 
 
-Verify the service\:
+Verify the service:
 
 ```
 curl -v --resolve www.example.test:443:127.0.0.1 \
@@ -1109,7 +1109,7 @@ curl -v --resolve www.example.test:443:127.0.0.1 \
 
 
 
-If the test CA is not in the local trust store, use\:
+If the test CA is not in the local trust store, use:
 
 ```
 curl --cacert /path/to/ca.crt \
@@ -1121,7 +1121,7 @@ curl --cacert /path/to/ca.crt \
 
 ### Lab B — Configure SNI
 
-Create a second certificate for\:
+Create a second certificate for:
 
 ```
 api.example.test
@@ -1131,7 +1131,7 @@ api.example.test
 
 Configure a second HTTPS virtual host with its own certificate.
 
-Check the virtual hosts\:
+Check the virtual hosts:
 
 ```
 sudo apachectl -S
@@ -1139,7 +1139,7 @@ sudo apachectl -S
 
 
 
-Test both names\:
+Test both names:
 
 ```
 openssl s_client \
@@ -1159,7 +1159,7 @@ Confirm that the two connections receive the intended certificates.
 
 Enable the headers module if it is not already enabled.
 
-Inside the HTTPS virtual host\:
+Inside the HTTPS virtual host:
 
 ```
 Header always set Strict-Transport-Security "max-age=300"
@@ -1167,7 +1167,7 @@ Header always set Strict-Transport-Security "max-age=300"
 
 
 
-Reload Apache and inspect\:
+Reload Apache and inspect:
 
 ```
 curl -sSI \
@@ -1184,7 +1184,7 @@ Use a short lifetime in the lab. Do not immediately configure a long lifetime or
 
 Use the client CA from Lesson 1 to issue a client certificate.
 
-For the client certificate, the intended extensions should include\:
+For the client certificate, the intended extensions should include:
 
 ```
 basicConstraints = critical,CA:FALSE
@@ -1194,7 +1194,7 @@ extendedKeyUsage = clientAuth
 
 
 
-Configure Apache\:
+Configure Apache:
 
 ```
 <VirtualHost *:443>
@@ -1218,7 +1218,7 @@ Configure Apache\:
 
 Reload Apache.
 
-Test without a client certificate\:
+Test without a client certificate:
 
 ```
 curl -v \
@@ -1230,7 +1230,7 @@ curl -v \
 
 The request should fail because a client certificate is required.
 
-Now test with the client certificate\:
+Now test with the client certificate:
 
 ```
 curl -v \
@@ -1248,7 +1248,7 @@ The request should succeed if the certificate chain, purpose and server configur
 
 For this lab, a local CA certificate may not contain an OCSP responder URL. Consequently, you may not be able to demonstrate a successful real OCSP response without deploying an OCSP responder.
 
-You can still configure and validate the Apache directives\:
+You can still configure and validate the Apache directives:
 
 ```
 SSLStaplingCache "shmcb:/var/run/apache2/ssl_stapling(32768)"
@@ -1257,7 +1257,7 @@ SSLUseStapling On
 
 
 
-Then inspect the Apache error log and test with\:
+Then inspect the Apache error log and test with:
 
 ```
 openssl s_client \
@@ -1272,13 +1272,13 @@ A missing response in this local lab is not proof of an Apache defect. The certi
 
 ---
 
-## 11\. Troubleshooting scenarios
+## 11. Troubleshooting scenarios
 
 ### Scenario 1 — Apache starts, but clients receive the wrong certificate
 
-**Symptoms\:** The hostname is correct, but the client receives the default virtual host's certificate.
+**Symptoms:** The hostname is correct, but the client receives the default virtual host's certificate.
 
-Investigate\:
+Investigate:
 
 ```
 apachectl -S
@@ -1286,7 +1286,7 @@ apachectl -S
 
 
 
-Then\:
+Then:
 
 ```
 openssl s_client \
@@ -1297,9 +1297,9 @@ openssl s_client \
 
 
 
-Likely causes\:
+Likely causes:
 
-- Incorrect `ServerName`\.
+- Incorrect `ServerName`.
 - Missing or incorrect SNI.
 - Virtual host configuration not loaded.
 - Default virtual host selected.
@@ -1307,9 +1307,9 @@ Likely causes\:
 
 ### Scenario 2 — `unable to get local issuer certificate`
 
-**Symptoms\:** The server presents its leaf certificate, but the client cannot build the chain.
+**Symptoms:** The server presents its leaf certificate, but the client cannot build the chain.
 
-Inspect\:
+Inspect:
 
 ```
 openssl s_client \
@@ -1320,7 +1320,7 @@ openssl s_client \
 
 
 
-Likely causes\:
+Likely causes:
 
 - Missing intermediate certificate.
 - Wrong certificate chain file.
@@ -1331,9 +1331,9 @@ Remember that the server normally sends intermediate certificates, not the root 
 
 ### Scenario 3 — TLS handshake fails with `no shared cipher`
 
-**Symptoms\:** The client and server cannot negotiate an acceptable cipher suite.
+**Symptoms:** The client and server cannot negotiate an acceptable cipher suite.
 
-Investigate\:
+Investigate:
 
 ```
 openssl s_client \
@@ -1344,7 +1344,7 @@ openssl s_client \
 
 
 
-Also inspect\:
+Also inspect:
 
 ```
 openssl ciphers -v
@@ -1352,7 +1352,7 @@ openssl ciphers -v
 
 
 
-Likely causes\:
+Likely causes:
 
 - Cipher configuration excludes all suites supported by the client.
 - Apache and OpenSSL have different supported algorithms.
@@ -1363,7 +1363,7 @@ Do not solve the problem by re-enabling SSLv3 or weak cipher suites.
 
 ### Scenario 4 — Client certificate is rejected
 
-Check the certificate\:
+Check the certificate:
 
 ```
 openssl x509 -in client.crt -text -noout
@@ -1371,17 +1371,17 @@ openssl x509 -in client.crt -text -noout
 
 
 
-Verify\:
+Verify:
 
 - Client certificate chain.
 - Validity period.
 - `clientAuth` EKU.
 - `digitalSignature` Key Usage.
-- Apache's `SSLCACertificateFile`\.
+- Apache's `SSLCACertificateFile`.
 - Revocation configuration.
-- `SSLVerifyDepth`\.
+- `SSLVerifyDepth`.
 
-Inspect Apache logs\:
+Inspect Apache logs:
 
 ```
 journalctl -u apache2 -n 100
@@ -1389,7 +1389,7 @@ journalctl -u apache2 -n 100
 
 
 
-or\:
+or:
 
 ```
 journalctl -u httpd -n 100
@@ -1399,7 +1399,7 @@ journalctl -u httpd -n 100
 
 ### Scenario 5 — HSTS header is missing
 
-Check\:
+Check:
 
 ```
 apachectl -M | grep headers
@@ -1407,7 +1407,7 @@ apachectl -M | grep headers
 
 
 
-Then\:
+Then:
 
 ```
 curl -sSI https://www.example.test/
@@ -1415,7 +1415,7 @@ curl -sSI https://www.example.test/
 
 
 
-Possible causes\:
+Possible causes:
 
 - `mod_headers` not enabled.
 - Header configured in a different virtual host.
@@ -1425,7 +1425,7 @@ Possible causes\:
 
 ### Scenario 6 — OCSP stapling fails
 
-Inspect the server's error log and test\:
+Inspect the server's error log and test:
 
 ```
 openssl s_client \
@@ -1436,7 +1436,7 @@ openssl s_client \
 
 
 
-Check\:
+Check:
 
 - `SSLStaplingCache` exists and is usable.
 - The certificate has an OCSP responder URL.
@@ -1445,13 +1445,13 @@ Check\:
 - The response has not expired.
 - The Apache process can access the cache.
 
-A common mistake is enabling `SSLUseStapling On` but forgetting to configure `SSLStaplingCache`\.
+A common mistake is enabling `SSLUseStapling On` but forgetting to configure `SSLStaplingCache`.
 
 ### Scenario 7 — HTTPS works, but the application treats every client as the same user
 
 This is usually not a TLS failure.
 
-Check the application integration\:
+Check the application integration:
 
 - Is the certificate subject or SAN exposed to the application?
 - Is Apache configured to map the correct certificate attribute?
@@ -1463,7 +1463,7 @@ If Apache terminates TLS before forwarding to an application server, ensure that
 
 ---
 
-## 12\. Key facts and terminology
+## 12. Key facts and terminology
 
 | Term | Meaning |
 |--------|--------|
@@ -1501,7 +1501,7 @@ If Apache terminates TLS before forwarding to an application server, ensure that
 
 ---
 
-## 13\. Exam-style questions
+## 13. Exam-style questions
 
 Try to answer these before reading the explanations.
 
@@ -1637,30 +1637,47 @@ Certificate verification establishes a cryptographic identity and trust relation
 
 ---
 
-## 14\. Authoritative references
+### Fill-in-the-Blank Questions
 
-1. **LPI — Official LPIC-3 Security 303-300 v3.0 objectives\:** [Exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)
-2. **Apache HTTP Server 2.4 — mod\_ssl reference\:** [mod_ssl directives and configuration](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html?utm_source=chatgpt.com)
-3. **Apache — SSL/TLS configuration guidance\:** [SSL/TLS Strong Encryption How-To](https://httpd.apache.org/docs/current/ssl/ssl_howto.html?utm_source=chatgpt.com)
-4. **RFC 8446\:** [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
-5. **RFC 5246\:** [TLS 1.2](https://www.rfc-editor.org/rfc/rfc5246)
-6. **RFC 8996\:** [Deprecating TLS 1.0 and TLS 1.1](https://www.rfc-editor.org/rfc/rfc8996)
-7. **RFC 6066\:** [TLS Extensions, including SNI](https://www.rfc-editor.org/rfc/rfc6066)
-8. **RFC 6797\:** [HTTP Strict Transport Security (HSTS)](https://www.rfc-editor.org/rfc/rfc6797)
-9. **OpenSSL documentation\:** [s_client](https://docs.openssl.org/master/man1/openssl-s_client/) and [s_server](https://docs.openssl.org/master/man1/openssl-s_server/)
+### Question 11
+Which Apache directive is used to specify the file containing the CA certificates against which client certificates will be verified?
 
-**Version note\:** Apache configuration examples above target Apache HTTP Server 2.4+. Some directives and their behaviour depend on the exact Apache and OpenSSL versions. Debian/Ubuntu and RHEL-family systems also differ in module loading, file locations, service names and SELinux integration.
+**Answer:** `SSLCACertificateFile`
+
+### Question 12
+Which Apache directive and argument must be configured to mandate that clients provide a valid certificate to access a directory?
+
+**Answer:** `SSLVerifyClient require`
+
+### Question 13
+When using `openssl s_client` to test a virtual host on a server hosting multiple certificates, which command-line switch must be used to pass the Server Name Indication (SNI)?
+
+**Answer:** `-servername`
 
 ---
 
-## Progress
+## 14. Authoritative references
 
-| Status | Official objective |
+1. **LPI — Official LPIC-3 Security 303-300 v3.0 objectives:** [Exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/)
+2. **Apache HTTP Server 2.4 — mod_ssl reference:** [mod_ssl directives and configuration](https://httpd.apache.org/docs/2.4/mod/mod_ssl.html)
+3. **Apache — SSL/TLS configuration guidance:** [SSL/TLS Strong Encryption How-To](https://httpd.apache.org/docs/current/ssl/ssl_howto.html)
+4. **RFC 8446:** [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446)
+5. **RFC 5246:** [TLS 1.2](https://www.rfc-editor.org/rfc/rfc5246)
+6. **RFC 8996:** [Deprecating TLS 1.0 and TLS 1.1](https://www.rfc-editor.org/rfc/rfc8996)
+7. **RFC 6066:** [TLS Extensions, including SNI](https://www.rfc-editor.org/rfc/rfc6066)
+8. **RFC 6797:** [HTTP Strict Transport Security (HSTS)](https://www.rfc-editor.org/rfc/rfc6797)
+9. **OpenSSL documentation:** [s_client](https://docs.openssl.org/master/man1/openssl-s_client/) and [s_server](https://docs.openssl.org/master/man1/openssl-s_server/)
+
+**Version note:** Apache configuration examples above target Apache HTTP Server 2.4+. Some directives and their behaviour depend on the exact Apache and OpenSSL versions. Debian/Ubuntu and RHEL-family systems also differ in module loading, file locations, service names and SELinux integration.
+
+---
+
+## Chapter Summary & Next Steps
+
+| Status | Official Objective |
 |--------|--------|
-| Completed | 331.1 — X.509 Certificates and Public Key Infrastructures |
-| (Completed today) | **331.2 — X.509 Certificates for Encryption, Signing and Authentication** |
-| Next | **331.3 — Encrypted File Systems** |
+| Completed | [331.1 — X.509 Certificates and Public Key Infrastructures](331-1-x509-certificates-pki.md) |
+| **Completed** | **331.2 — X.509 Certificates for Encryption, Signing and Authentication** |
+| **Next Chapter** | [331.3 — Encrypted File Systems](331-3-encrypted-file-systems.md) |
 
-**Practical checkpoint\:** configure a local Apache HTTPS virtual host, add a second SNI virtual host, and require a client certificate on a protected endpoint. Verify all three behaviours with `openssl s_client` rather than relying solely on browser tests.
-
-The next lesson will cover block-device and filesystem encryption, LUKS1, dm-crypt, eCryptfs, `/etc/crypttab`, and the distinction between the legacy examinable technologies and modern LUKS2/Clevis-based deployments.
+**Practical checkpoint:** Configure a local Apache HTTPS virtual host, add a second SNI virtual host, and require a client certificate on a protected endpoint. Verify all three behaviours using `openssl s_client -servername ...` and client certificates rather than relying solely on browser tests.

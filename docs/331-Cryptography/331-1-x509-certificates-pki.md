@@ -2,7 +2,7 @@
 
 **Objective weight: 5**
 
-This is the first objective in the official LPIC-3 Security 3.0 syllabus. It covers the structure and lifecycle of X.509 certificates, public key infrastructures, OpenSSL-based certificate authority (CA) operations, certificate issuance and revocation, and basic knowledge of Let's Encrypt, ACME, certbot and CFSSL. [Linux Professional Institute (LPI)](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)
+This is the first objective in the official LPIC-3 Security 3.0 syllabus. It covers the structure and lifecycle of X.509 certificates, public key infrastructures, OpenSSL-based certificate authority (CA) operations, certificate issuance and revocation, and basic knowledge of Let's Encrypt, ACME, certbot and CFSSL. [Linux Professional Institute (LPI)](https://www.lpi.org/our-certifications/exam-303-objectives/)
 
 The goal is not merely to memorise OpenSSL commands. At LPIC-3 level, you should understand how trust is established, how certificate authorities are operated securely, how certificate requests are processed, and how to diagnose failures in the resulting PKI.
 
@@ -636,17 +636,36 @@ openssl crl \
   -verify
 ```
 
-Revoke a certificate:
+Revoke a certificate (optionally specifying a revocation reason code):
 
 ```bash
 openssl ca \
   -config openssl.cnf \
-  -revoke certs/server.crt
+  -revoke certs/server.crt \
+  -crl_reason keyCompromise
 ```
 
-Regenerate the CRL after revocation.
+Standard RFC 5280 revocation reason codes supported by OpenSSL include:
 
-**Operational limitation:** clients do not necessarily check CRLs automatically. Revocation checking behaviour depends on the application, TLS library, configuration and available revocation information.
+| Reason Code | Typical Use Case |
+|---|---|
+| `unspecified` | Default reason when none is given |
+| `keyCompromise` | Private key is known or suspected to be compromised |
+| `CACompromise` | Issuing CA private key compromised |
+| `affiliationChanged` | Subject is no longer affiliated with the organisation |
+| `superseded` | Replaced by a new certificate prior to expiry |
+| `cessationOfOperation` | Service or host retired |
+| `certificateHold` | Temporary revocation (suspension); can be released later |
+| `removeFromCRL` | Used in delta CRLs |
+
+Regenerate the CRL after revocation:
+
+```bash
+openssl ca -config openssl.cnf -gencrl -out crl/ca.crl
+```
+
+!!! warning "Operational Limitation: Active Revocation Checking"
+    Clients do not automatically check CRLs or OCSP by default in many command-line tools and libraries. Revocation checking must often be explicitly requested (such as `-crl_check` in OpenSSL) or enabled in application configurations.
 
 ### 8.5 OCSP
 
@@ -936,12 +955,13 @@ The hashes should match.
 
 ### Lab C: revoke and verify the revocation record
 
-Revoke the issued certificate:
+Revoke the issued certificate specifying `keyCompromise`:
 
 ```bash
 openssl ca \
   -config openssl.cnf \
-  -revoke certs/server.crt
+  -revoke certs/server.crt \
+  -crl_reason keyCompromise
 ```
 
 Generate a new CRL:
@@ -1269,30 +1289,49 @@ CT provides public observability of certificate issuance. It does not replace no
 
 ---
 
+### Fill-in-the-Blank Questions
+
+### Question 11
+Which OpenSSL subcommand is used to manage an active CA database and revoke issued certificates?
+
+**Answer:** `ca` (or `openssl ca`)
+
+### Question 12
+Which OpenSSL option passed to `openssl ca -revoke <cert>` specifies the RFC 5280 reason for revoking a compromised certificate?
+
+**Answer:** `-crl_reason`
+
+### Question 13
+Which X.509v3 extension must contain `CA:TRUE` for a certificate to sign other subordinate certificates?
+
+**Answer:** `basicConstraints`
+
+---
+
 ## 15. Authoritative references
 
 These are useful references for deeper study and command-level verification:
 
-- **LPI — Official 303-300 objectives, version 3.0:** [LPIC-3 Security Exam Objectives](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)
-- **LPI — LPIC-3 Security overview:** [LPIC-3 Security Certification](https://www.lpi.org/our-certifications/lpic-3-303-overview/?utm_source=chatgpt.com)
-- **OpenSSL — `openssl req`:** [OpenSSL CSR documentation](https://docs.openssl.org/master/man1/openssl-req/?utm_source=chatgpt.com)
-- **OpenSSL — `openssl ca`:** [OpenSSL CA documentation](https://docs.openssl.org/4.0/man1/openssl-ca/?utm_source=chatgpt.com)
-- **OpenSSL — Certificate verification:** [OpenSSL Verification Options](https://docs.openssl.org/master/man1/openssl-verification-options/?utm_source=chatgpt.com)
+- **LPI — Official 303-300 objectives, version 3.0:** [LPIC-3 Security Exam Objectives](https://www.lpi.org/our-certifications/exam-303-objectives/)
+- **LPI — LPIC-3 Security overview:** [LPIC-3 Security Certification](https://www.lpi.org/our-certifications/lpic-3-303-overview/)
+- **OpenSSL — `openssl req`:** [OpenSSL CSR documentation](https://docs.openssl.org/master/man1/openssl-req/)
+- **OpenSSL — `openssl ca`:** [OpenSSL CA documentation](https://docs.openssl.org/master/man1/openssl-ca/)
+- **OpenSSL — Certificate verification:** [OpenSSL Verification Options](https://docs.openssl.org/master/man1/openssl-verification-options/)
 - **RFC 5280:** Internet X.509 Public Key Infrastructure Certificate and CRL Profile.
 - **RFC 6960:** X.509 Internet Public Key Infrastructure Online Certificate Status Protocol.
 - **RFC 8555:** Automatic Certificate Management Environment (ACME).
 
-The last three RFCs can be found through the [RFC Editor](https://www.rfc-editor.org/?utm_source=chatgpt.com).
+The RFCs can be found through the [RFC Editor](https://www.rfc-editor.org/).
 
 ---
 
-## Progress
+## Chapter Summary & Next Steps
 
-| Status | Official objective |
+| Status | Official Objective |
 |---|---|
 | **Completed** | 331.1 — X.509 Certificates and Public Key Infrastructures |
-| **Next lesson** | 331.2 — X.509 Certificates for Encryption, Signing and Authentication |
+| **Next Chapter** | [331.2 — X.509 Certificates for Encryption, Signing and Authentication](331-2-certificates-for-signing-and-authentication.md) |
 
-**Suggested practical task before the next lesson:** complete the lab through certificate revocation, then explain to yourself why a certificate can pass ordinary chain verification but fail when CRL checking is explicitly enabled.
+**Suggested practical review before proceeding:** Complete the lab exercises through certificate revocation, then verify with `openssl verify -CAfile ca.crt -CRLfile ca.crl -crl_check certs/server.crt` to confirm that revocation status is properly enforced.
 
 *Scope note: This is original study material aligned with LPI's published objectives, not official LPI courseware.*

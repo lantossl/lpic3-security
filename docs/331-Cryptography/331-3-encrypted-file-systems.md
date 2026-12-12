@@ -1,8 +1,8 @@
 # 331.3 — Encrypted File Systems
 
-(Next sequential objective) (Weight: 3) (Storage encryption)
+**Objective weight: 3**
 
-Today's lesson covers encrypted block devices and filesystems, with particular attention to the technologies explicitly named in the LPI syllabus\:
+This chapter covers encrypted block devices and filesystems, with particular attention to the technologies explicitly named in the LPI syllabus:
 
 - dm-crypt with LUKS1
 - eCryptfs, including encrypted home directories and PAM integration
@@ -12,41 +12,42 @@ Today's lesson covers encrypted block devices and filesystems, with particular a
 
 An important distinction for this objective: **the exam explicitly requires practical knowledge of LUKS1 and eCryptfs, but only awareness or conceptual understanding of several newer technologies.** We will cover both the examinable legacy mechanisms and their modern operational alternatives.
 
-The official LPI 303-300 v3.0 objective lists `cryptsetup`, `cryptmount`, `/etc/crypttab`, `ecryptfsd`, `ecryptfs-*`, `mount.ecryptfs`, `umount.ecryptfs` and `pam_ecryptfs`\. [Linux Professional Institute (LPI)](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)
+The official LPI 303-300 v3.0 objective lists `cryptsetup`, `cryptmount`, `/etc/crypttab`, `ecryptfsd`, `ecryptfs-*`, `mount.ecryptfs`, `umount.ecryptfs` and `pam_ecryptfs`. [Linux Professional Institute (LPI)](https://www.lpi.org/our-certifications/exam-303-objectives/)
 
 ---
 
-## 1\. Learning objectives
+## 1. Learning objectives
 
-By the end of this lesson, you should be able to\:
+By the end of this lesson, you should be able to:
 
 1. Explain the difference between block-device encryption and filesystem-level encryption.
 2. Describe the Linux device-mapper and dm-crypt architecture.
-3. Create and manage a LUKS1 encrypted block device using `cryptsetup`\.
+3. Create and manage a LUKS1 encrypted block device using `cryptsetup`.
 4. Explain LUKS headers, keyslots, passphrases and volume keys.
 5. Open, close, inspect and recover LUKS encrypted devices.
-6. Configure persistent encrypted-device mappings using `/etc/crypttab`\.
-7. Explain plain dm-crypt and distinguish it from LUKS.
-8. Explain eCryptfs architecture and encrypted home-directory operation.
-9. Understand eCryptfs PAM integration and its login/logout implications.
-10. Explain the major differences between LUKS1 and LUKS2.
-11. Describe Clevis pins, TPM2 and Tang-based NBDE.
-12. Troubleshoot common encrypted-storage failures without destroying data.
+6. Configure persistent encrypted-device mappings using `/etc/crypttab`.
+7. Configure user-space encrypted targets and non-root mounting using `cryptmount` and `/etc/cryptmount/cmtab`.
+8. Explain plain dm-crypt and distinguish it from LUKS.
+9. Explain eCryptfs architecture and encrypted home-directory operation.
+10. Understand eCryptfs PAM integration and its login/logout implications.
+11. Explain the major differences between LUKS1 and LUKS2.
+12. Describe Clevis pins, TPM2 and Tang-based NBDE.
+13. Troubleshoot common encrypted-storage failures without destroying data.
 
 ---
 
-## 2\. Block-device encryption versus filesystem encryption
+## 2. Block-device encryption versus filesystem encryption
 
 Linux supports encryption at several storage layers.
 
-The two most important approaches for this objective are\:
+The two most important approaches for this objective are:
 
-- **Block-device encryption\:** encrypts data below the filesystem layer.
-- **Filesystem-level encryption\:** encrypts individual files or directory contents as part of filesystem operations.
+- **Block-device encryption:** encrypts data below the filesystem layer.
+- **Filesystem-level encryption:** encrypts individual files or directory contents as part of filesystem operations.
 
 ### 2.1 Block-device encryption
 
-A typical LUKS/dm-crypt storage stack looks like this\:
+A typical LUKS/dm-crypt storage stack looks like this:
 
 **Application and user data**
 
@@ -58,7 +59,7 @@ A typical LUKS/dm-crypt storage stack looks like this\:
 
 The filesystem operates on a virtual block device exposed by device-mapper. dm-crypt transparently encrypts and decrypts blocks as they pass between the filesystem and the underlying device.
 
-For example\:
+For example:
 
 ```
 /dev/sdb1
@@ -87,7 +88,7 @@ eCryptfs operates at the filesystem level.
 
 It is a stacked cryptographic filesystem: it sits above an underlying filesystem and presents a decrypted view to applications while storing encrypted file contents underneath.
 
-Conceptually\:
+Conceptually:
 
 ```
 Application
@@ -106,7 +107,7 @@ Underlying filesystem
 
 
 
-The distinction matters\:
+The distinction matters:
 
 | Property | dm-crypt/LUKS | eCryptfs |
 |--------|--------|--------|
@@ -121,7 +122,7 @@ The distinction matters\:
 
 Neither approach automatically protects data while it is accessible to an authorised running system.
 
-For example, after a LUKS volume has been unlocked and mounted\:
+For example, after a LUKS volume has been unlocked and mounted:
 
 - Processes with sufficient permissions can read the plaintext files.
 - Root-level compromise may expose mounted data.
@@ -133,13 +134,13 @@ A storage-encryption design must consider the complete data lifecycle, not only 
 
 ---
 
-## 3\. Linux device-mapper and dm-crypt
+## 3. Linux device-mapper and dm-crypt
 
 ### 3.1 Device-mapper
 
 Device-mapper is a Linux kernel framework that provides virtual block devices.
 
-It supports multiple targets, including\:
+It supports multiple targets, including:
 
 - Linear mappings.
 - Striped mappings.
@@ -149,7 +150,7 @@ It supports multiple targets, including\:
 
 dm-crypt is the device-mapper target responsible for transparent block-device encryption.
 
-The kernel exposes a mapped device, usually under\:
+The kernel exposes a mapped device, usually under:
 
 ```
 /dev/mapper/
@@ -157,7 +158,7 @@ The kernel exposes a mapped device, usually under\:
 
 
 
-The device-mapper subsystem can be inspected with\:
+The device-mapper subsystem can be inspected with:
 
 ```
 dmsetup ls
@@ -167,7 +168,7 @@ dmsetup table
 
 
 
-For encrypted devices, use\:
+For encrypted devices, use:
 
 ```
 cryptsetup status secure-data
@@ -181,7 +182,7 @@ The `cryptsetup` command provides a higher-level interface to dm-crypt and LUKS.
 
 The actual encryption transformation is selected when the encrypted mapping is created.
 
-Historically, dm-crypt configurations used combinations such as\:
+Historically, dm-crypt configurations used combinations such as:
 
 - AES-CBC
 - AES-XTS
@@ -202,13 +203,13 @@ Do not confuse XTS with GCM, which is an authenticated-encryption mode generally
 
 ---
 
-## 4\. LUKS architecture
+## 4. LUKS architecture
 
 LUKS stands for Linux Unified Key Setup.
 
 It provides a standard on-disk format for managing encrypted block devices using dm-crypt.
 
-The principal components are\:
+The principal components are:
 
 1. LUKS metadata/header.
 2. One or more keyslots.
@@ -225,7 +226,7 @@ Instead, the passphrase is processed through a key-derivation mechanism to prote
 
 The volume key performs the actual data encryption and decryption.
 
-Conceptually\:
+Conceptually:
 
 ```
 User passphrase
@@ -257,7 +258,7 @@ A keyslot stores key material protected by an unlocking credential.
 
 A LUKS device can contain multiple keyslots.
 
-This provides operational flexibility\:
+This provides operational flexibility:
 
 - Add a new recovery passphrase.
 - Remove a compromised passphrase.
@@ -281,17 +282,17 @@ The official objective specifically requires practical knowledge of LUKS1 and aw
 
 LUKS2 is the default format in many current `cryptsetup` deployments. The exact default depends on the installed version and distribution configuration.
 
-The Debian `cryptsetup` documentation explicitly describes `--type luks1` and `--type luks2`, with LUKS2 as the default in current versions. [Debian Manpages](https://manpages.debian.org/unstable/cryptsetup-bin/cryptsetup-luksFormat.8.en.html?utm_source=chatgpt.com)
+The Debian `cryptsetup` documentation explicitly describes `--type luks1` and `--type luks2`, with LUKS2 as the default in current versions. [Debian Manpages](https://manpages.debian.org/unstable/cryptsetup-bin/cryptsetup-luksFormat.8.en.html)
 
 ---
 
-## 5\. Practical LUKS1 administration with cryptsetup
+## 5. Practical LUKS1 administration with cryptsetup
 
 This is the most important command-line part of today's lesson.
 
 ### 5.1 Identify the target device
 
-Before any destructive operation\:
+Before any destructive operation:
 
 ```
 lsblk -o NAME,PATH,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS
@@ -299,7 +300,7 @@ lsblk -o NAME,PATH,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS
 
 
 
-Inspect a specific device\:
+Inspect a specific device:
 
 ```
 blkid
@@ -307,7 +308,7 @@ blkid
 
 
 
-Check whether it is mounted or in use\:
+Check whether it is mounted or in use:
 
 ```
 findmnt
@@ -319,7 +320,7 @@ findmnt
 
 ### 5.2 Create a LUKS1 volume
 
-For the exam, explicitly specify LUKS1\:
+For the exam, explicitly specify LUKS1:
 
 ```
 sudo cryptsetup luksFormat --type luks1 /dev/sdb1
@@ -343,7 +344,7 @@ sudo cryptsetup luksDump /dev/sdb1
 
 
 
-For LUKS1, inspect\:
+For LUKS1, inspect:
 
 - Version.
 - Cipher name.
@@ -363,7 +364,7 @@ sudo cryptsetup open /dev/sdb1 secure-data
 
 
 
-The device becomes available as\:
+The device becomes available as:
 
 ```
 /dev/mapper/secure-data
@@ -371,7 +372,7 @@ The device becomes available as\:
 
 
 
-The mapping can be inspected\:
+The mapping can be inspected:
 
 ```
 sudo cryptsetup status secure-data
@@ -381,7 +382,7 @@ sudo cryptsetup status secure-data
 
 ### 5.5 Create a filesystem
 
-After opening the mapping\:
+After opening the mapping:
 
 ```
 sudo mkfs.ext4 /dev/mapper/secure-data
@@ -389,7 +390,7 @@ sudo mkfs.ext4 /dev/mapper/secure-data
 
 
 
-Mount it\:
+Mount it:
 
 ```
 sudo mkdir -p /data/secure
@@ -402,7 +403,7 @@ Now applications can access the filesystem normally.
 
 ### 5.6 Close the encrypted mapping
 
-First unmount the filesystem\:
+First unmount the filesystem:
 
 ```
 sudo umount /data/secure
@@ -410,7 +411,7 @@ sudo umount /data/secure
 
 
 
-Then close the device\:
+Then close the device:
 
 ```
 sudo cryptsetup close secure-data
@@ -418,7 +419,7 @@ sudo cryptsetup close secure-data
 
 
 
-The mapped device disappears\:
+The mapped device disappears:
 
 ```
 /dev/mapper/secure-data
@@ -428,7 +429,7 @@ The mapped device disappears\:
 
 The underlying device remains encrypted.
 
-If a process still has files open, unmounting may fail with `target is busy`\. Identify the users rather than forcefully closing the mapping\:
+If a process still has files open, unmounting may fail with `target is busy`. Identify the users rather than forcefully closing the mapping:
 
 ```
 sudo fuser -vm /data/secure
@@ -438,7 +439,7 @@ sudo fuser -vm /data/secure
 
 ### 5.7 Add and remove keyslots
 
-Add another passphrase\:
+Add another passphrase:
 
 ```
 sudo cryptsetup luksAddKey /dev/sdb1
@@ -448,7 +449,7 @@ sudo cryptsetup luksAddKey /dev/sdb1
 
 The command normally asks for an existing valid credential before accepting the new one.
 
-Remove a particular keyslot\:
+Remove a particular keyslot:
 
 ```
 sudo cryptsetup luksKillSlot /dev/sdb1 1
@@ -456,7 +457,7 @@ sudo cryptsetup luksKillSlot /dev/sdb1 1
 
 
 
-The slot number is illustrative. Determine the actual keyslot layout with\:
+The slot number is illustrative. Determine the actual keyslot layout with:
 
 ```
 sudo cryptsetup luksDump /dev/sdb1
@@ -468,7 +469,7 @@ Removing the wrong keyslot can remove the only working recovery credential.
 
 ### 5.8 Change a passphrase
 
-A common operation is\:
+A common operation is:
 
 ```
 sudo cryptsetup luksChangeKey /dev/sdb1
@@ -484,7 +485,7 @@ For more complex key-management procedures, adding a new key and verifying that 
 
 ### 5.9 Back up the LUKS header
 
-A LUKS header backup is important for recovery from accidental header damage\:
+A LUKS header backup is important for recovery from accidental header damage:
 
 ```
 sudo cryptsetup luksHeaderBackup \
@@ -496,7 +497,7 @@ sudo cryptsetup luksHeaderBackup \
 
 The backup contains sensitive key-management metadata. Treat it as highly confidential.
 
-Protect it with\:
+Protect it with:
 
 - Restricted access.
 - Encrypted storage.
@@ -509,11 +510,11 @@ It also creates a security consideration: an old header backup may contain keysl
 
 ---
 
-## 6\. Plain dm-crypt
+## 6. Plain dm-crypt
 
 Plain dm-crypt provides block-device encryption without the LUKS metadata format.
 
-Example\:
+Example:
 
 ```
 sudo cryptsetup open \
@@ -525,7 +526,7 @@ sudo cryptsetup open \
 
 
 
-The resulting mapping is\:
+The resulting mapping is:
 
 ```
 /dev/mapper/plain-data
@@ -557,13 +558,13 @@ For normal Linux storage encryption, LUKS is generally the more manageable solut
 
 ---
 
-## 7\. Persistent encrypted mappings: /etc/crypttab
+## 7. Persistent encrypted mappings: /etc/crypttab
 
 `/etc/crypttab` defines encrypted block-device mappings that should be configured during system startup.
 
 It is similar in purpose to `/etc/fstab`, but applies to encrypted devices.
 
-A typical entry has four fields\:
+A typical entry has four fields:
 
 ```
 name    source-device    key-file    options
@@ -571,7 +572,7 @@ name    source-device    key-file    options
 
 
 
-For example\:
+For example:
 
 ```
 secure-data UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none luks
@@ -579,7 +580,7 @@ secure-data UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none luks
 
 
 
-The fields are\:
+The fields are:
 
 | Field | Meaning |
 |--------|--------|
@@ -592,7 +593,7 @@ The fields are\:
 
 Device paths such as `/dev/sdb1` may change after hardware or boot-order changes.
 
-Find the LUKS UUID\:
+Find the LUKS UUID:
 
 ```
 sudo cryptsetup luksUUID /dev/sdb1
@@ -600,7 +601,7 @@ sudo cryptsetup luksUUID /dev/sdb1
 
 
 
-Alternatively\:
+Alternatively:
 
 ```
 sudo blkid /dev/sdb1
@@ -608,7 +609,7 @@ sudo blkid /dev/sdb1
 
 
 
-Use the UUID in `/etc/crypttab`\.
+Use the UUID in `/etc/crypttab`.
 
 ### 7.2 Example with interactive passphrase
 
@@ -618,7 +619,7 @@ secure-data UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none luks
 
 
 
-This instructs the system to create a mapping called\:
+This instructs the system to create a mapping called:
 
 ```
 /dev/mapper/secure-data
@@ -657,7 +658,7 @@ A key file should be protected and ideally stored on a separate secure device or
 
 ### 7.5 /etc/fstab integration
 
-Once the mapping exists, mount it using `/etc/fstab`\:
+Once the mapping exists, mount it using `/etc/fstab`:
 
 ```
 /dev/mapper/secure-data /data/secure ext4 defaults 0 2
@@ -667,7 +668,7 @@ Once the mapping exists, mount it using `/etc/fstab`\:
 
 The startup dependency between crypttab and fstab is normally handled by systemd-generated units.
 
-Inspect them\:
+Inspect them:
 
 ```
 systemctl list-units 'systemd-cryptsetup*'
@@ -675,7 +676,7 @@ systemctl list-units 'systemd-cryptsetup*'
 
 
 
-For a particular mapping\:
+For a particular mapping:
 
 ```
 systemctl status systemd-cryptsetup@secure\x2ddata.service
@@ -687,7 +688,7 @@ The precise generated unit name and escaping depend on the mapping name.
 
 ### 7.6 Troubleshooting crypttab
 
-Inspect the file\:
+Inspect the file:
 
 ```
 cat /etc/crypttab
@@ -695,7 +696,7 @@ cat /etc/crypttab
 
 
 
-Inspect the LUKS UUID\:
+Inspect the LUKS UUID:
 
 ```
 cryptsetup luksUUID /dev/sdb1
@@ -703,7 +704,7 @@ cryptsetup luksUUID /dev/sdb1
 
 
 
-Check the systemd journal\:
+Check the systemd journal:
 
 ```
 journalctl -b | grep -i crypt
@@ -711,7 +712,7 @@ journalctl -b | grep -i crypt
 
 
 
-Check the mapping\:
+Check the mapping:
 
 ```
 cryptsetup status secure-data
@@ -719,7 +720,7 @@ cryptsetup status secure-data
 
 
 
-If the mapping is unavailable, investigate\:
+If the mapping is unavailable, investigate:
 
 - Wrong UUID.
 - Incorrect key file permissions.
@@ -731,7 +732,75 @@ If the mapping is unavailable, investigate\:
 
 ---
 
-## 8\. eCryptfs architecture
+## 8. Managing Encrypted Targets with cryptmount
+
+While `cryptsetup` and `/etc/crypttab` typically require administrative privileges to map devices and mount filesystems, `cryptmount` is an examinable utility designed to allow ordinary (non-root) users to manage encrypted filesystems on demand.
+
+### 8.1 Purpose and Key Benefits
+
+`cryptmount` provides:
+- **Non-root user mounting:** When configured with the `user` flag, unprivileged users can mount and unmount specific encrypted targets without `sudo`.
+- **Integrated operation:** It coordinates setting up the cryptographic mapping (via device-mapper / `dm-crypt` or `LUKS`) and mounting the underlying filesystem in a single user command.
+- **Support for raw partitions and loopback files:** Targets can be physical disk partitions or encrypted container files mounted via loop devices.
+
+### 8.2 Configuration: `/etc/cryptmount/cmtab`
+
+All targets managed by `cryptmount` are defined in the central configuration file `/etc/cryptmount/cmtab`.
+
+Example `/etc/cryptmount/cmtab` entry for a LUKS-backed user partition:
+
+```ini
+secure_user {
+    dev=/dev/sdb1
+    dir=/home/alice/secure
+    fstype=ext4
+    mountoptions=defaults,noexec
+    keyformat=luks
+    flags=user,netdev
+}
+```
+
+Key configuration options in `/etc/cryptmount/cmtab`:
+
+| Option | Meaning |
+|---|---|
+| `dev` | Underlying raw device, partition, or loopback image file |
+| `dir` | Target directory where decrypted storage is mounted |
+| `fstype` | Filesystem type contained inside the encrypted container (`ext4`, `xfs`, etc.) |
+| `mountoptions` | Standard options passed to the `mount` command |
+| `keyformat` | Key management scheme (`luks`, `openssl`, or raw passphrase) |
+| `flags` | Special attributes; the `user` flag permits non-root users to mount the target |
+
+### 8.3 cryptmount Command Usage
+
+Common command-line invocations:
+
+Mount an encrypted target:
+```bash
+cryptmount --mount secure_user
+# Or using the short flag:
+cryptmount -m secure_user
+```
+
+Unmount an encrypted target and release its device-mapper mapping:
+```bash
+cryptmount --unmount secure_user
+# Or using the short flag:
+cryptmount -u secure_user
+```
+
+Check the status of a target:
+```bash
+cryptmount --status secure_user
+# Or using the short flag:
+cryptmount -S secure_user
+```
+
+!!! tip "Exam Tip: `/etc/crypttab` vs. `/etc/cryptmount/cmtab`"
+    - `/etc/crypttab` is system-wide, processed during system boot (or by `systemd-cryptsetup-generator`), and is designed for system services, swap, and automated volume mappings.
+    - `/etc/cryptmount/cmtab` is specifically for the `cryptmount` utility to allow fine-grained, non-root user mounting on demand.
+
+## 9. eCryptfs architecture
 
 eCryptfs is a stacked cryptographic filesystem.
 
@@ -743,7 +812,7 @@ The syllabus explicitly includes eCryptfs, including home-directory encryption a
 
 An eCryptfs mount presents a plaintext view to applications.
 
-For example\:
+For example:
 
 ```
 /home/user/
@@ -755,7 +824,7 @@ may be the decrypted view of encrypted data stored elsewhere.
 
 The underlying filesystem contains encrypted file contents and encrypted representations of filenames.
 
-When an application reads a file\:
+When an application reads a file:
 
 1. The application opens the plaintext path.
 2. The VFS layer directs access through eCryptfs.
@@ -767,14 +836,14 @@ Writes follow the reverse path.
 
 ### 8.2 Advantages and limitations
 
-Advantages\:
+Advantages:
 
 - Can encrypt selected directories rather than an entire disk.
 - Individual files can be encrypted independently.
 - Can integrate with login authentication.
 - Allows encrypted data to coexist with unencrypted filesystems.
 
-Limitations\:
+Limitations:
 
 - Underlying filesystem metadata is not necessarily hidden.
 - File access patterns may be visible.
@@ -786,9 +855,9 @@ eCryptfs is therefore important for the examination and for understanding older 
 
 ---
 
-## 9\. eCryptfs tools and commands
+## 10. eCryptfs tools and commands
 
-The official objective includes the following utilities\:
+The official objective includes the following utilities:
 
 ```
 ecryptfsd
@@ -802,7 +871,7 @@ pam_ecryptfs
 
 Some commands may not be installed by default.
 
-On Ubuntu-based systems, the relevant package has historically been\:
+On Ubuntu-based systems, the relevant package has historically been:
 
 ```
 sudo apt install ecryptfs-utils
@@ -812,11 +881,11 @@ sudo apt install ecryptfs-utils
 
 Package availability and support vary by distribution release. Verify availability before planning a production deployment.
 
-The eCryptfs documentation provides the associated manual pages. [Documentation](https://www.ecryptfs.org/documentation?utm_source=chatgpt.com)
+The eCryptfs documentation provides the associated manual pages. [Documentation](https://www.ecryptfs.org/documentation)
 
 ### 9.1 Set up a private encrypted directory
 
-A commonly used command is\:
+A commonly used command is:
 
 ```
 ecryptfs-setup-private
@@ -828,7 +897,7 @@ It configures an encrypted private directory, generally under the user's home di
 
 The exact interaction and options depend on the package version.
 
-The setup process typically creates\:
+The setup process typically creates:
 
 - An encrypted backing directory.
 - A decrypted mount point.
@@ -845,7 +914,7 @@ ecryptfs-mount-private
 
 
 
-Unmount it\:
+Unmount it:
 
 ```
 ecryptfs-umount-private
@@ -853,7 +922,7 @@ ecryptfs-umount-private
 
 
 
-Inspect the mount\:
+Inspect the mount:
 
 ```
 mount | grep ecryptfs
@@ -861,7 +930,7 @@ mount | grep ecryptfs
 
 
 
-Or\:
+Or:
 
 ```
 findmnt -t ecryptfs
@@ -871,7 +940,7 @@ findmnt -t ecryptfs
 
 ### 9.3 Recover an encrypted directory
 
-A common recovery utility is\:
+A common recovery utility is:
 
 ```
 ecryptfs-recover-private
@@ -885,7 +954,7 @@ This is useful when a user account has been damaged or when encrypted data needs
 
 ### 9.4 Key management
 
-Some relevant utilities include\:
+Some relevant utilities include:
 
 ```
 ecryptfs-add-passphrase
@@ -899,7 +968,7 @@ ecryptfs-insert-wrapped-passphrase-into-keyring
 
 These commands manage passphrase material and the kernel keyring.
 
-A critical distinction\:
+A critical distinction:
 
 - A wrapped passphrase is protected key material.
 - An unwrapped passphrase is sensitive plaintext credential material.
@@ -909,7 +978,7 @@ Never expose an unwrapped passphrase in shell history, process listings, logs or
 
 ---
 
-## 10\. PAM integration with eCryptfs
+## 11. PAM integration with eCryptfs
 
 PAM integration is one of the most important conceptual parts of this objective.
 
@@ -923,7 +992,7 @@ The login process authenticates the user's credentials through PAM.
 
 The eCryptfs PAM module can use the authentication session to make the necessary encryption key material available and mount the encrypted home directory.
 
-Conceptually\:
+Conceptually:
 
 ```
 User login
@@ -948,9 +1017,9 @@ User session starts
 
 During logout, the relevant session handling may unmount the encrypted directory, subject to the exact PAM stack and whether other processes still hold it open.
 
-### 10.2 pam\_ecryptfs
+### 10.2 pam_ecryptfs
 
-The PAM module is\:
+The PAM module is:
 
 ```
 pam_ecryptfs.so
@@ -958,7 +1027,7 @@ pam_ecryptfs.so
 
 
 
-Typical PAM configuration files on Debian/Ubuntu include\:
+Typical PAM configuration files on Debian/Ubuntu include:
 
 ```
 /etc/pam.d/common-auth
@@ -977,7 +1046,7 @@ The module is typically integrated into the authentication and session stages.
 
 PAM configuration errors can lock users out or cause encrypted home directories not to mount.
 
-For that reason\:
+For that reason:
 
 - Keep a working root or recovery console.
 - Back up PAM configuration before modifying it.
@@ -1001,7 +1070,7 @@ This is particularly relevant to public-key-only authentication and automated se
 
 ---
 
-## 11\. LUKS2 and modern storage encryption
+## 12. LUKS2 and modern storage encryption
 
 Although LUKS1 is the practical focus for the exam, modern Linux installations commonly use LUKS2.
 
@@ -1013,7 +1082,7 @@ sudo cryptsetup luksFormat --type luks2 /dev/sdb1
 
 
 
-Inspect it\:
+Inspect it:
 
 ```
 sudo cryptsetup luksDump /dev/sdb1
@@ -1021,7 +1090,7 @@ sudo cryptsetup luksDump /dev/sdb1
 
 
 
-Open it\:
+Open it:
 
 ```
 sudo cryptsetup open /dev/sdb1 secure-data
@@ -1029,7 +1098,7 @@ sudo cryptsetup open /dev/sdb1 secure-data
 
 
 
-The basic administration workflow remains familiar\:
+The basic administration workflow remains familiar:
 
 ```
 luksFormat
@@ -1075,7 +1144,7 @@ Tokens allow external mechanisms to associate unlocking information or policies 
 
 This is particularly relevant to Clevis integration.
 
-Inspect token metadata\:
+Inspect token metadata:
 
 ```
 sudo cryptsetup luksDump /dev/sdb1
@@ -1087,7 +1156,7 @@ The token section is useful when troubleshooting automated unlocking.
 
 ---
 
-## 12\. Clevis, TPM 2.0 and Network Bound Disk Encryption
+## 13. Clevis, TPM 2.0 and Network Bound Disk Encryption
 
 This is a conceptual part of the objective, but it is increasingly important in real Linux operations.
 
@@ -1095,7 +1164,7 @@ This is a conceptual part of the objective, but it is increasingly important in 
 
 Traditional full-disk encryption often requires a human to enter a passphrase during boot.
 
-This is secure against many physical theft scenarios, but creates operational difficulties for\:
+This is secure against many physical theft scenarios, but creates operational difficulties for:
 
 - Remote servers.
 - Headless systems.
@@ -1109,11 +1178,11 @@ Clevis and Tang provide mechanisms for automated unlocking under defined conditi
 
 Clevis is a pluggable framework for automated decryption.
 
-It supports different mechanisms, called **pins**\.
+It supports different mechanisms, called **pins**.
 
 A pin describes how the client obtains the material required to decrypt something.
 
-Relevant pins include\:
+Relevant pins include:
 
 - `tpm2`
 - `tang`
@@ -1147,7 +1216,7 @@ Tang is a network service used for Network Bound Disk Encryption.
 
 The idea is to bind automatic unlocking to the availability of a trusted network service.
 
-A simplified architecture\:
+A simplified architecture:
 
 **Encrypted Linux client**
 
@@ -1161,7 +1230,7 @@ Client can reach Tang service
 
 Provides public-key-based unbinding service
 
-Tang has an important architectural property\:
+Tang has an important architectural property:
 
 **Tang does not store or receive the client's volume encryption key.**
 
@@ -1175,7 +1244,7 @@ The Tang server's public advertisement must be trusted during provisioning. If t
 
 A Clevis pin is a plugin implementing a particular unlocking mechanism.
 
-Examples\:
+Examples:
 
 | Pin | Purpose |
 |--------|--------|
@@ -1192,13 +1261,13 @@ Clevis supports both LUKS1 and LUKS2, but the metadata storage differs.
 - LUKS1 commonly uses the additional `luksmeta` mechanism.
 - LUKS2 stores Clevis-related state in its token metadata.
 
-Red Hat's documentation explicitly distinguishes these approaches. [Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/epub/security_hardening/audit-system-architecture_auditing-the-system?utm_source=chatgpt.com)[Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/security_hardening/managing-sudo-access?utm_source=chatgpt.com)
+Red Hat's documentation explicitly distinguishes these approaches. [Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/epub/security_hardening/audit-system-architecture_auditing-the-system)[Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/security_hardening/managing-sudo-access)
 
 This is a useful examination distinction.
 
 ### 12.7 Example Clevis commands
 
-For a LUKS device, a typical Tang binding command is\:
+For a LUKS device, a typical Tang binding command is:
 
 ```
 sudo clevis luks bind \
@@ -1209,7 +1278,7 @@ sudo clevis luks bind \
 
 
 
-A TPM2 binding is conceptually similar\:
+A TPM2 binding is conceptually similar:
 
 ```
 sudo clevis luks bind \
@@ -1222,7 +1291,7 @@ sudo clevis luks bind \
 
 Exact package names, options and integration with initramfs differ by distribution.
 
-For example, RHEL-family systems commonly use packages such as\:
+For example, RHEL-family systems commonly use packages such as:
 
 ```
 clevis
@@ -1240,7 +1309,7 @@ The important point for the exam is to understand what the pins do and how they 
 
 Automated unlocking improves availability but changes the threat model.
 
-Consider\:
+Consider:
 
 - What happens if the TPM is replaced?
 - What happens after a firmware or bootloader update?
@@ -1254,13 +1323,13 @@ NBDE is not a replacement for sound physical security, network segmentation or r
 
 ---
 
-## 13\. Practical lab: LUKS1 using a loopback device
+## 14. Practical lab: LUKS1 using a loopback device
 
 This lab creates an encrypted virtual block device backed by a regular file. It avoids modifying a physical disk.
 
 (Safe laboratory method)
 
-Assumptions\:
+Assumptions:
 
 - A disposable Linux VM.
 - Root or sudo privileges.
@@ -1279,7 +1348,7 @@ truncate -s 256M luks1.img
 
 
 
-Attach it as a loop device\:
+Attach it as a loop device:
 
 ```
 sudo losetup --find --show luks1.img
@@ -1287,7 +1356,7 @@ sudo losetup --find --show luks1.img
 
 
 
-Record the returned device, for example\:
+Record the returned device, for example:
 
 ```
 /dev/loop0
@@ -1305,7 +1374,7 @@ sudo cryptsetup luksFormat \
 
 
 
-Inspect the header\:
+Inspect the header:
 
 ```
 sudo cryptsetup luksDump /dev/loop0
@@ -1321,7 +1390,7 @@ sudo cryptsetup open /dev/loop0 lab-secure
 
 
 
-Check\:
+Check:
 
 ```
 sudo cryptsetup status lab-secure
@@ -1337,7 +1406,7 @@ sudo mkfs.ext4 /dev/mapper/lab-secure
 
 
 
-Mount it\:
+Mount it:
 
 ```
 sudo mkdir -p /mnt/luks-lab
@@ -1346,7 +1415,7 @@ sudo mount /dev/mapper/lab-secure /mnt/luks-lab
 
 
 
-Create a test file\:
+Create a test file:
 
 ```
 echo "LPIC-3 Security encrypted storage lab" |
@@ -1355,7 +1424,7 @@ echo "LPIC-3 Security encrypted storage lab" |
 
 
 
-Verify\:
+Verify:
 
 ```
 sudo cat /mnt/luks-lab/test.txt
@@ -1372,7 +1441,7 @@ sudo cryptsetup close lab-secure
 
 
 
-Reopen\:
+Reopen:
 
 ```
 sudo cryptsetup open /dev/loop0 lab-secure
@@ -1381,7 +1450,7 @@ sudo mount /dev/mapper/lab-secure /mnt/luks-lab
 
 
 
-Check the file\:
+Check the file:
 
 ```
 cat /mnt/luks-lab/test.txt
@@ -1393,7 +1462,7 @@ The data remains available because the underlying image is encrypted but the LUK
 
 ### Lab F — Verify that the underlying data is encrypted
 
-Unmount and close again\:
+Unmount and close again:
 
 ```
 sudo umount /mnt/luks-lab
@@ -1402,7 +1471,7 @@ sudo cryptsetup close lab-secure
 
 
 
-Inspect the image\:
+Inspect the image:
 
 ```
 sudo strings luks1.img | head
@@ -1416,7 +1485,7 @@ This is only a demonstration, not a rigorous cryptographic test. The LUKS header
 
 ### Lab G — Header backup and recovery
 
-Back up the header\:
+Back up the header:
 
 ```
 sudo cryptsetup luksHeaderBackup \
@@ -1426,7 +1495,7 @@ sudo cryptsetup luksHeaderBackup \
 
 
 
-Inspect the backup\:
+Inspect the backup:
 
 ```
 ls -lh luks1-header.img
@@ -1440,7 +1509,7 @@ Do not experiment with restoring the header on the only copy of your test image.
 
 ### Lab H — Clean up
 
-Unmount if necessary\:
+Unmount if necessary:
 
 ```
 sudo umount /mnt/luks-lab
@@ -1448,7 +1517,7 @@ sudo umount /mnt/luks-lab
 
 
 
-Close the mapping\:
+Close the mapping:
 
 ```
 sudo cryptsetup close lab-secure
@@ -1456,7 +1525,7 @@ sudo cryptsetup close lab-secure
 
 
 
-Detach the loop device\:
+Detach the loop device:
 
 ```
 sudo losetup -d /dev/loop0
@@ -1464,7 +1533,7 @@ sudo losetup -d /dev/loop0
 
 
 
-Remove the test image only after confirming that the mapping is closed and the loop device detached\:
+Remove the test image only after confirming that the mapping is closed and the loop device detached:
 
 ```
 rm luks1.img luks1-header.img
@@ -1474,11 +1543,11 @@ rm luks1.img luks1-header.img
 
 ---
 
-## 14\. Troubleshooting scenarios
+## 15. Troubleshooting scenarios
 
 ### Scenario 1 — `No key available with this passphrase`
 
-Possible causes\:
+Possible causes:
 
 - Wrong passphrase.
 - Wrong LUKS device.
@@ -1486,7 +1555,7 @@ Possible causes\:
 - Damaged LUKS header.
 - Keyboard-layout differences during passphrase entry.
 
-Investigate\:
+Investigate:
 
 ```
 sudo cryptsetup luksDump /dev/sdb1
@@ -1499,7 +1568,7 @@ Do not repeatedly modify the header while diagnosing the issue.
 
 ### Scenario 2 — LUKS device opens, but filesystem mounting fails
 
-Symptoms\:
+Symptoms:
 
 ```
 wrong fs type, bad option, bad superblock
@@ -1507,14 +1576,14 @@ wrong fs type, bad option, bad superblock
 
 
 
-Possible causes\:
+Possible causes:
 
 - No filesystem was created inside the mapped device.
 - The wrong device was formatted.
 - Filesystem metadata is damaged.
 - The mapping points to a different encrypted volume.
 
-Check\:
+Check:
 
 ```
 lsblk -f
@@ -1528,7 +1597,7 @@ Do not immediately run `mkfs` to fix a mounting problem. That would overwrite ex
 
 ### Scenario 3 — `/etc/crypttab` mapping does not appear at boot
 
-Investigate\:
+Investigate:
 
 ```
 systemctl status systemd-cryptsetup@secure\x2ddata.service
@@ -1537,7 +1606,7 @@ journalctl -b | grep -i crypt
 
 
 
-Check\:
+Check:
 
 - UUID correctness.
 - Device availability.
@@ -1548,7 +1617,7 @@ Check\:
 
 After modifying initramfs-related encryption configuration, regenerate the initramfs using the distribution's supported tools.
 
-Debian/Ubuntu commonly use\:
+Debian/Ubuntu commonly use:
 
 ```
 sudo update-initramfs -u
@@ -1556,11 +1625,11 @@ sudo update-initramfs -u
 
 
 
-RHEL-family systems generally use `dracut`\.
+RHEL-family systems generally use `dracut`.
 
 ### Scenario 4 — eCryptfs directory is mounted but files are unreadable
 
-Possible causes\:
+Possible causes:
 
 - Incorrect key material.
 - Wrong mount options.
@@ -1569,7 +1638,7 @@ Possible causes\:
 - Incorrect ownership or permissions.
 - Underlying encrypted files have been damaged.
 
-Useful commands\:
+Useful commands:
 
 ```
 mount | grep ecryptfs
@@ -1579,7 +1648,7 @@ ecryptfs-recover-private
 
 
 
-Check the eCryptfs logs and kernel messages\:
+Check the eCryptfs logs and kernel messages:
 
 ```
 journalctl -k
@@ -1589,7 +1658,7 @@ journalctl -k
 
 ### Scenario 5 — PAM login succeeds but encrypted home directory is not mounted
 
-Investigate\:
+Investigate:
 
 - Whether `pam_ecryptfs.so` is installed.
 - Whether the relevant PAM stack contains the module.
@@ -1603,7 +1672,7 @@ Do not experiment on the only administrator account.
 
 A firmware or boot-chain change may alter PCR measurements.
 
-Investigate\:
+Investigate:
 
 - Current PCR values.
 - The TPM policy used when binding.
@@ -1616,7 +1685,7 @@ Do not remove the recovery credential simply because automatic TPM unlocking wor
 
 ### Scenario 7 — NBDE unlock fails because Tang is unavailable
 
-Possible causes\:
+Possible causes:
 
 - DNS failure.
 - Routing or firewall problem.
@@ -1629,7 +1698,7 @@ Remember that an NBDE client may be unable to unlock automatically when it is ou
 
 ---
 
-## 15\. Key facts and terminology to remember
+## 16. Key facts and terminology to remember
 
 | Term | Meaning |
 |--------|--------|
@@ -1665,7 +1734,7 @@ Remember that an NBDE client may be unable to unlock automatically when it is ou
 
 ---
 
-## 16\. Exam-style questions
+## 17. Exam-style questions
 
 ### Question 1
 
@@ -1799,29 +1868,45 @@ TPM-based policies can depend on measured boot state. Changes to firmware, bootl
 
 ---
 
-## 17\. Authoritative references
+### Fill-in-the-Blank Questions
 
-- **LPI — Official LPIC-3 Security 303-300 objectives, version 3.0\:** [Official exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)
-- **cryptsetup — upstream project and documentation\:** [cryptsetup source and documentation](https://gitlab.com/cryptsetup/cryptsetup)
-- **Debian man page — `cryptsetup luksFormat`\:** [LUKS format command](https://manpages.debian.org/unstable/cryptsetup-bin/cryptsetup-luksFormat.8.en.html?utm_source=chatgpt.com)
-- **eCryptfs documentation\:** [eCryptfs manual pages](https://www.ecryptfs.org/documentation?utm_source=chatgpt.com)
-- **Red Hat — NBDE and Clevis/Tang architecture\:** [Security hardening and NBDE](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/security_hardening/managing-sudo-access?utm_source=chatgpt.com)
-- **Red Hat — Clevis TPM2 and PCR policies\:** [TPM2 policy-based unlocking](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/pdf/security_hardening/red_hat_enterprise_linux-9-security_hardening-en-us.pdf?utm_source=chatgpt.com#page=155)
-- **Linux kernel — device mapper documentation\:** [Device-mapper documentation](https://docs.kernel.org/admin-guide/device-mapper/)
+### Question 11
+Which configuration file is used by `cryptmount` to define encrypted filesystem targets and user permissions?
 
-**Distribution note\:** Debian 12, Ubuntu 22.04/24.04 and RHEL-family releases may differ in cryptsetup defaults, eCryptfs package availability, initramfs tooling, Clevis integration and systemd-generated units. Always inspect the installed versions and local manual pages. In particular, do not assume that eCryptfs is supported or readily installable on every current distribution.
+**Answer:** `/etc/cryptmount/cmtab`
+
+### Question 12
+Which `cryptsetup` action displays the LUKS header, cipher specifications, UUID, and active keyslots of an encrypted device?
+
+**Answer:** `luksDump` (or `cryptsetup luksDump`)
+
+### Question 13
+Which system configuration file is read at boot to configure dm-crypt mappings before entries in `/etc/fstab` are mounted?
+
+**Answer:** `/etc/crypttab`
 
 ---
 
-## Progress
+## 18. Authoritative references
 
-| Status | Objective |
+- **LPI — Official LPIC-3 Security 303-300 objectives, version 3.0:** [Official exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/)
+- **cryptsetup — upstream project and documentation:** [cryptsetup source and documentation](https://gitlab.com/cryptsetup/cryptsetup)
+- **Debian man page — `cryptsetup luksFormat`:** [LUKS format command](https://manpages.debian.org/unstable/cryptsetup-bin/cryptsetup-luksFormat.8.en.html)
+- **eCryptfs documentation:** [eCryptfs manual pages](https://www.ecryptfs.org/documentation)
+- **Red Hat — NBDE and Clevis/Tang architecture:** [Security hardening and NBDE](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/security_hardening/managing-sudo-access)
+- **Red Hat — Clevis TPM2 and PCR policies:** [TPM2 policy-based unlocking](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/pdf/security_hardening/red_hat_enterprise_linux-9-security_hardening-en-us.pdf#page=155)
+- **Linux kernel — device mapper documentation:** [Device-mapper documentation](https://docs.kernel.org/admin-guide/device-mapper/)
+
+**Distribution note:** Debian 12, Ubuntu 22.04/24.04 and RHEL-family releases may differ in cryptsetup defaults, eCryptfs package availability, initramfs tooling, Clevis integration and systemd-generated units. Always inspect the installed versions and local manual pages. In particular, do not assume that eCryptfs is supported or readily installable on every current distribution.
+
+---
+
+## Chapter Summary & Next Steps
+
+| Status | Official Objective |
 |--------|--------|
-| Completed | 331.1 — X.509 Certificates and Public Key Infrastructures |
-| Completed | 331.2 — X.509 Certificates for Encryption, Signing and Authentication |
-| (Completed today) | **331.3 — Encrypted File Systems** |
-| Next | **331.4 — DNS and Cryptography** |
+| Completed | [331.1 — X.509 Certificates and Public Key Infrastructures](331-1-x509-certificates-pki.md) |
+| Completed | [331.2 — X.509 Certificates for Encryption, Signing and Authentication](331-2-certificates-for-signing-and-authentication.md) |
+| **Completed** | **331.3 — Encrypted File Systems** |
 
-**Practical checkpoint\:** create a LUKS1 loopback volume, open it, create a filesystem, mount it, close it and reopen it. Then explain why `/etc/crypttab` and `/etc/fstab` have different responsibilities, and why losing the LUKS header or every valid keyslot can make recovery impossible.
-
-The next lesson will cover DNSSEC, BIND 9.7+, DNSKEY, DS, RRSIG, NSEC/NSEC3, key signing and zone signing keys, key rollover, CAA, DANE, TSIG, and awareness of DNS over TLS and DNS over HTTPS.
+**Practical checkpoint:** Create a LUKS loopback volume, open it, create a filesystem, mount it, close it and reopen it. Configure `/etc/crypttab` and `/etc/cryptmount/cmtab`, and explain why losing the LUKS header or all keyslots renders the volume permanently unrecoverable.
