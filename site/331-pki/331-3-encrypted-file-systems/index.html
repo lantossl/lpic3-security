@@ -1,0 +1,4039 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical learning material for LPIC-3 Security, exam 303-300">
+      
+      
+        <meta name="author" content="Personal Study Project">
+      
+      
+        <link rel="canonical" href="https://lantossl.github.io/lpic3-security/331-pki/331-3-encrypted-file-systems/">
+      
+      
+      
+      
+        <link rel="prev" href="../331-2-certifications-for-signing-and-authentication/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>LPIC-3 Security (303-300, version 3.0) — Lesson 3 - LPIC-3 Security Study Guide</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="LPIC-3 Security Study Guide" class="md-header__button md-logo" aria-label="LPIC-3 Security Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LPIC-3 Security Study Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              LPIC-3 Security (303-300, version 3.0) — Lesson 3
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/lantossl/lpic3-security" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="LPIC-3 Security Study Guide" class="md-nav__button md-logo" aria-label="LPIC-3 Security Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    LPIC-3 Security Study Guide
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lantossl/lpic3-security" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LPIC-3 Security Study Guide
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../markdown/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>Markdown</title><path d="M22.27 19.385H1.73A1.73 1.73 0 0 1 0 17.655V6.345a1.73 1.73 0 0 1 1.73-1.73h20.54A1.73 1.73 0 0 1 24 6.345v11.308a1.73 1.73 0 0 1-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Markdown in 5min
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  331 pki
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  331 pki
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../331-1-x509-certificates-pki/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LPIC-3 Security (303-300) — Lesson 1
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../331-2-certifications-for-signing-and-authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LPIC-3 Security (303-300, version 3.0) — Lesson 2
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LPIC-3 Security (303-300, version 3.0) — Lesson 3
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  LPIC-3 Security (303-300, version 3.0) — Lesson 3
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#3313-encrypted-file-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        331.3 — Encrypted File Systems
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Learning objectives
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-block-device-encryption-versus-filesystem-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Block-device encryption versus filesystem encryption
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Block-device encryption versus filesystem encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-block-device-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Block-device encryption
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-filesystem-level-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 Filesystem-level encryption
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-what-encryption-does-not-protect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3 What encryption does not protect
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-linux-device-mapper-and-dm-crypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Linux device-mapper and dm-crypt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Linux device-mapper and dm-crypt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-device-mapper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 Device-mapper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-encryption-algorithms-and-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 Encryption algorithms and modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-luks-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. LUKS architecture
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. LUKS architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-passphrase-versus-volume-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.1 Passphrase versus volume key
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-keyslots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.2 Keyslots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-luks1-and-luks2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3 LUKS1 and LUKS2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-practical-luks1-administration-with-cryptsetup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Practical LUKS1 administration with cryptsetup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Practical LUKS1 administration with cryptsetup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-identify-the-target-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.1 Identify the target device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-create-a-luks1-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.2 Create a LUKS1 volume
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-inspect-the-luks-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.3 Inspect the LUKS header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-open-the-encrypted-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.4 Open the encrypted device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-create-a-filesystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.5 Create a filesystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-close-the-encrypted-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.6 Close the encrypted mapping
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-add-and-remove-keyslots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.7 Add and remove keyslots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-change-a-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.8 Change a passphrase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-back-up-the-luks-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.9 Back up the LUKS header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-plain-dm-crypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Plain dm-crypt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Plain dm-crypt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-plain-dm-crypt-versus-luks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.1 Plain dm-crypt versus LUKS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-persistent-encrypted-mappings-etccrypttab" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Persistent encrypted mappings: /etc/crypttab
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Persistent encrypted mappings: &#x2f;etc&#x2f;crypttab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-use-uuid-instead-of-device-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.1 Use UUID instead of device name
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-example-with-interactive-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.2 Example with interactive passphrase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-example-with-a-key-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.3 Example with a key file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-common-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.4 Common options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-etcfstab-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.5 /etc/fstab integration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-troubleshooting-crypttab" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.6 Troubleshooting crypttab
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ecryptfs-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. eCryptfs architecture
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. eCryptfs architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-how-ecryptfs-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8.1 How eCryptfs works
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-advantages-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8.2 Advantages and limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ecryptfs-tools-and-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. eCryptfs tools and commands
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. eCryptfs tools and commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-set-up-a-private-encrypted-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.1 Set up a private encrypted directory
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-mount-a-private-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.2 Mount a private directory
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-recover-an-encrypted-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.3 Recover an encrypted directory
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-key-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.4 Key management
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-pam-integration-with-ecryptfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. PAM integration with eCryptfs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. PAM integration with eCryptfs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-why-pam-is-involved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.1 Why PAM is involved
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-pam_ecryptfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.2 pam_ecryptfs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-important-security-implications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.3 Important security implications
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-ecryptfs-and-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.4 eCryptfs and SSH
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-luks2-and-modern-storage-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. LUKS2 and modern storage encryption
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. LUKS2 and modern storage encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-create-a-luks2-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11.1 Create a LUKS2 device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-argon2-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11.2 Argon2 key derivation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-luks2-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11.3 LUKS2 tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-clevis-tpm-20-and-network-bound-disk-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. Clevis, TPM 2.0 and Network Bound Disk Encryption
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Clevis, TPM 2.0 and Network Bound Disk Encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-the-problem-with-unattended-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.1 The problem with unattended encryption
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-clevis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.2 Clevis
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-tpm-20-pin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.3 TPM 2.0 pin
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-tang-and-nbde" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.4 Tang and NBDE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-clevis-pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.5 Clevis pins
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#126-luks1-versus-luks2-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.6 LUKS1 versus LUKS2 integration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#127-example-clevis-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.7 Example Clevis commands
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#128-operational-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.8 Operational risks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-practical-lab-luks1-using-a-loopback-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. Practical lab: LUKS1 using a loopback device
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Practical lab: LUKS1 using a loopback device">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-a-create-a-backing-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab A — Create a backing file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-b-initialise-luks1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab B — Initialise LUKS1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-c-open-the-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab C — Open the device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-d-create-a-filesystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab D — Create a filesystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-e-close-and-reopen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab E — Close and reopen
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-f-verify-that-the-underlying-data-is-encrypted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab F — Verify that the underlying data is encrypted
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-g-header-backup-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab G — Header backup and recovery
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-h-clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab H — Clean up
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-troubleshooting-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        14. Troubleshooting scenarios
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Troubleshooting scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-no-key-available-with-this-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 1 — <code>No key available with this passphrase</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-luks-device-opens-but-filesystem-mounting-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 2 — LUKS device opens, but filesystem mounting fails
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-3-etccrypttab-mapping-does-not-appear-at-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 3 — <code>/etc/crypttab</code> mapping does not appear at boot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-4-ecryptfs-directory-is-mounted-but-files-are-unreadable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 4 — eCryptfs directory is mounted but files are unreadable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-5-pam-login-succeeds-but-encrypted-home-directory-is-not-mounted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 5 — PAM login succeeds but encrypted home directory is not mounted
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-6-clevis-tpm2-unlock-fails-after-a-firmware-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 6 — Clevis TPM2 unlock fails after a firmware update
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-7-nbde-unlock-fails-because-tang-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 7 — NBDE unlock fails because Tang is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-key-facts-and-terminology-to-remember" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        15. Key facts and terminology to remember
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Key facts and terminology to remember">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#five-important-exam-distinctions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Five important exam distinctions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-exam-style-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        16. Exam-style questions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Exam-style questions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 8
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 9
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 10
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-authoritative-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        17. Authoritative references
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Progress
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#3313-encrypted-file-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        331.3 — Encrypted File Systems
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Learning objectives
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-block-device-encryption-versus-filesystem-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Block-device encryption versus filesystem encryption
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Block-device encryption versus filesystem encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-block-device-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Block-device encryption
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-filesystem-level-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 Filesystem-level encryption
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-what-encryption-does-not-protect" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3 What encryption does not protect
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-linux-device-mapper-and-dm-crypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Linux device-mapper and dm-crypt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Linux device-mapper and dm-crypt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-device-mapper" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 Device-mapper
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-encryption-algorithms-and-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 Encryption algorithms and modes
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-luks-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. LUKS architecture
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. LUKS architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-passphrase-versus-volume-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.1 Passphrase versus volume key
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-keyslots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.2 Keyslots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-luks1-and-luks2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4.3 LUKS1 and LUKS2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-practical-luks1-administration-with-cryptsetup" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Practical LUKS1 administration with cryptsetup
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Practical LUKS1 administration with cryptsetup">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-identify-the-target-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.1 Identify the target device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-create-a-luks1-volume" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.2 Create a LUKS1 volume
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-inspect-the-luks-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.3 Inspect the LUKS header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-open-the-encrypted-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.4 Open the encrypted device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-create-a-filesystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.5 Create a filesystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-close-the-encrypted-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.6 Close the encrypted mapping
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-add-and-remove-keyslots" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.7 Add and remove keyslots
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-change-a-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.8 Change a passphrase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-back-up-the-luks-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5.9 Back up the LUKS header
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-plain-dm-crypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Plain dm-crypt
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Plain dm-crypt">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-plain-dm-crypt-versus-luks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6.1 Plain dm-crypt versus LUKS
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-persistent-encrypted-mappings-etccrypttab" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Persistent encrypted mappings: /etc/crypttab
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Persistent encrypted mappings: &#x2f;etc&#x2f;crypttab">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-use-uuid-instead-of-device-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.1 Use UUID instead of device name
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-example-with-interactive-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.2 Example with interactive passphrase
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-example-with-a-key-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.3 Example with a key file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-common-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.4 Common options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-etcfstab-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.5 /etc/fstab integration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#76-troubleshooting-crypttab" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7.6 Troubleshooting crypttab
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ecryptfs-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. eCryptfs architecture
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. eCryptfs architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-how-ecryptfs-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8.1 How eCryptfs works
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-advantages-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8.2 Advantages and limitations
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ecryptfs-tools-and-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. eCryptfs tools and commands
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. eCryptfs tools and commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-set-up-a-private-encrypted-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.1 Set up a private encrypted directory
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-mount-a-private-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.2 Mount a private directory
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-recover-an-encrypted-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.3 Recover an encrypted directory
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-key-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9.4 Key management
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-pam-integration-with-ecryptfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. PAM integration with eCryptfs
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. PAM integration with eCryptfs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-why-pam-is-involved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.1 Why PAM is involved
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-pam_ecryptfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.2 pam_ecryptfs
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#103-important-security-implications" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.3 Important security implications
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#104-ecryptfs-and-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10.4 eCryptfs and SSH
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-luks2-and-modern-storage-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11. LUKS2 and modern storage encryption
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. LUKS2 and modern storage encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#111-create-a-luks2-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11.1 Create a LUKS2 device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#112-argon2-key-derivation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11.2 Argon2 key derivation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#113-luks2-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        11.3 LUKS2 tokens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-clevis-tpm-20-and-network-bound-disk-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12. Clevis, TPM 2.0 and Network Bound Disk Encryption
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Clevis, TPM 2.0 and Network Bound Disk Encryption">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-the-problem-with-unattended-encryption" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.1 The problem with unattended encryption
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-clevis" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.2 Clevis
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-tpm-20-pin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.3 TPM 2.0 pin
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#124-tang-and-nbde" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.4 Tang and NBDE
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#125-clevis-pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.5 Clevis pins
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#126-luks1-versus-luks2-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.6 LUKS1 versus LUKS2 integration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#127-example-clevis-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.7 Example Clevis commands
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#128-operational-risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        12.8 Operational risks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-practical-lab-luks1-using-a-loopback-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        13. Practical lab: LUKS1 using a loopback device
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Practical lab: LUKS1 using a loopback device">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lab-a-create-a-backing-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab A — Create a backing file
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-b-initialise-luks1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab B — Initialise LUKS1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-c-open-the-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab C — Open the device
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-d-create-a-filesystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab D — Create a filesystem
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-e-close-and-reopen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab E — Close and reopen
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-f-verify-that-the-underlying-data-is-encrypted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab F — Verify that the underlying data is encrypted
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-g-header-backup-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab G — Header backup and recovery
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lab-h-clean-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lab H — Clean up
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-troubleshooting-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        14. Troubleshooting scenarios
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Troubleshooting scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scenario-1-no-key-available-with-this-passphrase" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 1 — <code>No key available with this passphrase</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-2-luks-device-opens-but-filesystem-mounting-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 2 — LUKS device opens, but filesystem mounting fails
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-3-etccrypttab-mapping-does-not-appear-at-boot" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 3 — <code>/etc/crypttab</code> mapping does not appear at boot
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-4-ecryptfs-directory-is-mounted-but-files-are-unreadable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 4 — eCryptfs directory is mounted but files are unreadable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-5-pam-login-succeeds-but-encrypted-home-directory-is-not-mounted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 5 — PAM login succeeds but encrypted home directory is not mounted
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-6-clevis-tpm2-unlock-fails-after-a-firmware-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 6 — Clevis TPM2 unlock fails after a firmware update
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scenario-7-nbde-unlock-fails-because-tang-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Scenario 7 — NBDE unlock fails because Tang is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-key-facts-and-terminology-to-remember" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        15. Key facts and terminology to remember
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="15. Key facts and terminology to remember">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#five-important-exam-distinctions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Five important exam distinctions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-exam-style-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        16. Exam-style questions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="16. Exam-style questions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#question-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 1
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 2
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 3
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 4
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 5
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 6
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 7
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 8
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 9
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#question-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Question 10
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-authoritative-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        17. Authoritative references
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#progress" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Progress
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="lpic-3-security-303-300-version-30-lesson-3">LPIC-3 Security (303-300, version 3.0) — Lesson 3<a class="headerlink" href="#lpic-3-security-303-300-version-30-lesson-3" title="Permanent link">&para;</a></h1>
+<h2 id="3313-encrypted-file-systems">331.3 — Encrypted File Systems<a class="headerlink" href="#3313-encrypted-file-systems" title="Permanent link">&para;</a></h2>
+<p>(Next sequential objective) (Weight: 3) (Storage encryption)</p>
+<p>Today's lesson covers encrypted block devices and filesystems, with particular attention to the technologies explicitly named in the LPI syllabus:</p>
+<ul>
+<li>dm-crypt with LUKS1</li>
+<li>eCryptfs, including encrypted home directories and PAM integration</li>
+<li>Plain dm-crypt</li>
+<li>LUKS2</li>
+<li>Clevis, TPM 2.0 and Network Bound Disk Encryption (NBDE) using Tang</li>
+</ul>
+<p>An important distinction for this objective: <strong>the exam explicitly requires practical knowledge of LUKS1 and eCryptfs, but only awareness or conceptual understanding of several newer technologies.</strong> We will cover both the examinable legacy mechanisms and their modern operational alternatives.</p>
+<p>The official LPI 303-300 v3.0 objective lists <code>cryptsetup</code>, <code>cryptmount</code>, <code>/etc/crypttab</code>, <code>ecryptfsd</code>, <code>ecryptfs-*</code>, <code>mount.ecryptfs</code>, <code>umount.ecryptfs</code> and <code>pam_ecryptfs</code>. <a href="https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com">Linux Professional Institute (LPI)</a></p>
+<hr />
+<h2 id="1-learning-objectives">1. Learning objectives<a class="headerlink" href="#1-learning-objectives" title="Permanent link">&para;</a></h2>
+<p>By the end of this lesson, you should be able to:</p>
+<ol>
+<li>Explain the difference between block-device encryption and filesystem-level encryption.</li>
+<li>Describe the Linux device-mapper and dm-crypt architecture.</li>
+<li>Create and manage a LUKS1 encrypted block device using <code>cryptsetup</code>.</li>
+<li>Explain LUKS headers, keyslots, passphrases and volume keys.</li>
+<li>Open, close, inspect and recover LUKS encrypted devices.</li>
+<li>Configure persistent encrypted-device mappings using <code>/etc/crypttab</code>.</li>
+<li>Explain plain dm-crypt and distinguish it from LUKS.</li>
+<li>Explain eCryptfs architecture and encrypted home-directory operation.</li>
+<li>Understand eCryptfs PAM integration and its login/logout implications.</li>
+<li>Explain the major differences between LUKS1 and LUKS2.</li>
+<li>Describe Clevis pins, TPM2 and Tang-based NBDE.</li>
+<li>Troubleshoot common encrypted-storage failures without destroying data.</li>
+</ol>
+<hr />
+<h2 id="2-block-device-encryption-versus-filesystem-encryption">2. Block-device encryption versus filesystem encryption<a class="headerlink" href="#2-block-device-encryption-versus-filesystem-encryption" title="Permanent link">&para;</a></h2>
+<p>Linux supports encryption at several storage layers.</p>
+<p>The two most important approaches for this objective are:</p>
+<ul>
+<li><strong>Block-device encryption:</strong> encrypts data below the filesystem layer.</li>
+<li><strong>Filesystem-level encryption:</strong> encrypts individual files or directory contents as part of filesystem operations.</li>
+</ul>
+<h3 id="21-block-device-encryption">2.1 Block-device encryption<a class="headerlink" href="#21-block-device-encryption" title="Permanent link">&para;</a></h3>
+<p>A typical LUKS/dm-crypt storage stack looks like this:</p>
+<p><strong>Application and user data</strong></p>
+<p><strong>Filesystem (ext4, XFS, etc.)</strong></p>
+<p><strong>dm-crypt device-mapper target</strong></p>
+<p><strong>Physical block device or partition</strong></p>
+<p>The filesystem operates on a virtual block device exposed by device-mapper. dm-crypt transparently encrypts and decrypts blocks as they pass between the filesystem and the underlying device.</p>
+<p>For example:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/dev/sdb1
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    |
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    +-- LUKS metadata
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    |
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    +-- encrypted data
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>             |
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>             v
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>       /dev/mapper/secure-data
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>             |
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>             v
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>          ext4
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>             |
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>             v
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>          /data
+</span></code></pre></div>
+<p>The application does not need to know that the storage is encrypted.</p>
+<h3 id="22-filesystem-level-encryption">2.2 Filesystem-level encryption<a class="headerlink" href="#22-filesystem-level-encryption" title="Permanent link">&para;</a></h3>
+<p>eCryptfs operates at the filesystem level.</p>
+<p>It is a stacked cryptographic filesystem: it sits above an underlying filesystem and presents a decrypted view to applications while storing encrypted file contents underneath.</p>
+<p>Conceptually:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Application
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    |
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    v
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>eCryptfs mount
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    |
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    +-- plaintext filenames and file contents
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    |
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    v
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>Underlying filesystem
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    |
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    +-- encrypted file contents
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    +-- encrypted filename representation
+</span></code></pre></div>
+<p>The distinction matters:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>dm-crypt/LUKS</th>
+<th>eCryptfs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encryption layer</td>
+<td>Block device</td>
+<td>Filesystem</td>
+</tr>
+<tr>
+<td>Encryption unit</td>
+<td>Blocks/sectors</td>
+<td>Files</td>
+</tr>
+<tr>
+<td>Filesystem</td>
+<td>Runs inside encrypted mapping</td>
+<td>Underlying filesystem stores encrypted representation</td>
+</tr>
+<tr>
+<td>Mounting</td>
+<td>Open encrypted device, then mount filesystem</td>
+<td>Mount encrypted directory/filesystem</td>
+</tr>
+<tr>
+<td>Metadata visibility</td>
+<td>Filesystem metadata encrypted at block layer</td>
+<td>Some underlying filesystem metadata remains visible</td>
+</tr>
+<tr>
+<td>Typical scope</td>
+<td>Partition, volume, disk</td>
+<td>Home directory or selected directories</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23-what-encryption-does-not-protect">2.3 What encryption does not protect<a class="headerlink" href="#23-what-encryption-does-not-protect" title="Permanent link">&para;</a></h3>
+<p>Neither approach automatically protects data while it is accessible to an authorised running system.</p>
+<p>For example, after a LUKS volume has been unlocked and mounted:</p>
+<ul>
+<li>Processes with sufficient permissions can read the plaintext files.</li>
+<li>Root-level compromise may expose mounted data.</li>
+<li>Data may appear in swap or crash dumps if these are not appropriately protected.</li>
+<li>Applications may write plaintext copies to temporary directories.</li>
+<li>Backups may be unencrypted.</li>
+</ul>
+<p>A storage-encryption design must consider the complete data lifecycle, not only the disk.</p>
+<hr />
+<h2 id="3-linux-device-mapper-and-dm-crypt">3. Linux device-mapper and dm-crypt<a class="headerlink" href="#3-linux-device-mapper-and-dm-crypt" title="Permanent link">&para;</a></h2>
+<h3 id="31-device-mapper">3.1 Device-mapper<a class="headerlink" href="#31-device-mapper" title="Permanent link">&para;</a></h3>
+<p>Device-mapper is a Linux kernel framework that provides virtual block devices.</p>
+<p>It supports multiple targets, including:</p>
+<ul>
+<li>Linear mappings.</li>
+<li>Striped mappings.</li>
+<li>Mirroring.</li>
+<li>Thin provisioning.</li>
+<li>Cryptographic mappings.</li>
+</ul>
+<p>dm-crypt is the device-mapper target responsible for transparent block-device encryption.</p>
+<p>The kernel exposes a mapped device, usually under:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/dev/mapper/
+</span></code></pre></div>
+<p>The device-mapper subsystem can be inspected with:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>dmsetup ls
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>dmsetup info
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>dmsetup table
+</span></code></pre></div>
+<p>For encrypted devices, use:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cryptsetup status secure-data
+</span></code></pre></div>
+<p>The <code>cryptsetup</code> command provides a higher-level interface to dm-crypt and LUKS.</p>
+<h3 id="32-encryption-algorithms-and-modes">3.2 Encryption algorithms and modes<a class="headerlink" href="#32-encryption-algorithms-and-modes" title="Permanent link">&para;</a></h3>
+<p>The actual encryption transformation is selected when the encrypted mapping is created.</p>
+<p>Historically, dm-crypt configurations used combinations such as:</p>
+<ul>
+<li>AES-CBC</li>
+<li>AES-XTS</li>
+<li>ESSIV</li>
+<li>LRW</li>
+</ul>
+<p>These names describe different block-encryption modes and constructions.</p>
+<p>Modern LUKS deployments commonly use AES-XTS.</p>
+<p>XTS is designed for storage encryption and operates on data units (typically sectors). It is not an authenticated-encryption mode.</p>
+<p>Consequently, ordinary dm-crypt/LUKS encryption does not automatically provide cryptographic authentication of every stored sector. An attacker with physical access may be able to manipulate ciphertext in ways that do not produce a simple integrity failure.</p>
+<p>This is an important architectural limitation: <strong>confidentiality and integrity are different security properties.</strong></p>
+<p>Do not confuse XTS with GCM, which is an authenticated-encryption mode generally used in other contexts.</p>
+<hr />
+<h2 id="4-luks-architecture">4. LUKS architecture<a class="headerlink" href="#4-luks-architecture" title="Permanent link">&para;</a></h2>
+<p>LUKS stands for Linux Unified Key Setup.</p>
+<p>It provides a standard on-disk format for managing encrypted block devices using dm-crypt.</p>
+<p>The principal components are:</p>
+<ol>
+<li>LUKS metadata/header.</li>
+<li>One or more keyslots.</li>
+<li>A volume key.</li>
+<li>Encrypted data area.</li>
+</ol>
+<h3 id="41-passphrase-versus-volume-key">4.1 Passphrase versus volume key<a class="headerlink" href="#41-passphrase-versus-volume-key" title="Permanent link">&para;</a></h3>
+<p>This distinction is fundamental.</p>
+<p>The passphrase is not normally used directly as the data-encryption key.</p>
+<p>Instead, the passphrase is processed through a key-derivation mechanism to protect access to the volume key.</p>
+<p>The volume key performs the actual data encryption and decryption.</p>
+<p>Conceptually:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>User passphrase
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>      |
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>      v
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>Key derivation function
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>      |
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>      v
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>Unlocks keyslot
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>      |
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>      v
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>Recovers volume key
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>      |
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>      v
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>dm-crypt decrypts data
+</span></code></pre></div>
+<p>This design permits multiple passphrases or key material entries to unlock the same volume key.</p>
+<p>For example, an administrator and an authorised recovery operator can have separate keyslots.</p>
+<p>Changing a passphrase generally changes the protection of the volume key, not the encryption of every data block.</p>
+<h3 id="42-keyslots">4.2 Keyslots<a class="headerlink" href="#42-keyslots" title="Permanent link">&para;</a></h3>
+<p>A keyslot stores key material protected by an unlocking credential.</p>
+<p>A LUKS device can contain multiple keyslots.</p>
+<p>This provides operational flexibility:</p>
+<ul>
+<li>Add a new recovery passphrase.</li>
+<li>Remove a compromised passphrase.</li>
+<li>Rotate credentials without re-encrypting the complete data area.</li>
+</ul>
+<p>However, losing all valid unlocking credentials means losing access to the encrypted data, unless an independent recovery mechanism exists.</p>
+<h3 id="43-luks1-and-luks2">4.3 LUKS1 and LUKS2<a class="headerlink" href="#43-luks1-and-luks2" title="Permanent link">&para;</a></h3>
+<p>The official objective specifically requires practical knowledge of LUKS1 and awareness of LUKS2.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>LUKS1</th>
+<th>LUKS2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metadata structure</td>
+<td>Fixed-format header</td>
+<td>JSON-based metadata</td>
+</tr>
+<tr>
+<td>Keyslot management</td>
+<td>Limited compared with LUKS2</td>
+<td>More flexible</td>
+</tr>
+<tr>
+<td>Metadata redundancy</td>
+<td>Limited</td>
+<td>Redundant metadata areas</td>
+</tr>
+<tr>
+<td>PBKDF support</td>
+<td>PBKDF2</td>
+<td>PBKDF2 and Argon2 variants</td>
+</tr>
+<tr>
+<td>Token support</td>
+<td>Not native in the same manner as LUKS2</td>
+<td>Supports token metadata</td>
+</tr>
+<tr>
+<td>Clevis integration</td>
+<td>Uses additional metadata mechanisms in common implementations</td>
+<td>Can store Clevis state in LUKS2 token metadata</td>
+</tr>
+<tr>
+<td>Current use</td>
+<td>Legacy compatibility and examination</td>
+<td>Modern default in many distributions</td>
+</tr>
+</tbody>
+</table>
+<p>LUKS2 is the default format in many current <code>cryptsetup</code> deployments. The exact default depends on the installed version and distribution configuration.</p>
+<p>The Debian <code>cryptsetup</code> documentation explicitly describes <code>--type luks1</code> and <code>--type luks2</code>, with LUKS2 as the default in current versions. <a href="https://manpages.debian.org/unstable/cryptsetup-bin/cryptsetup-luksFormat.8.en.html?utm_source=chatgpt.com">Debian Manpages</a></p>
+<hr />
+<h2 id="5-practical-luks1-administration-with-cryptsetup">5. Practical LUKS1 administration with cryptsetup<a class="headerlink" href="#5-practical-luks1-administration-with-cryptsetup" title="Permanent link">&para;</a></h2>
+<p>This is the most important command-line part of today's lesson.</p>
+<h3 id="51-identify-the-target-device">5.1 Identify the target device<a class="headerlink" href="#51-identify-the-target-device" title="Permanent link">&para;</a></h3>
+<p>Before any destructive operation:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>lsblk -o NAME,PATH,SIZE,TYPE,FSTYPE,UUID,MOUNTPOINTS
+</span></code></pre></div>
+<p>Inspect a specific device:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>blkid
+</span></code></pre></div>
+<p>Check whether it is mounted or in use:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>findmnt
+</span></code></pre></div>
+<p><strong>Never assume that <code>/dev/sdb</code> is the correct disk.</strong> Device names can change across boots and hardware configurations.</p>
+<h3 id="52-create-a-luks1-volume">5.2 Create a LUKS1 volume<a class="headerlink" href="#52-create-a-luks1-volume" title="Permanent link">&para;</a></h3>
+<p>For the exam, explicitly specify LUKS1:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo cryptsetup luksFormat --type luks1 /dev/sdb1
+</span></code></pre></div>
+<p>You will be prompted to confirm the operation and enter an initial passphrase.</p>
+<p>(Destructive operation)</p>
+<p><code>luksFormat</code> writes LUKS metadata and prepares the device for encryption. It destroys existing filesystem structures and should never be run against a production device without a verified backup and an explicit maintenance procedure.</p>
+<p>The command does not encrypt an existing filesystem in place as a normal non-destructive conversion.</p>
+<h3 id="53-inspect-the-luks-header">5.3 Inspect the LUKS header<a class="headerlink" href="#53-inspect-the-luks-header" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo cryptsetup luksDump /dev/sdb1
+</span></code></pre></div>
+<p>For LUKS1, inspect:</p>
+<ul>
+<li>Version.</li>
+<li>Cipher name.</li>
+<li>Cipher mode.</li>
+<li>Hash specification.</li>
+<li>Payload offset.</li>
+<li>Key size.</li>
+<li>Keyslot status.</li>
+</ul>
+<p>A LUKS1 header contains metadata describing the encrypted volume and the keyslot structures.</p>
+<h3 id="54-open-the-encrypted-device">5.4 Open the encrypted device<a class="headerlink" href="#54-open-the-encrypted-device" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo cryptsetup open /dev/sdb1 secure-data
+</span></code></pre></div>
+<p>The device becomes available as:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>/dev/mapper/secure-data
+</span></code></pre></div>
+<p>The mapping can be inspected:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo cryptsetup status secure-data
+</span></code></pre></div>
+<h3 id="55-create-a-filesystem">5.5 Create a filesystem<a class="headerlink" href="#55-create-a-filesystem" title="Permanent link">&para;</a></h3>
+<p>After opening the mapping:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo mkfs.ext4 /dev/mapper/secure-data
+</span></code></pre></div>
+<p>Mount it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo mkdir -p /data/secure
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sudo mount /dev/mapper/secure-data /data/secure
+</span></code></pre></div>
+<p>Now applications can access the filesystem normally.</p>
+<h3 id="56-close-the-encrypted-mapping">5.6 Close the encrypted mapping<a class="headerlink" href="#56-close-the-encrypted-mapping" title="Permanent link">&para;</a></h3>
+<p>First unmount the filesystem:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo umount /data/secure
+</span></code></pre></div>
+<p>Then close the device:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo cryptsetup close secure-data
+</span></code></pre></div>
+<p>The mapped device disappears:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>/dev/mapper/secure-data
+</span></code></pre></div>
+<p>The underlying device remains encrypted.</p>
+<p>If a process still has files open, unmounting may fail with <code>target is busy</code>. Identify the users rather than forcefully closing the mapping:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo fuser -vm /data/secure
+</span></code></pre></div>
+<h3 id="57-add-and-remove-keyslots">5.7 Add and remove keyslots<a class="headerlink" href="#57-add-and-remove-keyslots" title="Permanent link">&para;</a></h3>
+<p>Add another passphrase:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo cryptsetup luksAddKey /dev/sdb1
+</span></code></pre></div>
+<p>The command normally asks for an existing valid credential before accepting the new one.</p>
+<p>Remove a particular keyslot:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>sudo cryptsetup luksKillSlot /dev/sdb1 1
+</span></code></pre></div>
+<p>The slot number is illustrative. Determine the actual keyslot layout with:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>sudo cryptsetup luksDump /dev/sdb1
+</span></code></pre></div>
+<p>Removing the wrong keyslot can remove the only working recovery credential.</p>
+<h3 id="58-change-a-passphrase">5.8 Change a passphrase<a class="headerlink" href="#58-change-a-passphrase" title="Permanent link">&para;</a></h3>
+<p>A common operation is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>sudo cryptsetup luksChangeKey /dev/sdb1
+</span></code></pre></div>
+<p>This changes the passphrase associated with a keyslot.</p>
+<p>The precise interaction depends on the installed cryptsetup version and options.</p>
+<p>For more complex key-management procedures, adding a new key and verifying that it works before removing the old one is often safer than immediately replacing the only credential.</p>
+<h3 id="59-back-up-the-luks-header">5.9 Back up the LUKS header<a class="headerlink" href="#59-back-up-the-luks-header" title="Permanent link">&para;</a></h3>
+<p>A LUKS header backup is important for recovery from accidental header damage:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>sudo cryptsetup luksHeaderBackup \
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>  /dev/sdb1 \
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>  --header-backup-file luks-header-backup.img
+</span></code></pre></div>
+<p>The backup contains sensitive key-management metadata. Treat it as highly confidential.</p>
+<p>Protect it with:</p>
+<ul>
+<li>Restricted access.</li>
+<li>Encrypted storage.</li>
+<li>Separate backup location.</li>
+<li>Appropriate retention controls.</li>
+</ul>
+<p>A header backup is not a data backup. It cannot restore overwritten or physically damaged data blocks.</p>
+<p>It also creates a security consideration: an old header backup may contain keyslot metadata from before a passphrase was removed. If an old credential is still present in that backup, an attacker with the backup and corresponding old credential may be able to recover the volume key.</p>
+<hr />
+<h2 id="6-plain-dm-crypt">6. Plain dm-crypt<a class="headerlink" href="#6-plain-dm-crypt" title="Permanent link">&para;</a></h2>
+<p>Plain dm-crypt provides block-device encryption without the LUKS metadata format.</p>
+<p>Example:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>sudo cryptsetup open \
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>  --type plain \
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>  --cipher aes-xts-plain64 \
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>  --key-size 512 \
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>  /dev/sdb1 plain-data
+</span></code></pre></div>
+<p>The resulting mapping is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>/dev/mapper/plain-data
+</span></code></pre></div>
+<p>The command creates a mapping but does not write a LUKS header.</p>
+<p>The encryption parameters and key must be supplied consistently whenever the device is opened.</p>
+<h3 id="61-plain-dm-crypt-versus-luks">6.1 Plain dm-crypt versus LUKS<a class="headerlink" href="#61-plain-dm-crypt-versus-luks" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Plain dm-crypt</th>
+<th>LUKS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard metadata format</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Stored keyslot metadata</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Multiple passphrases</td>
+<td>Not natively managed through LUKS keyslots</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Key management</td>
+<td>Administrator-managed</td>
+<td>Built into LUKS</td>
+</tr>
+<tr>
+<td>Header backup</td>
+<td>Not applicable in the same way</td>
+<td>Supported</td>
+</tr>
+<tr>
+<td>Recovery convenience</td>
+<td>More difficult</td>
+<td>Better structured</td>
+</tr>
+<tr>
+<td>Typical operational choice</td>
+<td>Specialised cases</td>
+<td>General-purpose encrypted storage</td>
+</tr>
+</tbody>
+</table>
+<p>Plain dm-crypt has less metadata overhead but places more responsibility on the administrator.</p>
+<p>You must retain all required parameters and key material securely. A small mistake in cipher mode, IV handling, key size or other parameters can make the data inaccessible.</p>
+<p>For normal Linux storage encryption, LUKS is generally the more manageable solution.</p>
+<hr />
+<h2 id="7-persistent-encrypted-mappings-etccrypttab">7. Persistent encrypted mappings: /etc/crypttab<a class="headerlink" href="#7-persistent-encrypted-mappings-etccrypttab" title="Permanent link">&para;</a></h2>
+<p><code>/etc/crypttab</code> defines encrypted block-device mappings that should be configured during system startup.</p>
+<p>It is similar in purpose to <code>/etc/fstab</code>, but applies to encrypted devices.</p>
+<p>A typical entry has four fields:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>name    source-device    key-file    options
+</span></code></pre></div>
+<p>For example:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>secure-data UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none luks
+</span></code></pre></div>
+<p>The fields are:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Name of the mapped device under <code>/dev/mapper/</code></td>
+</tr>
+<tr>
+<td><code>source-device</code></td>
+<td>Underlying encrypted device</td>
+</tr>
+<tr>
+<td><code>key-file</code></td>
+<td>Key file or <code>none</code> for interactive prompting</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>Encryption and systemd-related options</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-use-uuid-instead-of-device-name">7.1 Use UUID instead of device name<a class="headerlink" href="#71-use-uuid-instead-of-device-name" title="Permanent link">&para;</a></h3>
+<p>Device paths such as <code>/dev/sdb1</code> may change after hardware or boot-order changes.</p>
+<p>Find the LUKS UUID:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>sudo cryptsetup luksUUID /dev/sdb1
+</span></code></pre></div>
+<p>Alternatively:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>sudo blkid /dev/sdb1
+</span></code></pre></div>
+<p>Use the UUID in <code>/etc/crypttab</code>.</p>
+<h3 id="72-example-with-interactive-passphrase">7.2 Example with interactive passphrase<a class="headerlink" href="#72-example-with-interactive-passphrase" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>secure-data UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx none luks
+</span></code></pre></div>
+<p>This instructs the system to create a mapping called:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>/dev/mapper/secure-data
+</span></code></pre></div>
+<p>The key is requested interactively, subject to the boot environment and systemd configuration.</p>
+<h3 id="73-example-with-a-key-file">7.3 Example with a key file<a class="headerlink" href="#73-example-with-a-key-file" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>secure-data UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx /root/secure-data.key luks
+</span></code></pre></div>
+<p>A key file can enable unattended unlocking, but it introduces another sensitive credential.</p>
+<p>If the key file is stored on the same unencrypted disk as the encrypted volume, the encryption may offer little protection against someone who steals the entire machine.</p>
+<p>A key file should be protected and ideally stored on a separate secure device or supplied through a trusted key-management mechanism.</p>
+<h3 id="74-common-options">7.4 Common options<a class="headerlink" href="#74-common-options" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>luks</code></td>
+<td>Indicates a LUKS device</td>
+</tr>
+<tr>
+<td><code>discard</code></td>
+<td>Allows discard/TRIM requests to pass through</td>
+</tr>
+<tr>
+<td><code>nofail</code></td>
+<td>Does not make boot depend strictly on successful activation</td>
+</tr>
+<tr>
+<td><code>noauto</code></td>
+<td>Prevents automatic activation in the usual boot flow</td>
+</tr>
+<tr>
+<td><code>key-slot=</code></td>
+<td>Selects a particular LUKS keyslot</td>
+</tr>
+<tr>
+<td><code>x-systemd.device-timeout=</code></td>
+<td>Controls systemd device waiting behaviour</td>
+</tr>
+</tbody>
+</table>
+<p><code>discard</code> has a security trade-off: passing discard information may reveal information about which storage areas are unused. This can leak patterns about storage usage.</p>
+<h3 id="75-etcfstab-integration">7.5 /etc/fstab integration<a class="headerlink" href="#75-etcfstab-integration" title="Permanent link">&para;</a></h3>
+<p>Once the mapping exists, mount it using <code>/etc/fstab</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>/dev/mapper/secure-data /data/secure ext4 defaults 0 2
+</span></code></pre></div>
+<p>The startup dependency between crypttab and fstab is normally handled by systemd-generated units.</p>
+<p>Inspect them:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a>systemctl list-units 'systemd-cryptsetup*'
+</span></code></pre></div>
+<p>For a particular mapping:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>systemctl status systemd-cryptsetup@secure\x2ddata.service
+</span></code></pre></div>
+<p>The precise generated unit name and escaping depend on the mapping name.</p>
+<h3 id="76-troubleshooting-crypttab">7.6 Troubleshooting crypttab<a class="headerlink" href="#76-troubleshooting-crypttab" title="Permanent link">&para;</a></h3>
+<p>Inspect the file:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a>cat /etc/crypttab
+</span></code></pre></div>
+<p>Inspect the LUKS UUID:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a>cryptsetup luksUUID /dev/sdb1
+</span></code></pre></div>
+<p>Check the systemd journal:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a>journalctl -b | grep -i crypt
+</span></code></pre></div>
+<p>Check the mapping:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a>cryptsetup status secure-data
+</span></code></pre></div>
+<p>If the mapping is unavailable, investigate:</p>
+<ul>
+<li>Wrong UUID.</li>
+<li>Incorrect key file permissions.</li>
+<li>Missing key file.</li>
+<li>Wrong passphrase.</li>
+<li>Unsupported crypttab options.</li>
+<li>Device not available at the time systemd attempts activation.</li>
+<li>Missing initramfs integration for root-device encryption.</li>
+</ul>
+<hr />
+<h2 id="8-ecryptfs-architecture">8. eCryptfs architecture<a class="headerlink" href="#8-ecryptfs-architecture" title="Permanent link">&para;</a></h2>
+<p>eCryptfs is a stacked cryptographic filesystem.</p>
+<p>It encrypts files and filenames individually, rather than encrypting the complete underlying block device.</p>
+<p>The syllabus explicitly includes eCryptfs, including home-directory encryption and PAM integration.</p>
+<h3 id="81-how-ecryptfs-works">8.1 How eCryptfs works<a class="headerlink" href="#81-how-ecryptfs-works" title="Permanent link">&para;</a></h3>
+<p>An eCryptfs mount presents a plaintext view to applications.</p>
+<p>For example:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a>/home/user/
+</span></code></pre></div>
+<p>may be the decrypted view of encrypted data stored elsewhere.</p>
+<p>The underlying filesystem contains encrypted file contents and encrypted representations of filenames.</p>
+<p>When an application reads a file:</p>
+<ol>
+<li>The application opens the plaintext path.</li>
+<li>The VFS layer directs access through eCryptfs.</li>
+<li>eCryptfs obtains the necessary cryptographic key material.</li>
+<li>The file data is decrypted.</li>
+<li>The application receives plaintext.</li>
+</ol>
+<p>Writes follow the reverse path.</p>
+<h3 id="82-advantages-and-limitations">8.2 Advantages and limitations<a class="headerlink" href="#82-advantages-and-limitations" title="Permanent link">&para;</a></h3>
+<p>Advantages:</p>
+<ul>
+<li>Can encrypt selected directories rather than an entire disk.</li>
+<li>Individual files can be encrypted independently.</li>
+<li>Can integrate with login authentication.</li>
+<li>Allows encrypted data to coexist with unencrypted filesystems.</li>
+</ul>
+<p>Limitations:</p>
+<ul>
+<li>Underlying filesystem metadata is not necessarily hidden.</li>
+<li>File access patterns may be visible.</li>
+<li>Filenames and encrypted file contents have overhead.</li>
+<li>Key management is more complex than it first appears.</li>
+<li>The technology is less commonly deployed in modern Linux distributions.</li>
+</ul>
+<p>eCryptfs is therefore important for the examination and for understanding older Linux systems, but it is not generally the first choice for a new enterprise storage-encryption deployment.</p>
+<hr />
+<h2 id="9-ecryptfs-tools-and-commands">9. eCryptfs tools and commands<a class="headerlink" href="#9-ecryptfs-tools-and-commands" title="Permanent link">&para;</a></h2>
+<p>The official objective includes the following utilities:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a>ecryptfsd
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a>ecryptfs-*
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a>mount.ecryptfs
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a>umount.ecryptfs
+</span><span id="__span-42-5"><a id="__codelineno-42-5" name="__codelineno-42-5" href="#__codelineno-42-5"></a>pam_ecryptfs
+</span></code></pre></div>
+<p>Some commands may not be installed by default.</p>
+<p>On Ubuntu-based systems, the relevant package has historically been:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>sudo apt install ecryptfs-utils
+</span></code></pre></div>
+<p>Package availability and support vary by distribution release. Verify availability before planning a production deployment.</p>
+<p>The eCryptfs documentation provides the associated manual pages. <a href="https://www.ecryptfs.org/documentation?utm_source=chatgpt.com">Documentation</a></p>
+<h3 id="91-set-up-a-private-encrypted-directory">9.1 Set up a private encrypted directory<a class="headerlink" href="#91-set-up-a-private-encrypted-directory" title="Permanent link">&para;</a></h3>
+<p>A commonly used command is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>ecryptfs-setup-private
+</span></code></pre></div>
+<p>It configures an encrypted private directory, generally under the user's home directory.</p>
+<p>The exact interaction and options depend on the package version.</p>
+<p>The setup process typically creates:</p>
+<ul>
+<li>An encrypted backing directory.</li>
+<li>A decrypted mount point.</li>
+<li>A wrapped passphrase file.</li>
+<li>Configuration information for subsequent mounts.</li>
+</ul>
+<p>The wrapped passphrase is protected using a user passphrase or login-related key material.</p>
+<h3 id="92-mount-a-private-directory">9.2 Mount a private directory<a class="headerlink" href="#92-mount-a-private-directory" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a>ecryptfs-mount-private
+</span></code></pre></div>
+<p>Unmount it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a>ecryptfs-umount-private
+</span></code></pre></div>
+<p>Inspect the mount:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a>mount | grep ecryptfs
+</span></code></pre></div>
+<p>Or:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a>findmnt -t ecryptfs
+</span></code></pre></div>
+<h3 id="93-recover-an-encrypted-directory">9.3 Recover an encrypted directory<a class="headerlink" href="#93-recover-an-encrypted-directory" title="Permanent link">&para;</a></h3>
+<p>A common recovery utility is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>ecryptfs-recover-private
+</span></code></pre></div>
+<p>It attempts to locate and mount recoverable encrypted private directories.</p>
+<p>This is useful when a user account has been damaged or when encrypted data needs to be recovered from a disk image.</p>
+<h3 id="94-key-management">9.4 Key management<a class="headerlink" href="#94-key-management" title="Permanent link">&para;</a></h3>
+<p>Some relevant utilities include:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>ecryptfs-add-passphrase
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>ecryptfs-unwrap-passphrase
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>ecryptfs-wrap-passphrase
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>ecryptfs-rewrap-passphrase
+</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>ecryptfs-insert-wrapped-passphrase-into-keyring
+</span></code></pre></div>
+<p>These commands manage passphrase material and the kernel keyring.</p>
+<p>A critical distinction:</p>
+<ul>
+<li>A wrapped passphrase is protected key material.</li>
+<li>An unwrapped passphrase is sensitive plaintext credential material.</li>
+<li>The kernel keyring is a mechanism for making key material available to the appropriate process or user context.</li>
+</ul>
+<p>Never expose an unwrapped passphrase in shell history, process listings, logs or diagnostic output.</p>
+<hr />
+<h2 id="10-pam-integration-with-ecryptfs">10. PAM integration with eCryptfs<a class="headerlink" href="#10-pam-integration-with-ecryptfs" title="Permanent link">&para;</a></h2>
+<p>PAM integration is one of the most important conceptual parts of this objective.</p>
+<p>The aim is to connect user authentication with encrypted home-directory mounting.</p>
+<h3 id="101-why-pam-is-involved">10.1 Why PAM is involved<a class="headerlink" href="#101-why-pam-is-involved" title="Permanent link">&para;</a></h3>
+<p>Consider a user who logs in.</p>
+<p>The login process authenticates the user's credentials through PAM.</p>
+<p>The eCryptfs PAM module can use the authentication session to make the necessary encryption key material available and mount the encrypted home directory.</p>
+<p>Conceptually:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a>User login
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a>    |
+</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>    v
+</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a>PAM authentication
+</span><span id="__span-51-5"><a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a>    |
+</span><span id="__span-51-6"><a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a>    v
+</span><span id="__span-51-7"><a id="__codelineno-51-7" name="__codelineno-51-7" href="#__codelineno-51-7"></a>pam_ecryptfs
+</span><span id="__span-51-8"><a id="__codelineno-51-8" name="__codelineno-51-8" href="#__codelineno-51-8"></a>    |
+</span><span id="__span-51-9"><a id="__codelineno-51-9" name="__codelineno-51-9" href="#__codelineno-51-9"></a>    v
+</span><span id="__span-51-10"><a id="__codelineno-51-10" name="__codelineno-51-10" href="#__codelineno-51-10"></a>Retrieve/unlock wrapped passphrase
+</span><span id="__span-51-11"><a id="__codelineno-51-11" name="__codelineno-51-11" href="#__codelineno-51-11"></a>    |
+</span><span id="__span-51-12"><a id="__codelineno-51-12" name="__codelineno-51-12" href="#__codelineno-51-12"></a>    v
+</span><span id="__span-51-13"><a id="__codelineno-51-13" name="__codelineno-51-13" href="#__codelineno-51-13"></a>Mount encrypted home directory
+</span><span id="__span-51-14"><a id="__codelineno-51-14" name="__codelineno-51-14" href="#__codelineno-51-14"></a>    |
+</span><span id="__span-51-15"><a id="__codelineno-51-15" name="__codelineno-51-15" href="#__codelineno-51-15"></a>    v
+</span><span id="__span-51-16"><a id="__codelineno-51-16" name="__codelineno-51-16" href="#__codelineno-51-16"></a>User session starts
+</span></code></pre></div>
+<p>During logout, the relevant session handling may unmount the encrypted directory, subject to the exact PAM stack and whether other processes still hold it open.</p>
+<h3 id="102-pam_ecryptfs">10.2 pam_ecryptfs<a class="headerlink" href="#102-pam_ecryptfs" title="Permanent link">&para;</a></h3>
+<p>The PAM module is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a>pam_ecryptfs.so
+</span></code></pre></div>
+<p>Typical PAM configuration files on Debian/Ubuntu include:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a>/etc/pam.d/common-auth
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a>/etc/pam.d/common-session
+</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a>/etc/pam.d/login
+</span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a>/etc/pam.d/sshd
+</span></code></pre></div>
+<p>The exact configuration depends on the distribution and the login mechanism.</p>
+<p>The module is typically integrated into the authentication and session stages.</p>
+<h3 id="103-important-security-implications">10.3 Important security implications<a class="headerlink" href="#103-important-security-implications" title="Permanent link">&para;</a></h3>
+<p>PAM configuration errors can lock users out or cause encrypted home directories not to mount.</p>
+<p>For that reason:</p>
+<ul>
+<li>Keep a working root or recovery console.</li>
+<li>Back up PAM configuration before modifying it.</li>
+<li>Test with a separate non-administrative account.</li>
+<li>Do not modify the only working authentication path remotely.</li>
+<li>Verify both local login and SSH behaviour if both are required.</li>
+</ul>
+<p>A user changing their login password also raises a key-management issue: the wrapped encryption passphrase may need to be updated.</p>
+<p>The <code>ecryptfs-rewrap-passphrase</code> utility is relevant to this process.</p>
+<h3 id="104-ecryptfs-and-ssh">10.4 eCryptfs and SSH<a class="headerlink" href="#104-ecryptfs-and-ssh" title="Permanent link">&para;</a></h3>
+<p>Do not assume that a normal SSH login automatically mounts an encrypted home directory.</p>
+<p>The SSH PAM stack must include the appropriate module and session configuration.</p>
+<p>Additionally, a login mechanism that does not provide the expected PAM authentication credentials may not be able to unlock the encrypted home directory automatically.</p>
+<p>This is particularly relevant to public-key-only authentication and automated service accounts.</p>
+<hr />
+<h2 id="11-luks2-and-modern-storage-encryption">11. LUKS2 and modern storage encryption<a class="headerlink" href="#11-luks2-and-modern-storage-encryption" title="Permanent link">&para;</a></h2>
+<p>Although LUKS1 is the practical focus for the exam, modern Linux installations commonly use LUKS2.</p>
+<h3 id="111-create-a-luks2-device">11.1 Create a LUKS2 device<a class="headerlink" href="#111-create-a-luks2-device" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a>sudo cryptsetup luksFormat --type luks2 /dev/sdb1
+</span></code></pre></div>
+<p>Inspect it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a>sudo cryptsetup luksDump /dev/sdb1
+</span></code></pre></div>
+<p>Open it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a>sudo cryptsetup open /dev/sdb1 secure-data
+</span></code></pre></div>
+<p>The basic administration workflow remains familiar:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>luksFormat
+</span><span id="__span-57-2"><a id="__codelineno-57-2" name="__codelineno-57-2" href="#__codelineno-57-2"></a>   |
+</span><span id="__span-57-3"><a id="__codelineno-57-3" name="__codelineno-57-3" href="#__codelineno-57-3"></a>   v
+</span><span id="__span-57-4"><a id="__codelineno-57-4" name="__codelineno-57-4" href="#__codelineno-57-4"></a>luksOpen / open
+</span><span id="__span-57-5"><a id="__codelineno-57-5" name="__codelineno-57-5" href="#__codelineno-57-5"></a>   |
+</span><span id="__span-57-6"><a id="__codelineno-57-6" name="__codelineno-57-6" href="#__codelineno-57-6"></a>   v
+</span><span id="__span-57-7"><a id="__codelineno-57-7" name="__codelineno-57-7" href="#__codelineno-57-7"></a>mkfs
+</span><span id="__span-57-8"><a id="__codelineno-57-8" name="__codelineno-57-8" href="#__codelineno-57-8"></a>   |
+</span><span id="__span-57-9"><a id="__codelineno-57-9" name="__codelineno-57-9" href="#__codelineno-57-9"></a>   v
+</span><span id="__span-57-10"><a id="__codelineno-57-10" name="__codelineno-57-10" href="#__codelineno-57-10"></a>mount
+</span><span id="__span-57-11"><a id="__codelineno-57-11" name="__codelineno-57-11" href="#__codelineno-57-11"></a>   |
+</span><span id="__span-57-12"><a id="__codelineno-57-12" name="__codelineno-57-12" href="#__codelineno-57-12"></a>   v
+</span><span id="__span-57-13"><a id="__codelineno-57-13" name="__codelineno-57-13" href="#__codelineno-57-13"></a>use
+</span><span id="__span-57-14"><a id="__codelineno-57-14" name="__codelineno-57-14" href="#__codelineno-57-14"></a>   |
+</span><span id="__span-57-15"><a id="__codelineno-57-15" name="__codelineno-57-15" href="#__codelineno-57-15"></a>   v
+</span><span id="__span-57-16"><a id="__codelineno-57-16" name="__codelineno-57-16" href="#__codelineno-57-16"></a>umount
+</span><span id="__span-57-17"><a id="__codelineno-57-17" name="__codelineno-57-17" href="#__codelineno-57-17"></a>   |
+</span><span id="__span-57-18"><a id="__codelineno-57-18" name="__codelineno-57-18" href="#__codelineno-57-18"></a>   v
+</span><span id="__span-57-19"><a id="__codelineno-57-19" name="__codelineno-57-19" href="#__codelineno-57-19"></a>luksClose / close
+</span></code></pre></div>
+<h3 id="112-argon2-key-derivation">11.2 Argon2 key derivation<a class="headerlink" href="#112-argon2-key-derivation" title="Permanent link">&para;</a></h3>
+<p>LUKS2 supports Argon2-based key derivation, including Argon2i and Argon2id.</p>
+<p>Argon2 is designed to make password guessing more expensive by requiring significant computational and memory resources.</p>
+<p>This makes offline brute-force attacks more difficult when a storage device is stolen.</p>
+<p>The appropriate parameters depend on the system's available memory and CPU resources.</p>
+<p>Be careful when configuring expensive KDF parameters on systems with limited memory or constrained boot environments.</p>
+<h3 id="113-luks2-tokens">11.3 LUKS2 tokens<a class="headerlink" href="#113-luks2-tokens" title="Permanent link">&para;</a></h3>
+<p>LUKS2 includes token metadata support.</p>
+<p>Tokens allow external mechanisms to associate unlocking information or policies with a LUKS device.</p>
+<p>This is particularly relevant to Clevis integration.</p>
+<p>Inspect token metadata:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a>sudo cryptsetup luksDump /dev/sdb1
+</span></code></pre></div>
+<p>The token section is useful when troubleshooting automated unlocking.</p>
+<hr />
+<h2 id="12-clevis-tpm-20-and-network-bound-disk-encryption">12. Clevis, TPM 2.0 and Network Bound Disk Encryption<a class="headerlink" href="#12-clevis-tpm-20-and-network-bound-disk-encryption" title="Permanent link">&para;</a></h2>
+<p>This is a conceptual part of the objective, but it is increasingly important in real Linux operations.</p>
+<h3 id="121-the-problem-with-unattended-encryption">12.1 The problem with unattended encryption<a class="headerlink" href="#121-the-problem-with-unattended-encryption" title="Permanent link">&para;</a></h3>
+<p>Traditional full-disk encryption often requires a human to enter a passphrase during boot.</p>
+<p>This is secure against many physical theft scenarios, but creates operational difficulties for:</p>
+<ul>
+<li>Remote servers.</li>
+<li>Headless systems.</li>
+<li>Cloud instances.</li>
+<li>Automatically restarted infrastructure.</li>
+<li>Large fleets of machines.</li>
+</ul>
+<p>Clevis and Tang provide mechanisms for automated unlocking under defined conditions.</p>
+<h3 id="122-clevis">12.2 Clevis<a class="headerlink" href="#122-clevis" title="Permanent link">&para;</a></h3>
+<p>Clevis is a pluggable framework for automated decryption.</p>
+<p>It supports different mechanisms, called <strong>pins</strong>.</p>
+<p>A pin describes how the client obtains the material required to decrypt something.</p>
+<p>Relevant pins include:</p>
+<ul>
+<li><code>tpm2</code></li>
+<li><code>tang</code></li>
+<li><code>sss</code></li>
+</ul>
+<p>For this examination objective, concentrate on TPM2 and Tang.</p>
+<h3 id="123-tpm-20-pin">12.3 TPM 2.0 pin<a class="headerlink" href="#123-tpm-20-pin" title="Permanent link">&para;</a></h3>
+<p>A Trusted Platform Module is a hardware security component capable of protecting cryptographic material.</p>
+<p>Clevis can bind unlocking to a TPM 2.0 device.</p>
+<p>The TPM can protect a secret so that it is released only when specified platform conditions are satisfied.</p>
+<p>This can include Platform Configuration Register (PCR) measurements.</p>
+<p>PCRs represent measurements of system state, such as boot components.</p>
+<p>A TPM policy can therefore restrict automatic unlocking to a particular measured boot state.</p>
+<p>However, PCR policy selection must be carefully designed.</p>
+<p>For example, a bootloader or firmware update can change measurements and cause automatic unlocking to fail.</p>
+<p>A recovery passphrase should remain available.</p>
+<h3 id="124-tang-and-nbde">12.4 Tang and NBDE<a class="headerlink" href="#124-tang-and-nbde" title="Permanent link">&para;</a></h3>
+<p>Tang is a network service used for Network Bound Disk Encryption.</p>
+<p>The idea is to bind automatic unlocking to the availability of a trusted network service.</p>
+<p>A simplified architecture:</p>
+<p><strong>Encrypted Linux client</strong></p>
+<p>LUKS + Clevis Tang pin</p>
+<p><strong>Trusted network</strong></p>
+<p>Client can reach Tang service</p>
+<p><strong>Tang server</strong></p>
+<p>Provides public-key-based unbinding service</p>
+<p>Tang has an important architectural property:</p>
+<p><strong>Tang does not store or receive the client's volume encryption key.</strong></p>
+<p>It is stateless and does not require client authentication or TLS in its normal protocol design. Its security relies on the cryptographic protocol and the client's prior trust in the Tang server's advertised signing keys.</p>
+<p>This is not equivalent to sending the LUKS passphrase to a remote server.</p>
+<p>The Tang server's public advertisement must be trusted during provisioning. If the client accepts an attacker-controlled advertisement, the security binding can be compromised.</p>
+<h3 id="125-clevis-pins">12.5 Clevis pins<a class="headerlink" href="#125-clevis-pins" title="Permanent link">&para;</a></h3>
+<p>A Clevis pin is a plugin implementing a particular unlocking mechanism.</p>
+<p>Examples:</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tpm2</code></td>
+<td>Bind decryption to a TPM 2.0 device and optionally PCR policy</td>
+</tr>
+<tr>
+<td><code>tang</code></td>
+<td>Bind decryption to availability of a trusted Tang service</td>
+</tr>
+<tr>
+<td><code>sss</code></td>
+<td>Combine multiple pins using Shamir's Secret Sharing</td>
+</tr>
+</tbody>
+</table>
+<p>The SSS pin allows more complex policies, such as requiring a combination of TPM and network availability.</p>
+<h3 id="126-luks1-versus-luks2-integration">12.6 LUKS1 versus LUKS2 integration<a class="headerlink" href="#126-luks1-versus-luks2-integration" title="Permanent link">&para;</a></h3>
+<p>Clevis supports both LUKS1 and LUKS2, but the metadata storage differs.</p>
+<ul>
+<li>LUKS1 commonly uses the additional <code>luksmeta</code> mechanism.</li>
+<li>LUKS2 stores Clevis-related state in its token metadata.</li>
+</ul>
+<p>Red Hat's documentation explicitly distinguishes these approaches. <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/epub/security_hardening/audit-system-architecture_auditing-the-system?utm_source=chatgpt.com">Red Hat Documentation</a><a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/security_hardening/managing-sudo-access?utm_source=chatgpt.com">Red Hat Documentation</a></p>
+<p>This is a useful examination distinction.</p>
+<h3 id="127-example-clevis-commands">12.7 Example Clevis commands<a class="headerlink" href="#127-example-clevis-commands" title="Permanent link">&para;</a></h3>
+<p>For a LUKS device, a typical Tang binding command is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a>sudo clevis luks bind \
+</span><span id="__span-59-2"><a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a>  -d /dev/sdb1 \
+</span><span id="__span-59-3"><a id="__codelineno-59-3" name="__codelineno-59-3" href="#__codelineno-59-3"></a>  tang \
+</span><span id="__span-59-4"><a id="__codelineno-59-4" name="__codelineno-59-4" href="#__codelineno-59-4"></a>  '{"url":"http://tang.example.test"}'
+</span></code></pre></div>
+<p>A TPM2 binding is conceptually similar:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a>sudo clevis luks bind \
+</span><span id="__span-60-2"><a id="__codelineno-60-2" name="__codelineno-60-2" href="#__codelineno-60-2"></a>  -d /dev/sdb1 \
+</span><span id="__span-60-3"><a id="__codelineno-60-3" name="__codelineno-60-3" href="#__codelineno-60-3"></a>  tpm2 \
+</span><span id="__span-60-4"><a id="__codelineno-60-4" name="__codelineno-60-4" href="#__codelineno-60-4"></a>  '{}'
+</span></code></pre></div>
+<p>Exact package names, options and integration with initramfs differ by distribution.</p>
+<p>For example, RHEL-family systems commonly use packages such as:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a>clevis
+</span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a>clevis-luks
+</span><span id="__span-61-3"><a id="__codelineno-61-3" name="__codelineno-61-3" href="#__codelineno-61-3"></a>clevis-dracut
+</span></code></pre></div>
+<p>On Debian/Ubuntu, package availability and integration should be checked for the specific release.</p>
+<p>The important point for the exam is to understand what the pins do and how they relate to LUKS, not to memorise every distribution-specific installation command.</p>
+<h3 id="128-operational-risks">12.8 Operational risks<a class="headerlink" href="#128-operational-risks" title="Permanent link">&para;</a></h3>
+<p>Automated unlocking improves availability but changes the threat model.</p>
+<p>Consider:</p>
+<ul>
+<li>What happens if the TPM is replaced?</li>
+<li>What happens after a firmware or bootloader update?</li>
+<li>What happens if the Tang server is unavailable?</li>
+<li>Can an attacker connect the stolen machine to the trusted network?</li>
+<li>Is the network boundary itself trustworthy?</li>
+<li>Is there an offline recovery credential?</li>
+<li>Can an attacker manipulate the machine into an accepted PCR state?</li>
+</ul>
+<p>NBDE is not a replacement for sound physical security, network segmentation or recovery planning.</p>
+<hr />
+<h2 id="13-practical-lab-luks1-using-a-loopback-device">13. Practical lab: LUKS1 using a loopback device<a class="headerlink" href="#13-practical-lab-luks1-using-a-loopback-device" title="Permanent link">&para;</a></h2>
+<p>This lab creates an encrypted virtual block device backed by a regular file. It avoids modifying a physical disk.</p>
+<p>(Safe laboratory method)</p>
+<p>Assumptions:</p>
+<ul>
+<li>A disposable Linux VM.</li>
+<li>Root or sudo privileges.</li>
+<li><code>cryptsetup</code> installed.</li>
+<li>A filesystem with sufficient free space.</li>
+<li>No production data involved.</li>
+</ul>
+<h3 id="lab-a-create-a-backing-file">Lab A — Create a backing file<a class="headerlink" href="#lab-a-create-a-backing-file" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>mkdir -p ~/luks-lab
+</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a>cd ~/luks-lab
+</span><span id="__span-62-3"><a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a>
+</span><span id="__span-62-4"><a id="__codelineno-62-4" name="__codelineno-62-4" href="#__codelineno-62-4"></a>truncate -s 256M luks1.img
+</span></code></pre></div>
+<p>Attach it as a loop device:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>sudo losetup --find --show luks1.img
+</span></code></pre></div>
+<p>Record the returned device, for example:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a>/dev/loop0
+</span></code></pre></div>
+<h3 id="lab-b-initialise-luks1">Lab B — Initialise LUKS1<a class="headerlink" href="#lab-b-initialise-luks1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a>sudo cryptsetup luksFormat \
+</span><span id="__span-65-2"><a id="__codelineno-65-2" name="__codelineno-65-2" href="#__codelineno-65-2"></a>  --type luks1 \
+</span><span id="__span-65-3"><a id="__codelineno-65-3" name="__codelineno-65-3" href="#__codelineno-65-3"></a>  /dev/loop0
+</span></code></pre></div>
+<p>Inspect the header:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a>sudo cryptsetup luksDump /dev/loop0
+</span></code></pre></div>
+<h3 id="lab-c-open-the-device">Lab C — Open the device<a class="headerlink" href="#lab-c-open-the-device" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a>sudo cryptsetup open /dev/loop0 lab-secure
+</span></code></pre></div>
+<p>Check:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a>sudo cryptsetup status lab-secure
+</span></code></pre></div>
+<h3 id="lab-d-create-a-filesystem">Lab D — Create a filesystem<a class="headerlink" href="#lab-d-create-a-filesystem" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a>sudo mkfs.ext4 /dev/mapper/lab-secure
+</span></code></pre></div>
+<p>Mount it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a>sudo mkdir -p /mnt/luks-lab
+</span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a>sudo mount /dev/mapper/lab-secure /mnt/luks-lab
+</span></code></pre></div>
+<p>Create a test file:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a>echo "LPIC-3 Security encrypted storage lab" |
+</span><span id="__span-71-2"><a id="__codelineno-71-2" name="__codelineno-71-2" href="#__codelineno-71-2"></a>  sudo tee /mnt/luks-lab/test.txt
+</span></code></pre></div>
+<p>Verify:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a>sudo cat /mnt/luks-lab/test.txt
+</span></code></pre></div>
+<h3 id="lab-e-close-and-reopen">Lab E — Close and reopen<a class="headerlink" href="#lab-e-close-and-reopen" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a>sudo umount /mnt/luks-lab
+</span><span id="__span-73-2"><a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a>sudo cryptsetup close lab-secure
+</span></code></pre></div>
+<p>Reopen:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a>sudo cryptsetup open /dev/loop0 lab-secure
+</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a>sudo mount /dev/mapper/lab-secure /mnt/luks-lab
+</span></code></pre></div>
+<p>Check the file:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a>cat /mnt/luks-lab/test.txt
+</span></code></pre></div>
+<p>The data remains available because the underlying image is encrypted but the LUKS volume can be unlocked.</p>
+<h3 id="lab-f-verify-that-the-underlying-data-is-encrypted">Lab F — Verify that the underlying data is encrypted<a class="headerlink" href="#lab-f-verify-that-the-underlying-data-is-encrypted" title="Permanent link">&para;</a></h3>
+<p>Unmount and close again:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a>sudo umount /mnt/luks-lab
+</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a>sudo cryptsetup close lab-secure
+</span></code></pre></div>
+<p>Inspect the image:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a>sudo strings luks1.img | head
+</span></code></pre></div>
+<p>You should not find your plaintext test sentence in the encrypted data area.</p>
+<p>This is only a demonstration, not a rigorous cryptographic test. The LUKS header contains recognisable metadata, and the filesystem data is encrypted separately.</p>
+<h3 id="lab-g-header-backup-and-recovery">Lab G — Header backup and recovery<a class="headerlink" href="#lab-g-header-backup-and-recovery" title="Permanent link">&para;</a></h3>
+<p>Back up the header:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a>sudo cryptsetup luksHeaderBackup \
+</span><span id="__span-78-2"><a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a>  /dev/loop0 \
+</span><span id="__span-78-3"><a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a>  --header-backup-file luks1-header.img
+</span></code></pre></div>
+<p>Inspect the backup:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a>ls -lh luks1-header.img
+</span></code></pre></div>
+<p>Store the backup securely.</p>
+<p>Do not experiment with restoring the header on the only copy of your test image. A separate duplicate image should be used for recovery exercises.</p>
+<h3 id="lab-h-clean-up">Lab H — Clean up<a class="headerlink" href="#lab-h-clean-up" title="Permanent link">&para;</a></h3>
+<p>Unmount if necessary:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a>sudo umount /mnt/luks-lab
+</span></code></pre></div>
+<p>Close the mapping:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a>sudo cryptsetup close lab-secure
+</span></code></pre></div>
+<p>Detach the loop device:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a>sudo losetup -d /dev/loop0
+</span></code></pre></div>
+<p>Remove the test image only after confirming that the mapping is closed and the loop device detached:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a>rm luks1.img luks1-header.img
+</span></code></pre></div>
+<hr />
+<h2 id="14-troubleshooting-scenarios">14. Troubleshooting scenarios<a class="headerlink" href="#14-troubleshooting-scenarios" title="Permanent link">&para;</a></h2>
+<h3 id="scenario-1-no-key-available-with-this-passphrase">Scenario 1 — <code>No key available with this passphrase</code><a class="headerlink" href="#scenario-1-no-key-available-with-this-passphrase" title="Permanent link">&para;</a></h3>
+<p>Possible causes:</p>
+<ul>
+<li>Wrong passphrase.</li>
+<li>Wrong LUKS device.</li>
+<li>Incorrect keyslot.</li>
+<li>Damaged LUKS header.</li>
+<li>Keyboard-layout differences during passphrase entry.</li>
+</ul>
+<p>Investigate:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-84-1"><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a>sudo cryptsetup luksDump /dev/sdb1
+</span><span id="__span-84-2"><a id="__codelineno-84-2" name="__codelineno-84-2" href="#__codelineno-84-2"></a>sudo cryptsetup luksUUID /dev/sdb1
+</span></code></pre></div>
+<p>Do not repeatedly modify the header while diagnosing the issue.</p>
+<h3 id="scenario-2-luks-device-opens-but-filesystem-mounting-fails">Scenario 2 — LUKS device opens, but filesystem mounting fails<a class="headerlink" href="#scenario-2-luks-device-opens-but-filesystem-mounting-fails" title="Permanent link">&para;</a></h3>
+<p>Symptoms:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-85-1"><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a>wrong fs type, bad option, bad superblock
+</span></code></pre></div>
+<p>Possible causes:</p>
+<ul>
+<li>No filesystem was created inside the mapped device.</li>
+<li>The wrong device was formatted.</li>
+<li>Filesystem metadata is damaged.</li>
+<li>The mapping points to a different encrypted volume.</li>
+</ul>
+<p>Check:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-86-1"><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a>lsblk -f
+</span><span id="__span-86-2"><a id="__codelineno-86-2" name="__codelineno-86-2" href="#__codelineno-86-2"></a>blkid /dev/mapper/secure-data
+</span><span id="__span-86-3"><a id="__codelineno-86-3" name="__codelineno-86-3" href="#__codelineno-86-3"></a>file -s /dev/mapper/secure-data
+</span></code></pre></div>
+<p>Do not immediately run <code>mkfs</code> to fix a mounting problem. That would overwrite existing filesystem metadata.</p>
+<h3 id="scenario-3-etccrypttab-mapping-does-not-appear-at-boot">Scenario 3 — <code>/etc/crypttab</code> mapping does not appear at boot<a class="headerlink" href="#scenario-3-etccrypttab-mapping-does-not-appear-at-boot" title="Permanent link">&para;</a></h3>
+<p>Investigate:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-87-1"><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a>systemctl status systemd-cryptsetup@secure\x2ddata.service
+</span><span id="__span-87-2"><a id="__codelineno-87-2" name="__codelineno-87-2" href="#__codelineno-87-2"></a>journalctl -b | grep -i crypt
+</span></code></pre></div>
+<p>Check:</p>
+<ul>
+<li>UUID correctness.</li>
+<li>Device availability.</li>
+<li>Passphrase/key file.</li>
+<li>Invalid options.</li>
+<li>Initramfs configuration.</li>
+<li>Systemd dependency behaviour.</li>
+</ul>
+<p>After modifying initramfs-related encryption configuration, regenerate the initramfs using the distribution's supported tools.</p>
+<p>Debian/Ubuntu commonly use:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-88-1"><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a>sudo update-initramfs -u
+</span></code></pre></div>
+<p>RHEL-family systems generally use <code>dracut</code>.</p>
+<h3 id="scenario-4-ecryptfs-directory-is-mounted-but-files-are-unreadable">Scenario 4 — eCryptfs directory is mounted but files are unreadable<a class="headerlink" href="#scenario-4-ecryptfs-directory-is-mounted-but-files-are-unreadable" title="Permanent link">&para;</a></h3>
+<p>Possible causes:</p>
+<ul>
+<li>Incorrect key material.</li>
+<li>Wrong mount options.</li>
+<li>Incorrect wrapped passphrase.</li>
+<li>Missing kernel keyring entry.</li>
+<li>Incorrect ownership or permissions.</li>
+<li>Underlying encrypted files have been damaged.</li>
+</ul>
+<p>Useful commands:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-89-1"><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a>mount | grep ecryptfs
+</span><span id="__span-89-2"><a id="__codelineno-89-2" name="__codelineno-89-2" href="#__codelineno-89-2"></a>keyctl show
+</span><span id="__span-89-3"><a id="__codelineno-89-3" name="__codelineno-89-3" href="#__codelineno-89-3"></a>ecryptfs-recover-private
+</span></code></pre></div>
+<p>Check the eCryptfs logs and kernel messages:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-90-1"><a id="__codelineno-90-1" name="__codelineno-90-1" href="#__codelineno-90-1"></a>journalctl -k
+</span></code></pre></div>
+<h3 id="scenario-5-pam-login-succeeds-but-encrypted-home-directory-is-not-mounted">Scenario 5 — PAM login succeeds but encrypted home directory is not mounted<a class="headerlink" href="#scenario-5-pam-login-succeeds-but-encrypted-home-directory-is-not-mounted" title="Permanent link">&para;</a></h3>
+<p>Investigate:</p>
+<ul>
+<li>Whether <code>pam_ecryptfs.so</code> is installed.</li>
+<li>Whether the relevant PAM stack contains the module.</li>
+<li>Whether the login method uses PAM as expected.</li>
+<li>Whether the wrapped passphrase is available.</li>
+<li>Whether the module is in the appropriate authentication/session phase.</li>
+</ul>
+<p>Do not experiment on the only administrator account.</p>
+<h3 id="scenario-6-clevis-tpm2-unlock-fails-after-a-firmware-update">Scenario 6 — Clevis TPM2 unlock fails after a firmware update<a class="headerlink" href="#scenario-6-clevis-tpm2-unlock-fails-after-a-firmware-update" title="Permanent link">&para;</a></h3>
+<p>A firmware or boot-chain change may alter PCR measurements.</p>
+<p>Investigate:</p>
+<ul>
+<li>Current PCR values.</li>
+<li>The TPM policy used when binding.</li>
+<li>Whether the relevant boot components changed.</li>
+<li>Whether the initramfs includes the necessary Clevis integration.</li>
+</ul>
+<p>Use the recovery passphrase to regain access.</p>
+<p>Do not remove the recovery credential simply because automatic TPM unlocking works today.</p>
+<h3 id="scenario-7-nbde-unlock-fails-because-tang-is-unavailable">Scenario 7 — NBDE unlock fails because Tang is unavailable<a class="headerlink" href="#scenario-7-nbde-unlock-fails-because-tang-is-unavailable" title="Permanent link">&para;</a></h3>
+<p>Possible causes:</p>
+<ul>
+<li>DNS failure.</li>
+<li>Routing or firewall problem.</li>
+<li>Tang service down.</li>
+<li>Incorrect advertisement trust.</li>
+<li>Incorrect network environment during early boot.</li>
+<li>Initramfs missing the required network and Clevis components.</li>
+</ul>
+<p>Remember that an NBDE client may be unable to unlock automatically when it is outside the trusted network. This is a design property, not necessarily a cryptographic failure.</p>
+<hr />
+<h2 id="15-key-facts-and-terminology-to-remember">15. Key facts and terminology to remember<a class="headerlink" href="#15-key-facts-and-terminology-to-remember" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dm-crypt</td>
+<td>Linux kernel device-mapper encryption target</td>
+</tr>
+<tr>
+<td>Device-mapper</td>
+<td>Kernel framework for virtual block devices</td>
+</tr>
+<tr>
+<td>LUKS</td>
+<td>Standard Linux disk-encryption format</td>
+</tr>
+<tr>
+<td>LUKS1</td>
+<td>Earlier LUKS format explicitly required for practical knowledge in this objective</td>
+</tr>
+<tr>
+<td>LUKS2</td>
+<td>Newer format with JSON metadata, tokens and more flexible key management</td>
+</tr>
+<tr>
+<td>Volume key</td>
+<td>Key used for the actual data encryption</td>
+</tr>
+<tr>
+<td>Keyslot</td>
+<td>Protected mechanism for unlocking the volume key</td>
+</tr>
+<tr>
+<td>PBKDF2</td>
+<td>Password-based key derivation function</td>
+</tr>
+<tr>
+<td>Argon2</td>
+<td>Memory-hard password-based key derivation family</td>
+</tr>
+<tr>
+<td>XTS</td>
+<td>Storage encryption mode</td>
+</tr>
+<tr>
+<td>Plain dm-crypt</td>
+<td>dm-crypt mapping without LUKS metadata</td>
+</tr>
+<tr>
+<td><code>/etc/crypttab</code></td>
+<td>Persistent encrypted-device mapping configuration</td>
+</tr>
+<tr>
+<td>eCryptfs</td>
+<td>Stacked filesystem encryption</td>
+</tr>
+<tr>
+<td><code>pam_ecryptfs</code></td>
+<td>PAM module integrating eCryptfs with login sessions</td>
+</tr>
+<tr>
+<td>TPM 2.0</td>
+<td>Hardware security module supporting protected key operations</td>
+</tr>
+<tr>
+<td>PCR</td>
+<td>Platform Configuration Register</td>
+</tr>
+<tr>
+<td>Clevis</td>
+<td>Automated decryption framework</td>
+</tr>
+<tr>
+<td>Pin</td>
+<td>Clevis plugin implementing an unlocking mechanism</td>
+</tr>
+<tr>
+<td>Tang</td>
+<td>Network service used for network-bound decryption</td>
+</tr>
+<tr>
+<td>NBDE</td>
+<td>Network Bound Disk Encryption</td>
+</tr>
+<tr>
+<td>LUKSMeta</td>
+<td>Metadata mechanism used for some LUKS1/Clevis integrations</td>
+</tr>
+</tbody>
+</table>
+<h3 id="five-important-exam-distinctions">Five important exam distinctions<a class="headerlink" href="#five-important-exam-distinctions" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>LUKS is a metadata and key-management format; dm-crypt is the kernel encryption mechanism.</strong></li>
+<li><strong>LUKS1 is explicitly required for practical knowledge. LUKS2 is listed for awareness.</strong></li>
+<li><strong>Plain dm-crypt does not provide LUKS-style metadata and keyslot management.</strong></li>
+<li><strong>eCryptfs encrypts files at filesystem level, whereas LUKS/dm-crypt encrypts at block level.</strong></li>
+<li><strong>Clevis and Tang do not mean that the encryption key is simply stored on a remote server.</strong></li>
+</ol>
+<hr />
+<h2 id="16-exam-style-questions">16. Exam-style questions<a class="headerlink" href="#16-exam-style-questions" title="Permanent link">&para;</a></h2>
+<h3 id="question-1">Question 1<a class="headerlink" href="#question-1" title="Permanent link">&para;</a></h3>
+<p>Which component performs the actual transparent block-device encryption in a typical LUKS deployment?</p>
+<p>A. PAM
+B. dm-crypt
+C. eCryptfs
+D. systemd-cryptsetup</p>
+<p><strong>Answer: B</strong></p>
+<p>dm-crypt is the kernel device-mapper target performing block encryption and decryption. LUKS provides the on-disk format and key-management metadata.</p>
+<h3 id="question-2">Question 2<a class="headerlink" href="#question-2" title="Permanent link">&para;</a></h3>
+<p>What is the primary purpose of a LUKS keyslot?</p>
+<p>A. To store the filesystem's superblock.
+B. To store the user's plaintext files.
+C. To protect access to the volume key using an unlocking credential.
+D. To identify the physical disk model.</p>
+<p><strong>Answer: C</strong></p>
+<p>A keyslot allows an unlocking credential to recover the volume key. Multiple keyslots permit multiple independent credentials.</p>
+<h3 id="question-3">Question 3<a class="headerlink" href="#question-3" title="Permanent link">&para;</a></h3>
+<p>Which command explicitly creates a LUKS1 volume?</p>
+<p>A. <code>cryptsetup luksFormat --type luks1 /dev/sdb1</code>
+B. <code>cryptsetup luksOpen --type luks1 /dev/sdb1</code>
+C. <code>cryptsetup open --type ecryptfs /dev/sdb1</code>
+D. <code>cryptsetup mkfs --type luks1 /dev/sdb1</code></p>
+<p><strong>Answer: A</strong></p>
+<p><code>luksFormat</code> initialises a LUKS volume. The explicit <code>--type luks1</code> option ensures that the older format is created.</p>
+<h3 id="question-4">Question 4<a class="headerlink" href="#question-4" title="Permanent link">&para;</a></h3>
+<p>Which statement correctly describes the relationship between LUKS and dm-crypt?</p>
+<p>A. LUKS replaces dm-crypt in the Linux kernel.
+B. dm-crypt stores the LUKS header.
+C. LUKS provides disk-format and key-management metadata, while dm-crypt performs block encryption.
+D. They are two names for the same filesystem.</p>
+<p><strong>Answer: C</strong></p>
+<p>LUKS and dm-crypt are complementary layers.</p>
+<h3 id="question-5">Question 5<a class="headerlink" href="#question-5" title="Permanent link">&para;</a></h3>
+<p>What is the principal characteristic of plain dm-crypt compared with LUKS?</p>
+<p>A. It cannot use AES.
+B. It does not provide LUKS-style metadata and keyslot management.
+C. It operates only on files rather than blocks.
+D. It requires eCryptfs.</p>
+<p><strong>Answer: B</strong></p>
+<p>Plain dm-crypt requires the administrator to manage the encryption parameters and key material separately.</p>
+<h3 id="question-6">Question 6<a class="headerlink" href="#question-6" title="Permanent link">&para;</a></h3>
+<p>Which file configures persistent encrypted block-device mappings on a typical systemd-based Linux installation?</p>
+<p>A. <code>/etc/fstab</code>
+B. <code>/etc/crypttab</code>
+C. <code>/etc/cryptsetup.conf</code>
+D. <code>/etc/pam.d/common-auth</code></p>
+<p><strong>Answer: B</strong></p>
+<p><code>/etc/crypttab</code> defines encrypted mappings. <code>/etc/fstab</code> normally defines filesystems mounted after the mappings become available.</p>
+<h3 id="question-7">Question 7<a class="headerlink" href="#question-7" title="Permanent link">&para;</a></h3>
+<p>Which statement best describes eCryptfs?</p>
+<p>A. It encrypts the entire physical disk using dm-crypt.
+B. It is a stacked filesystem that encrypts file contents and filename representations.
+C. It is a TPM firmware implementation.
+D. It is a replacement for device-mapper.</p>
+<p><strong>Answer: B</strong></p>
+<p>eCryptfs operates at filesystem level, providing a decrypted view through its mount.</p>
+<h3 id="question-8">Question 8<a class="headerlink" href="#question-8" title="Permanent link">&para;</a></h3>
+<p>What is the role of <code>pam_ecryptfs</code>?</p>
+<p>A. It creates LUKS2 tokens.
+B. It provides integration between PAM authentication/session processing and eCryptfs key handling or mounting.
+C. It encrypts network traffic.
+D. It manages Tang server advertisements.</p>
+<p><strong>Answer: B</strong></p>
+<p>It allows eCryptfs home-directory functionality to integrate with user login and session processing.</p>
+<h3 id="question-9">Question 9<a class="headerlink" href="#question-9" title="Permanent link">&para;</a></h3>
+<p>Which statement about Clevis and Tang is correct?</p>
+<p>A. Tang stores all client LUKS volume keys.
+B. Clevis is a pluggable decryption framework, and Tang can provide network-bound unlocking.
+C. Tang is a kernel filesystem driver.
+D. Clevis replaces dm-crypt.</p>
+<p><strong>Answer: B</strong></p>
+<p>Clevis implements automated decryption mechanisms. Tang provides a network service that participates in the cryptographic unlocking process without storing client volume keys.</p>
+<h3 id="question-10">Question 10<a class="headerlink" href="#question-10" title="Permanent link">&para;</a></h3>
+<p>Why can TPM2-based unlocking fail after a firmware or bootloader update?</p>
+<p>A. TPM2 cannot process encrypted storage.
+B. The LUKS filesystem is automatically reformatted.
+C. The PCR measurements may no longer match the policy used when the secret was sealed.
+D. TPM2 requires an OCSP response.</p>
+<p><strong>Answer: C</strong></p>
+<p>TPM-based policies can depend on measured boot state. Changes to firmware, bootloader or other measured components may change PCR values and prevent automatic unsealing.</p>
+<hr />
+<h2 id="17-authoritative-references">17. Authoritative references<a class="headerlink" href="#17-authoritative-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>LPI — Official LPIC-3 Security 303-300 objectives, version 3.0:</strong> <a href="https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com">Official exam objectives</a></li>
+<li><strong>cryptsetup — upstream project and documentation:</strong> <a href="https://gitlab.com/cryptsetup/cryptsetup">cryptsetup source and documentation</a></li>
+<li><strong>Debian man page — <code>cryptsetup luksFormat</code>:</strong> <a href="https://manpages.debian.org/unstable/cryptsetup-bin/cryptsetup-luksFormat.8.en.html?utm_source=chatgpt.com">LUKS format command</a></li>
+<li><strong>eCryptfs documentation:</strong> <a href="https://www.ecryptfs.org/documentation?utm_source=chatgpt.com">eCryptfs manual pages</a></li>
+<li><strong>Red Hat — NBDE and Clevis/Tang architecture:</strong> <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/pdf/security_hardening/managing-sudo-access?utm_source=chatgpt.com">Security hardening and NBDE</a></li>
+<li><strong>Red Hat — Clevis TPM2 and PCR policies:</strong> <a href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/pdf/security_hardening/red_hat_enterprise_linux-9-security_hardening-en-us.pdf?utm_source=chatgpt.com#page=155">TPM2 policy-based unlocking</a></li>
+<li><strong>Linux kernel — device mapper documentation:</strong> <a href="https://docs.kernel.org/admin-guide/device-mapper/">Device-mapper documentation</a></li>
+</ul>
+<p><strong>Distribution note:</strong> Debian 12, Ubuntu 22.04/24.04 and RHEL-family releases may differ in cryptsetup defaults, eCryptfs package availability, initramfs tooling, Clevis integration and systemd-generated units. Always inspect the installed versions and local manual pages. In particular, do not assume that eCryptfs is supported or readily installable on every current distribution.</p>
+<hr />
+<h2 id="progress">Progress<a class="headerlink" href="#progress" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Objective</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completed</td>
+<td>331.1 — X.509 Certificates and Public Key Infrastructures</td>
+</tr>
+<tr>
+<td>Completed</td>
+<td>331.2 — X.509 Certificates for Encryption, Signing and Authentication</td>
+</tr>
+<tr>
+<td>(Completed today)</td>
+<td><strong>331.3 — Encrypted File Systems</strong></td>
+</tr>
+<tr>
+<td>Next</td>
+<td><strong>331.4 — DNS and Cryptography</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practical checkpoint:</strong> create a LUKS1 loopback volume, open it, create a filesystem, mount it, close it and reopen it. Then explain why <code>/etc/crypttab</code> and <code>/etc/fstab</code> have different responsibilities, and why losing the LUKS header or every valid keyslot can make recovery impossible.</p>
+<p>The next lesson will cover DNSSEC, BIND 9.7+, DNSKEY, DS, RRSIG, NSEC/NSEC3, key signing and zone signing keys, key rollover, CAA, DANE, TSIG, and awareness of DNS over TLS and DNS over HTTPS.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Personal educational project. Not affiliated with Linux Professional Institute.
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":[],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
