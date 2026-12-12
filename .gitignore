@@ -1,0 +1,11 @@
+# Python virtual environment
+.venv/
+venv/
+ENV/
+
+# Zensical build output and cache
+site/
+.cache/
+
+# Backup files
+*.orig
