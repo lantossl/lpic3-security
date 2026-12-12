@@ -1,6 +1,4 @@
-# LPIC-3 Security (303-300, version 3.0) — Lesson 3
-
-## 331.3 — Encrypted File Systems
+# 331.3 — Encrypted File Systems
 
 (Next sequential objective) (Weight: 3) (Storage encryption)
 

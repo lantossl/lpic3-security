@@ -1,6 +1,4 @@
-# LPIC-3 Security (303-300, version 3.0) — Lesson 2
-
-## 331.2 — X.509 Certificates for Encryption, Signing and Authentication
+# 331.2 — X.509 Certificates for Encryption, Signing and Authentication
 
 (Next sequential objective) (Weight: 4) (Apache HTTP Server 2.4+)
 

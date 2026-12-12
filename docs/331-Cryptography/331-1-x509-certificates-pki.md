@@ -1,6 +1,4 @@
-# LPIC-3 Security (303-300) — Lesson 1
-
-## 331.1 — X.509 Certificates and Public Key Infrastructures (PKI)
+# 331.1 — X.509 Certificates and Public Key Infrastructures (PKI)
 
 **Objective weight: 5**
 
