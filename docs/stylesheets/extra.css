@@ -1,0 +1,27 @@
+/* Ergonomic reading enhancements */
+:root {
+  --md-typeset-line-height: 1.7;
+}
+
+/* Warm, low-glare background for light mode */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fbfbfd;
+  --md-code-bg-color: #f1f3f7;
+}
+
+/* Softer, low-fatigue dark mode */
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #1a1e24;
+  --md-default-bg-color--light: #222730;
+  --md-code-bg-color: #222730;
+}
+
+/* Optimal line length for focused study reading */
+.md-content__inner {
+  max-width: 50rem;
+}
+
+/* Polished code blocks */
+.md-typeset pre > code {
+  border-radius: 0.375rem;
+}
