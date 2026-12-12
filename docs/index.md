@@ -18,9 +18,9 @@ The content follows the official LPI examination objectives.
 - Keep notes about your experiments.
 - Review the exam questions after each lesson.
 
-## Progress
+## Go to the study guide
 
-| Objective | Subject | Status |
-|---|---|---|
-| 331.1 | X.509 Certificates and PKI | Completed |
+[Visit page](https://lantossl.github.io/lpic3-security)
+
+
 
