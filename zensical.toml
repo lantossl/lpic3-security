@@ -1,12 +1,12 @@
 [project]
 site_name = "LPIC-3 Security Study Guide"
 site_description = "Practical learning material for LPIC-3 Security, exam 303-300"
-site_author = "Personal Study Project"
+site_author = "Slimbarszki Lantos"
 
 site_url = "https://lantossl.github.io/lpic3-security/"
 repo_url = "https://github.com/lantossl/lpic3-security"
 
-copyright = "Personal educational project. Not affiliated with Linux Professional Institute."
+copyright = "Personal educational project by Slimbarszki Lantos. Not affiliated with Linux Professional Institute."
 
 extra_css = ["stylesheets/extra.css"]
 
