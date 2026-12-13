@@ -1253,7 +1253,7 @@ Which statement best describes the purpose of an X.509 certificate?
 A. It encrypts the private key of the certificate subject.  
 B. It binds an identity to a public key and carries an issuer's signature.  
 C. It stores the complete certificate chain and all private keys.  
-D. It proves that the subject's computer is free of malware.
+D. It proves that the subject's computer is free of malware.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1267,7 +1267,7 @@ Which extension identifies whether a certificate may act as a CA?
 A. Subject Alternative Name  
 B. Extended Key Usage  
 C. Basic Constraints  
-D. Authority Information Access
+D. Authority Information Access  
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1281,7 +1281,7 @@ A server certificate contains `CN=www.example.test`, but no SAN extension. What 
 A. Rely on the CN because it always takes precedence.  
 B. Add the required DNS identity to SAN.  
 C. Add the DNS name to Key Usage.  
-D. Add the root CA name to SAN.
+D. Add the root CA name to SAN.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1295,7 +1295,7 @@ What does successful CSR signature verification establish?
 A. The requester owns the requested domain.  
 B. The requester is authorised by the organisation.  
 C. The CSR was signed using the private key corresponding to its public key.  
-D. The CA has already issued a valid certificate.
+D. The CA has already issued a valid certificate.  
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1309,7 +1309,7 @@ Which PKCS standard is associated with a certificate signing request?
 A. PKCS#1  
 B. PKCS#7  
 C. PKCS#10  
-D. PKCS#12
+D. PKCS#12  
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1323,7 +1323,7 @@ Which statement about a self-signed root certificate is correct?
 A. It is trusted by every Linux distribution automatically.  
 B. It is trusted because its issuer and subject are identical.  
 C. It becomes a trust anchor when explicitly trusted by the relying party.  
-D. It cannot issue intermediate certificates.
+D. It cannot issue intermediate certificates.  
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1337,7 +1337,7 @@ Which OpenSSL command generates a CRL using a configured CA?
 A. `openssl req -gencrl`  
 B. `openssl ca -gencrl`  
 C. `openssl x509 -revoke`  
-D. `openssl verify -gencrl`
+D. `openssl verify -gencrl`  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1351,7 +1351,7 @@ What is the principal difference between CRL and OCSP?
 A. CRL is for RSA certificates; OCSP is for EC certificates.  
 B. CRL publishes a signed list of revoked certificates; OCSP provides an online certificate status response.  
 C. CRL is used only by browsers; OCSP is used only by servers.  
-D. CRL validates hostnames; OCSP validates IP addresses.
+D. CRL validates hostnames; OCSP validates IP addresses.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1365,7 +1365,7 @@ Which ACME challenge is normally required for wildcard certificate issuance?
 A. HTTP-01  
 B. DNS-01  
 C. TLS-ALPN-01  
-D. OCSP-01
+D. OCSP-01  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1379,7 +1379,7 @@ Which statement about Certificate Transparency is correct?
 A. CT replaces certificate chain validation.  
 B. CT logs issue certificates on behalf of CAs.  
 C. CT makes publicly trusted certificate issuance more observable through auditable logs.  
-D. CT automatically revokes certificates that domain owners do not recognise.
+D. CT automatically revokes certificates that domain owners do not recognise.  
 
 ??? success "Reveal Answer"
     **Answer: C**

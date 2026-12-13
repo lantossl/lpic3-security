@@ -1742,10 +1742,10 @@ Remember that an NBDE client may be unable to unlock automatically when it is ou
 
 Which component performs the actual transparent block-device encryption in a typical LUKS deployment?
 
-A. PAM
-B. dm-crypt
-C. eCryptfs
-D. systemd-cryptsetup
+A. PAM  
+B. dm-crypt  
+C. eCryptfs  
+D. systemd-cryptsetup  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1756,10 +1756,10 @@ D. systemd-cryptsetup
 
 What is the primary purpose of a LUKS keyslot?
 
-A. To store the filesystem's superblock.
-B. To store the user's plaintext files.
-C. To protect access to the volume key using an unlocking credential.
-D. To identify the physical disk model.
+A. To store the filesystem's superblock.  
+B. To store the user's plaintext files.  
+C. To protect access to the volume key using an unlocking credential.  
+D. To identify the physical disk model.  
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1770,10 +1770,10 @@ D. To identify the physical disk model.
 
 Which command explicitly creates a LUKS1 volume?
 
-A. `cryptsetup luksFormat --type luks1 /dev/sdb1`
-B. `cryptsetup luksOpen --type luks1 /dev/sdb1`
-C. `cryptsetup open --type ecryptfs /dev/sdb1`
-D. `cryptsetup mkfs --type luks1 /dev/sdb1`
+A. `cryptsetup luksFormat --type luks1 /dev/sdb1`  
+B. `cryptsetup luksOpen --type luks1 /dev/sdb1`  
+C. `cryptsetup open --type ecryptfs /dev/sdb1`  
+D. `cryptsetup mkfs --type luks1 /dev/sdb1`  
 
 ??? success "Reveal Answer"
     **Answer: A**
@@ -1784,10 +1784,10 @@ D. `cryptsetup mkfs --type luks1 /dev/sdb1`
 
 Which statement correctly describes the relationship between LUKS and dm-crypt?
 
-A. LUKS replaces dm-crypt in the Linux kernel.
-B. dm-crypt stores the LUKS header.
-C. LUKS provides disk-format and key-management metadata, while dm-crypt performs block encryption.
-D. They are two names for the same filesystem.
+A. LUKS replaces dm-crypt in the Linux kernel.  
+B. dm-crypt stores the LUKS header.  
+C. LUKS provides disk-format and key-management metadata, while dm-crypt performs block encryption.  
+D. They are two names for the same filesystem.  
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1798,10 +1798,10 @@ D. They are two names for the same filesystem.
 
 What is the principal characteristic of plain dm-crypt compared with LUKS?
 
-A. It cannot use AES.
-B. It does not provide LUKS-style metadata and keyslot management.
-C. It operates only on files rather than blocks.
-D. It requires eCryptfs.
+A. It cannot use AES.  
+B. It does not provide LUKS-style metadata and keyslot management.  
+C. It operates only on files rather than blocks.  
+D. It requires eCryptfs.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1812,10 +1812,10 @@ D. It requires eCryptfs.
 
 Which file configures persistent encrypted block-device mappings on a typical systemd-based Linux installation?
 
-A. `/etc/fstab`
-B. `/etc/crypttab`
-C. `/etc/cryptsetup.conf`
-D. `/etc/pam.d/common-auth`
+A. `/etc/fstab`  
+B. `/etc/crypttab`  
+C. `/etc/cryptsetup.conf`  
+D. `/etc/pam.d/common-auth`  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1826,10 +1826,10 @@ D. `/etc/pam.d/common-auth`
 
 Which statement best describes eCryptfs?
 
-A. It encrypts the entire physical disk using dm-crypt.
-B. It is a stacked filesystem that encrypts file contents and filename representations.
-C. It is a TPM firmware implementation.
-D. It is a replacement for device-mapper.
+A. It encrypts the entire physical disk using dm-crypt.  
+B. It is a stacked filesystem that encrypts file contents and filename representations.  
+C. It is a TPM firmware implementation.  
+D. It is a replacement for device-mapper.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1840,10 +1840,10 @@ D. It is a replacement for device-mapper.
 
 What is the role of `pam_ecryptfs`?
 
-A. It creates LUKS2 tokens.
-B. It provides integration between PAM authentication/session processing and eCryptfs key handling or mounting.
-C. It encrypts network traffic.
-D. It manages Tang server advertisements.
+A. It creates LUKS2 tokens.  
+B. It provides integration between PAM authentication/session processing and eCryptfs key handling or mounting.  
+C. It encrypts network traffic.  
+D. It manages Tang server advertisements.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1854,10 +1854,10 @@ D. It manages Tang server advertisements.
 
 Which statement about Clevis and Tang is correct?
 
-A. Tang stores all client LUKS volume keys.
-B. Clevis is a pluggable decryption framework, and Tang can provide network-bound unlocking.
-C. Tang is a kernel filesystem driver.
-D. Clevis replaces dm-crypt.
+A. Tang stores all client LUKS volume keys.  
+B. Clevis is a pluggable decryption framework, and Tang can provide network-bound unlocking.  
+C. Tang is a kernel filesystem driver.  
+D. Clevis replaces dm-crypt.  
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1868,10 +1868,10 @@ D. Clevis replaces dm-crypt.
 
 Why can TPM2-based unlocking fail after a firmware or bootloader update?
 
-A. TPM2 cannot process encrypted storage.
-B. The LUKS filesystem is automatically reformatted.
-C. The PCR measurements may no longer match the policy used when the secret was sealed.
-D. TPM2 requires an OCSP response.
+A. TPM2 cannot process encrypted storage.  
+B. The LUKS filesystem is automatically reformatted.  
+C. The PCR measurements may no longer match the policy used when the secret was sealed.  
+D. TPM2 requires an OCSP response.  
 
 ??? success "Reveal Answer"
     **Answer: C**
