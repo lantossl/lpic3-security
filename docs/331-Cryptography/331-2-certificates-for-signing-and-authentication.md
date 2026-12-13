@@ -1514,9 +1514,10 @@ B. To allow a client to indicate the intended hostname during the TLS handshake.
 C. To validate the server's certificate chain.
 D. To provide client certificate authentication.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-SNI allows the server to select the appropriate TLS virtual host and certificate before the HTTP request is sent.
+    SNI allows the server to select the appropriate TLS virtual host and certificate before the HTTP request is sent.
 
 ### Question 2
 
@@ -1527,9 +1528,10 @@ B. `SSLVerifyClient none`
 C. `SSLVerifyClient require`
 D. `SSLVerifyClient optional_no_ca`
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-`require` makes client certificate verification mandatory. `optional` permits clients without a certificate, while `none` disables client certificate authentication.
+    `require` makes client certificate verification mandatory. `optional` permits clients without a certificate, while `none` disables client certificate authentication.
 
 ### Question 3
 
@@ -1540,9 +1542,10 @@ B. `SSLCACertificateFile`
 C. `SSLCertificateKeyFile`
 D. `SSLStaplingCache`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`SSLCACertificateFile` provides the CA trust material for client certificate verification.
+    `SSLCACertificateFile` provides the CA trust material for client certificate verification.
 
 ### Question 4
 
@@ -1553,9 +1556,10 @@ B. It is an HTTP response header that instructs browsers to use HTTPS.
 C. It replaces the need for a valid server certificate.
 D. It automatically enables OCSP stapling.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-HSTS is delivered as an HTTP response header over HTTPS. It influences subsequent browser connections.
+    HSTS is delivered as an HTTP response header over HTTPS. It influences subsequent browser connections.
 
 ### Question 5
 
@@ -1566,9 +1570,10 @@ B. It provides forward secrecy.
 C. It encrypts the certificate itself.
 D. It automatically enables client authentication.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Ephemeral key exchange helps protect previously established sessions if the server's long-term private key is compromised later.
+    Ephemeral key exchange helps protect previously established sessions if the server's long-term private key is compromised later.
 
 ### Question 6
 
@@ -1579,9 +1584,10 @@ B. `SSLStaplingCache`
 C. `SSLCertificateChainFile`
 D. `SSLVerifyDepth`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Apache requires a configured OCSP stapling cache for stapling to operate.
+    Apache requires a configured OCSP stapling cache for stapling to operate.
 
 ### Question 7
 
@@ -1592,9 +1598,10 @@ B. `openssl req`
 C. `openssl s_client`
 D. `openssl genpkey`
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-`openssl s_client` establishes a TLS client connection and exposes handshake, certificate and verification details.
+    `openssl s_client` establishes a TLS client connection and exposes handshake, certificate and verification details.
 
 ### Question 8
 
@@ -1605,9 +1612,10 @@ B. It sends the SNI hostname.
 C. It selects the client certificate.
 D. It disables hostname verification.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-It sends the hostname in the TLS ClientHello's SNI extension.
+    It sends the hostname in the TLS ClientHello's SNI extension.
 
 ### Question 9
 
@@ -1618,9 +1626,10 @@ B. They specify only the certificate authority.
 C. They specify the AEAD algorithm and hash, while authentication and key exchange are negotiated separately.
 D. They are identical in structure to TLS 1.2 cipher suites.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-TLS 1.3 separates cipher suite selection from key exchange and authentication negotiation.
+    TLS 1.3 separates cipher suite selection from key exchange and authentication negotiation.
 
 ### Question 10
 
@@ -1631,9 +1640,10 @@ B. Yes, if the certificate contains a Common Name.
 C. No, the application must still perform authorisation.
 D. No, client certificates cannot be used for application identity.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-Certificate verification establishes a cryptographic identity and trust relationship. Application permissions must be determined separately.
+    Certificate verification establishes a cryptographic identity and trust relationship. Application permissions must be determined separately.
 
 ---
 
@@ -1642,17 +1652,20 @@ Certificate verification establishes a cryptographic identity and trust relation
 ### Question 11
 Which Apache directive is used to specify the file containing the CA certificates against which client certificates will be verified?
 
-**Answer:** `SSLCACertificateFile`
+??? success "Reveal Answer"
+    **Answer:** `SSLCACertificateFile`
 
 ### Question 12
 Which Apache directive and argument must be configured to mandate that clients provide a valid certificate to access a directory?
 
-**Answer:** `SSLVerifyClient require`
+??? success "Reveal Answer"
+    **Answer:** `SSLVerifyClient require`
 
 ### Question 13
 When using `openssl s_client` to test a virtual host on a server hosting multiple certificates, which command-line switch must be used to pass the Server Name Indication (SNI)?
 
-**Answer:** `-servername`
+??? success "Reveal Answer"
+    **Answer:** `-servername`
 
 ---
 

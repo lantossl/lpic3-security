@@ -2010,9 +2010,10 @@ B. DNSKEY
 C. DS
 D. NSEC3PARAM
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-The DS record contains a digest of a child DNSKEY and establishes the parent-to-child cryptographic link.
+    The DS record contains a digest of a child DNSKEY and establishes the parent-to-child cryptographic link.
 
 ### Question 2
 
@@ -2023,9 +2024,10 @@ B. RRSIG
 C. DS
 D. CAA
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-RRSIG contains the DNSSEC signature and associated validity information.
+    RRSIG contains the DNSSEC signature and associated validity information.
 
 ### Question 3
 
@@ -2036,9 +2038,10 @@ B. Sign ordinary A and MX records only.
 C. Sign the DNSKEY RRset.
 D. Authenticate zone transfers using a shared secret.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-The KSK signs the DNSKEY RRset. Its public key is normally referenced by a DS record in the parent zone.
+    The KSK signs the DNSKEY RRset. Its public key is normally referenced by a DS record in the parent zone.
 
 ### Question 4
 
@@ -2049,9 +2052,10 @@ B. The client requests DNSSEC records.
 C. The resolver has disabled DNSSEC.
 D. The DNS message is encrypted.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-DO means DNSSEC OK. It is an EDNS flag indicating that DNSSEC records may be included in the response.
+    DO means DNSSEC OK. It is an EDNS flag indicating that DNSSEC records may be included in the response.
 
 ### Question 5
 
@@ -2062,9 +2066,10 @@ B. Provide authenticated denial of existence using hashed owner names.
 C. Authenticate zone transfers.
 D. Publish certificate authority authorisation policies.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-NSEC3 provides authenticated denial of existence while making straightforward zone walking more difficult.
+    NSEC3 provides authenticated denial of existence while making straightforward zone walking more difficult.
 
 ### Question 6
 
@@ -2075,9 +2080,10 @@ B. `dnssec-keygen`
 C. `dnssec-dsfromkey`
 D. `delv`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`dnssec-keygen` generates DNSSEC keys. `dnssec-dsfromkey` derives DS records from a key.
+    `dnssec-keygen` generates DNSSEC keys. `dnssec-dsfromkey` derives DS records from a key.
 
 ### Question 7
 
@@ -2088,9 +2094,10 @@ B. `dnssec-policy`
 C. `dnssec-validation`
 D. `allow-transfer`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`dnssec-policy` is the modern KASP mechanism for automated signing and key lifecycle management. Older `auto-dnssec` configurations are obsolete in current BIND development.
+    `dnssec-policy` is the modern KASP mechanism for automated signing and key lifecycle management. Older `auto-dnssec` configurations are obsolete in current BIND development.
 
 ### Question 8
 
@@ -2101,9 +2108,10 @@ B. To restrict which certificate authorities may issue certificates for a domain
 C. To authenticate DNS zone transfers.
 D. To publish a DNSSEC public key.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-CAA allows domain owners to publish certificate issuance policy.
+    CAA allows domain owners to publish certificate issuance policy.
 
 ### Question 9
 
@@ -2114,9 +2122,10 @@ B. DS
 C. TLSA
 D. TSIG
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-TLSA records associate a service with certificate or public-key material and rely on DNSSEC for authenticated publication.
+    TLSA records associate a service with certificate or public-key material and rely on DNSSEC for authenticated publication.
 
 ### Question 10
 
@@ -2127,9 +2136,32 @@ B. DNSSEC uses shared secrets for zone transfers.
 C. TSIG uses shared-secret message authentication, while DNSSEC uses public-key signatures to authenticate DNS data.
 D. TSIG encrypts DNS traffic, while DNSSEC does not.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-TSIG authenticates selected DNS messages using a shared secret. DNSSEC authenticates DNS data using public-key cryptography and a chain of trust.
+    TSIG authenticates selected DNS messages using a shared secret. DNSSEC authenticates DNS data using public-key cryptography and a chain of trust.
+
+---
+
+### Fill-in-the-Blank Questions
+
+### Question 11
+Which BIND utility command is used to cryptographically sign a zone file with active KSK and ZSK keys?
+
+??? success "Reveal Answer"
+    **Answer:** `dnssec-signzone`
+
+### Question 12
+Which `named.conf` global option directive enables recursive DNSSEC validation using the default root trust anchor?
+
+??? success "Reveal Answer"
+    **Answer:** `dnssec-validation auto;`
+
+### Question 13
+In an `NSEC3` or `NSEC3PARAM` resource record, which single character indicates that no salt is applied to the hash calculations?
+
+??? success "Reveal Answer"
+    **Answer:** `-` (hyphen)
 
 ---
 

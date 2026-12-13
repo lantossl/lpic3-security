@@ -1747,9 +1747,10 @@ B. dm-crypt
 C. eCryptfs
 D. systemd-cryptsetup
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-dm-crypt is the kernel device-mapper target performing block encryption and decryption. LUKS provides the on-disk format and key-management metadata.
+    dm-crypt is the kernel device-mapper target performing block encryption and decryption. LUKS provides the on-disk format and key-management metadata.
 
 ### Question 2
 
@@ -1760,9 +1761,10 @@ B. To store the user's plaintext files.
 C. To protect access to the volume key using an unlocking credential.
 D. To identify the physical disk model.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-A keyslot allows an unlocking credential to recover the volume key. Multiple keyslots permit multiple independent credentials.
+    A keyslot allows an unlocking credential to recover the volume key. Multiple keyslots permit multiple independent credentials.
 
 ### Question 3
 
@@ -1773,9 +1775,10 @@ B. `cryptsetup luksOpen --type luks1 /dev/sdb1`
 C. `cryptsetup open --type ecryptfs /dev/sdb1`
 D. `cryptsetup mkfs --type luks1 /dev/sdb1`
 
-**Answer: A**
+??? success "Reveal Answer"
+    **Answer: A**
 
-`luksFormat` initialises a LUKS volume. The explicit `--type luks1` option ensures that the older format is created.
+    `luksFormat` initialises a LUKS volume. The explicit `--type luks1` option ensures that the older format is created.
 
 ### Question 4
 
@@ -1786,9 +1789,10 @@ B. dm-crypt stores the LUKS header.
 C. LUKS provides disk-format and key-management metadata, while dm-crypt performs block encryption.
 D. They are two names for the same filesystem.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-LUKS and dm-crypt are complementary layers.
+    LUKS and dm-crypt are complementary layers.
 
 ### Question 5
 
@@ -1799,9 +1803,10 @@ B. It does not provide LUKS-style metadata and keyslot management.
 C. It operates only on files rather than blocks.
 D. It requires eCryptfs.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Plain dm-crypt requires the administrator to manage the encryption parameters and key material separately.
+    Plain dm-crypt requires the administrator to manage the encryption parameters and key material separately.
 
 ### Question 6
 
@@ -1812,9 +1817,10 @@ B. `/etc/crypttab`
 C. `/etc/cryptsetup.conf`
 D. `/etc/pam.d/common-auth`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`/etc/crypttab` defines encrypted mappings. `/etc/fstab` normally defines filesystems mounted after the mappings become available.
+    `/etc/crypttab` defines encrypted mappings. `/etc/fstab` normally defines filesystems mounted after the mappings become available.
 
 ### Question 7
 
@@ -1825,9 +1831,10 @@ B. It is a stacked filesystem that encrypts file contents and filename represent
 C. It is a TPM firmware implementation.
 D. It is a replacement for device-mapper.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-eCryptfs operates at filesystem level, providing a decrypted view through its mount.
+    eCryptfs operates at filesystem level, providing a decrypted view through its mount.
 
 ### Question 8
 
@@ -1838,9 +1845,10 @@ B. It provides integration between PAM authentication/session processing and eCr
 C. It encrypts network traffic.
 D. It manages Tang server advertisements.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-It allows eCryptfs home-directory functionality to integrate with user login and session processing.
+    It allows eCryptfs home-directory functionality to integrate with user login and session processing.
 
 ### Question 9
 
@@ -1851,9 +1859,10 @@ B. Clevis is a pluggable decryption framework, and Tang can provide network-boun
 C. Tang is a kernel filesystem driver.
 D. Clevis replaces dm-crypt.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Clevis implements automated decryption mechanisms. Tang provides a network service that participates in the cryptographic unlocking process without storing client volume keys.
+    Clevis implements automated decryption mechanisms. Tang provides a network service that participates in the cryptographic unlocking process without storing client volume keys.
 
 ### Question 10
 
@@ -1864,9 +1873,10 @@ B. The LUKS filesystem is automatically reformatted.
 C. The PCR measurements may no longer match the policy used when the secret was sealed.
 D. TPM2 requires an OCSP response.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-TPM-based policies can depend on measured boot state. Changes to firmware, bootloader or other measured components may change PCR values and prevent automatic unsealing.
+    TPM-based policies can depend on measured boot state. Changes to firmware, bootloader or other measured components may change PCR values and prevent automatic unsealing.
 
 ---
 
@@ -1875,17 +1885,20 @@ TPM-based policies can depend on measured boot state. Changes to firmware, bootl
 ### Question 11
 Which configuration file is used by `cryptmount` to define encrypted filesystem targets and user permissions?
 
-**Answer:** `/etc/cryptmount/cmtab`
+??? success "Reveal Answer"
+    **Answer:** `/etc/cryptmount/cmtab`
 
 ### Question 12
 Which `cryptsetup` action displays the LUKS header, cipher specifications, UUID, and active keyslots of an encrypted device?
 
-**Answer:** `luksDump` (or `cryptsetup luksDump`)
+??? success "Reveal Answer"
+    **Answer:** `luksDump` (or `cryptsetup luksDump`)
 
 ### Question 13
 Which system configuration file is read at boot to configure dm-crypt mappings before entries in `/etc/fstab` are mounted?
 
-**Answer:** `/etc/crypttab`
+??? success "Reveal Answer"
+    **Answer:** `/etc/crypttab`
 
 ---
 

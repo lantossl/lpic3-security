@@ -1255,9 +1255,10 @@ B. It binds an identity to a public key and carries an issuer's signature.
 C. It stores the complete certificate chain and all private keys.  
 D. It proves that the subject's computer is free of malware.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-An X.509 certificate binds a subject identity to a public key. The issuer signs the certificate contents. The certificate does not contain the corresponding private key.
+    An X.509 certificate binds a subject identity to a public key. The issuer signs the certificate contents. The certificate does not contain the corresponding private key.
 
 ### Question 2
 
@@ -1268,9 +1269,10 @@ B. Extended Key Usage
 C. Basic Constraints  
 D. Authority Information Access
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-Basic Constraints contains the CA flag and may contain a path-length constraint. A CA certificate normally has `CA:TRUE`.
+    Basic Constraints contains the CA flag and may contain a path-length constraint. A CA certificate normally has `CA:TRUE`.
 
 ### Question 3
 
@@ -1281,9 +1283,10 @@ B. Add the required DNS identity to SAN.
 C. Add the DNS name to Key Usage.  
 D. Add the root CA name to SAN.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Modern TLS server identity verification relies on SAN. Do not rely on the legacy CN-only approach.
+    Modern TLS server identity verification relies on SAN. Do not rely on the legacy CN-only approach.
 
 ### Question 4
 
@@ -1294,9 +1297,10 @@ B. The requester is authorised by the organisation.
 C. The CSR was signed using the private key corresponding to its public key.  
 D. The CA has already issued a valid certificate.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-CSR verification establishes possession of the corresponding private key. Identity verification remains a separate CA responsibility.
+    CSR verification establishes possession of the corresponding private key. Identity verification remains a separate CA responsibility.
 
 ### Question 5
 
@@ -1307,9 +1311,10 @@ B. PKCS#7
 C. PKCS#10  
 D. PKCS#12
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-PKCS#10 defines the Certificate Signing Request format.
+    PKCS#10 defines the Certificate Signing Request format.
 
 ### Question 6
 
@@ -1320,9 +1325,10 @@ B. It is trusted because its issuer and subject are identical.
 C. It becomes a trust anchor when explicitly trusted by the relying party.  
 D. It cannot issue intermediate certificates.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-Self-signing does not establish trust. Trust is established through the client's trust configuration or another explicit trust mechanism.
+    Self-signing does not establish trust. Trust is established through the client's trust configuration or another explicit trust mechanism.
 
 ### Question 7
 
@@ -1333,9 +1339,10 @@ B. `openssl ca -gencrl`
 C. `openssl x509 -revoke`  
 D. `openssl verify -gencrl`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`openssl ca -gencrl` generates a certificate revocation list using the CA configuration and database.
+    `openssl ca -gencrl` generates a certificate revocation list using the CA configuration and database.
 
 ### Question 8
 
@@ -1346,9 +1353,10 @@ B. CRL publishes a signed list of revoked certificates; OCSP provides an online 
 C. CRL is used only by browsers; OCSP is used only by servers.  
 D. CRL validates hostnames; OCSP validates IP addresses.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-CRLs distribute revocation information in list form. OCSP provides a response about a certificate's status.
+    CRLs distribute revocation information in list form. OCSP provides a response about a certificate's status.
 
 ### Question 9
 
@@ -1359,9 +1367,10 @@ B. DNS-01
 C. TLS-ALPN-01  
 D. OCSP-01
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-DNS-01 uses a DNS TXT record to prove control of the domain. It supports wildcard certificate issuance.
+    DNS-01 uses a DNS TXT record to prove control of the domain. It supports wildcard certificate issuance.
 
 ### Question 10
 
@@ -1372,9 +1381,10 @@ B. CT logs issue certificates on behalf of CAs.
 C. CT makes publicly trusted certificate issuance more observable through auditable logs.  
 D. CT automatically revokes certificates that domain owners do not recognise.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-CT provides public observability of certificate issuance. It does not replace normal certificate validation or automatically revoke certificates.
+    CT provides public observability of certificate issuance. It does not replace normal certificate validation or automatically revoke certificates.
 
 ---
 
@@ -1383,17 +1393,20 @@ CT provides public observability of certificate issuance. It does not replace no
 ### Question 11
 Which OpenSSL subcommand is used to manage an active CA database and revoke issued certificates?
 
-**Answer:** `ca` (or `openssl ca`)
+??? success "Reveal Answer"
+    **Answer:** `ca` (or `openssl ca`)
 
 ### Question 12
 Which OpenSSL option passed to `openssl ca -revoke <cert>` specifies the RFC 5280 reason for revoking a compromised certificate?
 
-**Answer:** `-crl_reason`
+??? success "Reveal Answer"
+    **Answer:** `-crl_reason`
 
 ### Question 13
 Which X.509v3 extension must contain `CA:TRUE` for a certificate to sign other subordinate certificates?
 
-**Answer:** `basicConstraints`
+??? success "Reveal Answer"
+    **Answer:** `basicConstraints`
 
 ---
 
