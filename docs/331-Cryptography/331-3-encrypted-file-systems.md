@@ -216,52 +216,52 @@ The principal components are:
 3. A volume key.
 4. Encrypted data area.
 
-### 4.1 Passphrase versus volume key
+### 4.1 Passphrase versus symmetric volume key
 
-This distinction is fundamental.
+This distinction is fundamental to storage encryption architecture:
 
-The passphrase is not normally used directly as the data-encryption key.
-
-Instead, the passphrase is processed through a key-derivation mechanism to protect access to the volume key.
-
-The volume key performs the actual data encryption and decryption.
+1. **Symmetric master volume key:** The actual data encryption and decryption across disk sectors is performed by dm-crypt using a high-speed **symmetric block cipher** (by default, `aes-xts-plain64` with a 256-bit or 512-bit key).
+2. **Passphrase and KDF protection:** The user does not enter the volume key directly. Instead, the user provides a human-readable passphrase.
+3. **The role of the salt:** The user's passphrase is never hashed on its own. Each keyslot stores a unique, cryptographically random **salt**. The passphrase and salt are processed through a Key Derivation Function (KDF)—such as **PBKDF2** in LUKS1 or **Argon2id** in LUKS2—iterated thousands or millions of times.
+4. **Why the salt is indispensable:**
+   - **Prevents rainbow table attacks:** An attacker cannot precompute hashes for common dictionary words; any attack must be calculated specifically against the unique salt stored in that keyslot.
+   - **Isolates identical passphrases:** If two keyslots happen to share the identical passphrase, their distinct salts ensure the resulting encrypted keyslot material is completely different.
 
 Conceptually:
 
-```
-User passphrase
-      |
-      v
-Key derivation function
-      |
-      v
-Unlocks keyslot
-      |
-      v
-Recovers volume key
-      |
-      v
-dm-crypt decrypts data
+```text
+[ User Passphrase ]  +  [ Keyslot Random Salt ]
+         |
+         v
+[ Key Derivation Function (PBKDF2 / Argon2id) ]
+         |
+         v
+[ Unlocks Keyslot ]  ---> Recovers [ Symmetric Volume Key (AES-XTS) ]
+                                            |
+                                            v
+                                  dm-crypt sector I/O
 ```
 
+This design permits multiple passphrases or key material entries to unlock the same volume key without ever re-encrypting the underlying data blocks. Changing or rotating a passphrase merely updates one keyslot, leaving the bulk data intact.
 
-
-This design permits multiple passphrases or key material entries to unlock the same volume key.
-
-For example, an administrator and an authorised recovery operator can have separate keyslots.
-
-Changing a passphrase generally changes the protection of the volume key, not the encryption of every data block.
-
-### 4.2 Keyslots
+### 4.2 Keyslots and Salt Inspection
 
 A keyslot stores key material protected by an unlocking credential.
 
-A LUKS device can contain multiple keyslots.
+A LUKS device can contain multiple keyslots (LUKS1 supports up to 8 keyslots; LUKS2 supports up to 32).
 
-This provides operational flexibility:
+When inspecting an encrypted device with `cryptsetup luksDump`, each active keyslot displays its cryptographic parameters, including the iteration count and unique **Salt**:
 
-- Add a new recovery passphrase.
-- Remove a compromised passphrase.
+```text
+Key Slot 0: ENABLED
+	Iterations:         1420508
+	Salt:               5b a8 d3 41 8f 2e c0 b1 99 2f 14 56 e8 1a 7d 3c 
+	                    02 f4 a9 11 88 4e 67 92 d1 bb 34 80 ce 12 91 0f 
+	Key material offset: 8
+	AF stripes:         4000
+```
+
+Notice the `Salt` field: every keyslot generates its own 32-byte random salt upon creation.
 - Rotate credentials without re-encrypting the complete data area.
 
 However, losing all valid unlocking credentials means losing access to the encrypted data, unless an independent recovery mechanism exists.
@@ -1707,13 +1707,15 @@ Remember that an NBDE client may be unable to unlock automatically when it is ou
 | LUKS | Standard Linux disk-encryption format |
 | LUKS1 | Earlier LUKS format explicitly required for practical knowledge in this objective |
 | LUKS2 | Newer format with JSON metadata, tokens and more flexible key management |
-| Volume key | Key used for the actual data encryption |
-| Keyslot | Protected mechanism for unlocking the volume key |
-| PBKDF2 | Password-based key derivation function |
-| Argon2 | Memory-hard password-based key derivation family |
-| XTS | Storage encryption mode |
+| Volume key | Symmetric key (e.g. AES-XTS) used for the actual sector/block data encryption |
+| Keyslot | Protected structure containing the volume key encrypted with a passphrase-derived key |
+| Salt | Cryptographically random bytes stored in each keyslot to thwart rainbow tables and precomputed dictionary attacks |
+| PBKDF2 | Password-Based Key Derivation Function 2 (used with salt and iterations in LUKS1) |
+| Argon2 | Memory-hard password-based key derivation family (default in LUKS2) |
+| XTS | XEX Tweakable Block Cipher with Ciphertext Stealing; standard symmetric storage encryption mode |
 | Plain dm-crypt | dm-crypt mapping without LUKS metadata |
 | `/etc/crypttab` | Persistent encrypted-device mapping configuration |
+| `cryptmount` | Utility allowing non-root users to mount encrypted filesystems defined in `/etc/cryptmount/cmtab` |
 | eCryptfs | Stacked filesystem encryption |
 | `pam_ecryptfs` | PAM module integrating eCryptfs with login sessions |
 | TPM 2.0 | Hardware security module supporting protected key operations |
@@ -1908,5 +1910,6 @@ Which system configuration file is read at boot to configure dm-crypt mappings b
 | Completed | [331.1 — X.509 Certificates and Public Key Infrastructures](331-1-x509-certificates-pki.md) |
 | Completed | [331.2 — X.509 Certificates for Encryption, Signing and Authentication](331-2-certificates-for-signing-and-authentication.md) |
 | **Completed** | **331.3 — Encrypted File Systems** |
+| **Next Chapter** | [331.4 — DNS and Cryptography](331-4-dns-and-cryptography.md) |
 
 **Practical checkpoint:** Create a LUKS loopback volume, open it, create a filesystem, mount it, close it and reopen it. Configure `/etc/crypttab` and `/etc/cryptmount/cmtab`, and explain why losing the LUKS header or all keyslots renders the volume permanently unrecoverable.

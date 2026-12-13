@@ -55,12 +55,12 @@ These names do not mean that SSL 2.0 or SSL 3.0 should be used.
 
 ### 2.2 What TLS provides
 
-TLS primarily provides:
+TLS operates as a **hybrid cryptosystem**, combining asymmetric cryptography, symmetric encryption, and cryptographic hashing:
 
-- **Confidentiality:** encryption prevents passive observers from reading application data.
-- **Integrity:** cryptographic protection detects modification of transmitted data.
-- **Authentication:** the server normally proves its identity through a certificate and private-key operation.
-- **Optional client authentication:** a client can also prove its identity using an X.509 certificate.
+- **Confidentiality via Symmetric Encryption:** Once the handshake is complete, bulk application data is encrypted using high-performance symmetric ciphers (e.g. AES-128-GCM, AES-256-GCM, or ChaCha20-Poly1305).
+- **Integrity via Cryptographic Hashing & AEAD:** Cryptographic hash functions (such as SHA-256 and SHA-384) verify message integrity and drive the TLS key derivation schedule. Modern TLS suites use Authenticated Encryption with Associated Data (AEAD) to guarantee both confidentiality and integrity simultaneously.
+- **Authentication via Asymmetric Cryptography:** The server proves its identity using an asymmetric key pair and an X.509 certificate. Senders verify the server's public-key signature against trusted CA roots.
+- **Optional Client Authentication (Mutual TLS / mTLS):** A client can also present its own X.509 certificate, proving possession of an asymmetric private key to authenticate to the server.
 
 Server authentication is the usual HTTPS model. Mutual TLS adds certificate-based client authentication.
 

@@ -12,8 +12,9 @@ The goal is not merely to memorise OpenSSL commands. At LPIC-3 level, you should
 
 By the end of this lesson, you should be able to:
 
-1. Explain the purpose and structure of an X.509 certificate.
-2. Identify important certificate fields and X.509v3 extensions.
+1. Differentiate symmetric encryption, asymmetric encryption, cryptographic hashing, and salts.
+2. Explain the purpose and structure of an X.509 certificate.
+3. Identify important certificate fields and X.509v3 extensions.
 3. Explain certificate chains, trust anchors and certificate validation.
 4. Describe the certificate lifecycle, including renewal and revocation.
 5. Distinguish PEM, DER and common PKCS formats.
@@ -23,7 +24,89 @@ By the end of this lesson, you should be able to:
 9. Explain CRLs and OCSP.
 10. Describe the roles of Let's Encrypt, ACME, certbot and CFSSL.
 
-## 2. X.509 certificates: what they establish
+## 2. Fundamental Cryptographic Primitives: Symmetric, Asymmetric, Hashing and Salt
+
+Before examining digital certificates and PKI architectures, it is essential to understand the four foundational cryptographic primitives that underpin modern security protocols:
+
+```text
++--------------------------------------------------------------------------------+
+|                        CRYPTOGRAPHIC PRIMITIVES                                |
++-----------------------+-----------------------+--------------------------------+
+| Symmetric Encryption  | Asymmetric Encryption | One-Way Hashing & Salt         |
+| (Shared secret key)   | (Public/Private pair) | (Integrity & Authentication)   |
+| Fast bulk encryption  | Identity & Key Exch.  | Fixed digest + anti-rainbow    |
+| e.g. AES, ChaCha20    | e.g. RSA, ECDSA       | e.g. SHA-256, PBKDF2 with salt |
++-----------------------+-----------------------+--------------------------------+
+                                    |
+                                    v
+                     HYBRID ENCRYPTION (TLS / SSH / LUKS)
+       Asymmetric establishes identity & exchanges symmetric key;
+          Symmetric encrypts bulk data; Hashes verify integrity.
+```
+
+### 2.1 Symmetric Encryption
+
+In **symmetric encryption**, the same secret key is used for both encrypting plaintext into ciphertext and decrypting ciphertext back into plaintext.
+
+- **Primary strength:** Highly efficient with very low CPU overhead, often accelerated by dedicated hardware instructions (e.g. Intel AES-NI).
+- **Common algorithms:** Advanced Encryption Standard (AES with 128-bit or 256-bit keys, commonly in GCM or XTS modes), ChaCha20, legacy 3DES.
+- **Primary limitation (Key Distribution):** Both communicating parties must possess the shared secret before secure communication can begin. Distributing this secret key securely across untrusted networks is the fundamental challenge of symmetric cryptography.
+- **Role in systems:** Bulk payload encryption (the actual HTTPS web traffic in TLS, file and disk contents in LUKS).
+
+### 2.2 Asymmetric (Public-Key) Encryption
+
+**Asymmetric cryptography** overcomes the key distribution dilemma by using mathematically related **key pairs**:
+- **Public key:** Can be freely and openly published. Used by senders to encrypt messages or by verifiers to validate digital signatures.
+- **Private key:** Kept strictly secret by its owner. Used to decrypt messages encrypted with the corresponding public key or to generate digital signatures.
+
+- **Common algorithms:** RSA (typically 2048-bit to 4096-bit), Elliptic Curve Cryptography (ECC, using curves such as NIST P-256 for ECDSA or Curve25519 for Ed25519).
+- **Primary strength:** Solves key exchange and provides cryptographic non-repudiation and identity verification.
+- **Primary limitation:** Computationally intensive, several orders of magnitude slower than symmetric encryption, and mathematically unsuitable for encrypting large amounts of data directly.
+
+### 2.3 Hybrid Cryptosystems
+
+In production (including TLS, SSH, and disk encryption), systems combine symmetric and asymmetric cryptography in a **hybrid cryptosystem**:
+1. **Asymmetric cryptography** is used during the handshake to authenticate the parties (using certificates) and securely negotiate a shared secret (e.g. via Ephemeral Diffie-Hellman / ECDHE).
+2. Once established, both parties derive symmetric **session keys**.
+3. **Symmetric cryptography** (such as AES-GCM or ChaCha20-Poly1305) encrypts the bulk application data stream.
+
+### 2.4 Cryptographic Hashing
+
+A **cryptographic hash function** is an algorithm that takes an arbitrary-sized block of data and calculates a fixed-size bit string (the **hash digest** or checksum).
+
+A secure cryptographic hash function must satisfy three essential properties:
+1. **Preimage resistance (One-way):** Given a hash output $h$, it is computationally infeasible to find any message $m$ such that $	ext{hash}(m) = h$.
+2. **Second preimage resistance (Weak collision resistance):** Given an input message $m_1$, it is computationally infeasible to find a different message $m_2$ such that $	ext{hash}(m_1) = 	ext{hash}(m_2)$.
+3. **Collision resistance (Strong collision resistance):** It is computationally infeasible to find *any* two arbitrary, distinct messages $m_1 \neq m_2$ that produce the identical hash digest.
+
+**Algorithm status:**
+- **Secure:** SHA-2 family (`SHA-256`, `SHA-384`, `SHA-512`), SHA-3, BLAKE2.
+- **Broken / Obsolete:** `MD5` (severely broken, vulnerable to collision attacks since 2004) and `SHA-1` (practical collision demonstrated in 2017; prohibited in modern TLS certificates).
+
+**Role in digital signatures:** Rather than running slow asymmetric mathematical operations over an entire file or certificate, the system computes a fast SHA-256 hash digest of the content and signs only that fixed-length digest with the private key.
+
+### 2.5 Salt and Key Derivation Functions (KDF)
+
+A **salt** is cryptographically random data (typically 16 to 32 bytes) added to an input (such as a user passphrase or domain name) before the input is hashed or processed by a Key Derivation Function (KDF).
+
+```text
+[ User Passphrase ]  +  [ Random Salt ]  ---> [ KDF / Hash Function ]  ---> [ Derived Key / Hash ]
+  ("CorrectHorse")       (0x7f4a8b1c...)         (PBKDF2 / Argon2id)          (Stored in Keyslot)
+```
+
+**Why is salt essential?**
+1. **Defeats Rainbow Tables:** Without a salt, attackers precompute tables of millions of common passphrases and their hashes ("rainbow tables"), allowing instant lookup of compromised passwords. When a random salt is used, the attacker must recompute hashes specifically for that unique salt value, rendering precomputed tables useless.
+2. **Prevents Identical Hashes:** If two users choose the same password, unique salts ensure their stored password hashes or derived encryption keys will be completely different.
+3. **Key Stretching:** KDFs like PBKDF2 and Argon2id iterate thousands or millions of times over the salted input, intentionally slowing down brute-force attacks.
+
+**Where salts appear in the LPIC-3 Security syllabus:**
+- **LUKS Storage Encryption (Objective 331.3):** Each LUKS keyslot stores its own unique random `Salt`. PBKDF2 (LUKS1) or Argon2id (LUKS2) uses this salt and iteration counter to derive the master volume key from the user passphrase.
+- **DNSSEC NSEC3 (Objective 331.4):** NSEC3 hashes zone owner names with a cryptographic `salt` parameter to prevent zone enumeration attacks via rainbow tables.
+- **Linux User Passwords (`/etc/shadow` - Objectives 332 & 333):** Passwords hashed via `crypt()` (such as `$6$` for SHA-512 or `$y$` for yescrypt) store a random per-user salt directly in the shadow string.
+
+---
+
+## 3. X.509 certificates: what they establish
 
 An X.509 certificate binds a **subject identity** to a **public key**, with that binding digitally signed by an issuer.
 
@@ -78,7 +161,7 @@ A valid signature alone does not make a certificate acceptable. For example, a c
 
 ---
 
-## 3. Anatomy of an X.509 certificate
+## 4. Anatomy of an X.509 certificate
 
 The certificate format is defined by X.509 and profiled for Internet use by RFC 5280.
 
@@ -196,7 +279,7 @@ This prevents a client from silently ignoring a constraint that could affect the
 
 ---
 
-## 4. Certificate formats: PEM, DER and PKCS
+## 5. Certificate formats: PEM, DER and PKCS
 
 These formats are frequently confused.
 
@@ -260,7 +343,7 @@ A `.p12` or `.pfx` file is commonly a PKCS#12 container. It may contain a privat
 
 ---
 
-## 5. Public and private key management
+## 6. Public and private key management
 
 A public-key cryptosystem uses a mathematically related key pair:
 
@@ -327,7 +410,7 @@ For CA private keys, consider stronger isolation than ordinary application-serve
 
 ---
 
-## 6. Certificate Signing Requests (CSRs)
+## 7. Certificate Signing Requests (CSRs)
 
 A CSR is a request for a CA to issue a certificate.
 
@@ -401,7 +484,7 @@ A CA must not blindly copy every requested extension into the issued certificate
 
 ---
 
-## 7. Operating a small OpenSSL CA
+## 8. Operating a small OpenSSL CA
 
 OpenSSL can operate a basic CA using its `ca` command and a CA configuration file. This is useful for understanding PKI mechanics and is explicitly relevant to the objective.
 
@@ -562,7 +645,7 @@ This hard-codes the SAN names for the lab. For a real CA, names should be select
 
 ---
 
-## 8. Certificate lifecycle and CA operations
+## 9. Certificate lifecycle and CA operations
 
 A certificate is not a permanent credential. It has a lifecycle:
 
@@ -690,7 +773,7 @@ The exam objective explicitly lists CRL and OCSP, so understand the distinction:
 
 ---
 
-## 9. Certificate Transparency
+## 10. Certificate Transparency
 
 Certificate Transparency (CT) is a system for making the issuance of publicly trusted TLS certificates observable.
 
@@ -706,7 +789,7 @@ CT is not a CA and does not issue certificates. Nor does an SCT, by itself, prov
 
 CT is especially relevant to publicly trusted Web PKI. A private internal CA does not automatically participate in the public CT ecosystem.
 
-## 10. Let's Encrypt, ACME and certbot
+## 11. Let's Encrypt, ACME and certbot
 
 ### 10.1 Let's Encrypt
 
@@ -844,7 +927,7 @@ For the exam, understand what CFSSL is used for and how it fits into a CA workfl
 
 ---
 
-## 11. Practical lab: create, issue, inspect and revoke a certificate
+## 12. Practical lab: create, issue, inspect and revoke a certificate
 
 This lab combines the key operations from the objective. It is designed for an isolated Linux VM, not a production server.
 
@@ -1013,7 +1096,7 @@ This can be integrated into monitoring scripts.
 
 ---
 
-## 12. Troubleshooting scenarios
+## 13. Troubleshooting scenarios
 
 ### Scenario 1: `unable to get local issuer certificate`
 
@@ -1116,10 +1199,16 @@ For DNS-01, investigate the TXT record, DNS propagation, stale records and API p
 
 ---
 
-## 13. Key facts and terminology to remember
+## 14. Key facts and terminology to remember
 
 | Term | Exam-relevant meaning |
 |---|---|
+| Symmetric encryption | Single shared secret used for encryption and decryption (e.g. AES, ChaCha20); fast bulk cipher |
+| Asymmetric encryption | Key pair (public/private) used for key exchange, identity verification, and signatures (e.g. RSA, ECC) |
+| Hybrid encryption | Combining asymmetric key exchange/auth with symmetric bulk data encryption (TLS, SSH, LUKS) |
+| Cryptographic hash | Deterministic, one-way fixed-size digest of input data; provides integrity and signature verification |
+| Salt | Cryptographically random data added to inputs before hashing/KDF to thwart rainbow tables and precomputed dictionary attacks |
+| KDF | Key Derivation Function (PBKDF2, Argon2id); stretches and salts passwords to derive strong keys |
 | X.509 | Standard certificate format |
 | PKI | Infrastructure and policies for managing public-key certificates |
 | CA | Certificate Authority; signs and manages certificates |
@@ -1153,7 +1242,7 @@ For DNS-01, investigate the TXT record, DNS propagation, stale records and API p
 
 ---
 
-## 14. Exam-style questions
+## 15. Exam-style questions
 
 Try answering these before reading the explanations.
 
@@ -1308,7 +1397,7 @@ Which X.509v3 extension must contain `CA:TRUE` for a certificate to sign other s
 
 ---
 
-## 15. Authoritative references
+## 16. Authoritative references
 
 These are useful references for deeper study and command-level verification:
 

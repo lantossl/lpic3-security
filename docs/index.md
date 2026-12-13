@@ -30,6 +30,9 @@ This guide provides technical lessons, practical laboratory exercises, real-worl
 - [**331.3 — Encrypted File Systems**](331-Cryptography/331-3-encrypted-file-systems.md) *(Weight: 3)*  
   Block device vs. filesystem encryption, dm-crypt with LUKS1 and LUKS2, `cryptsetup`, `cryptmount`, `/etc/crypttab`, eCryptfs encrypted directories and PAM integration, Clevis, TPM2, and Tang (NBDE).
 
+- [**331.4 — DNS and Cryptography**](331-Cryptography/331-4-dns-and-cryptography.md) *(Weight: 5)*  
+  DNSSEC architecture, BIND 9 implementation, KSK/ZSK key generation (`dnssec-keygen`), zone signing (`dnssec-signzone`), authenticated denial of existence with NSEC and salted NSEC3, DS and trust anchors, TSIG, DANE/TLSA, and DoT/DoH.
+
 
 
 
