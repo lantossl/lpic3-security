@@ -35,11 +35,11 @@ By the end of this lesson, you should be able to:
 
 ---
 
-# 2. DNS architecture and resource records
+## 2. DNS architecture and resource records
 
 Before examining DNSSEC, it is important to distinguish between DNS data and the cryptographic mechanisms used to authenticate it.
 
-## 2.1 DNS hierarchy
+### 2.1 DNS hierarchy
 
 DNS is a hierarchical, distributed naming system.
 
@@ -81,7 +81,7 @@ example.com
 
 
 
-## 2.2 DNS resource records
+### 2.2 DNS resource records
 
 DNS stores information in resource records (RRs).
 
@@ -126,7 +126,7 @@ Important record types:
 | NSEC3PARAM | NSEC3 parameters |
 | TLSA | DANE certificate association |
 
-## 2.3 Authoritative and recursive servers
+### 2.3 Authoritative and recursive servers
 
 An authoritative name server serves DNS data for zones for which it has authority.
 
@@ -153,9 +153,9 @@ A DNSSEC-capable recursive resolver does more than retrieve records. It validate
 
 ---
 
-# 3. DNSSEC architecture
+## 3. DNSSEC architecture
 
-## 3.1 What DNSSEC protects
+### 3.1 What DNSSEC protects
 
 DNSSEC provides:
 
@@ -184,7 +184,7 @@ This distinction is essential:
 
 DNSSEC is specified primarily in RFC 4033, RFC 4034 and RFC 4035.
 
-## 3.2 DNSSEC chain of trust
+### 3.2 DNSSEC chain of trust
 
 DNSSEC establishes a cryptographic chain from a configured trust anchor, normally the root zone, to the requested domain.
 
@@ -223,7 +223,7 @@ A validating resolver checks that the DS record matches a digest of a DNSKEY in 
 
 If a link in this chain cannot be validated, the resolver cannot establish that the answer is authentic.
 
-## 3.3 DNSSEC validation states
+### 3.3 DNSSEC validation states
 
 It is useful to distinguish three situations:
 
@@ -237,11 +237,11 @@ This is why DNSSEC errors can cause an application to fail even though the autho
 
 ---
 
-# 4. DNSSEC resource records
+## 4. DNSSEC resource records
 
 The following records are central to the examination.
 
-## 4.1 DNSKEY
+### 4.1 DNSKEY
 
 A DNSKEY record publishes a public key used by DNSSEC.
 
@@ -279,7 +279,7 @@ dig DNSKEY example.com +dnssec
 
 
 
-## 4.2 DS — Delegation Signer
+### 4.2 DS — Delegation Signer
 
 A DS record is published in the parent zone.
 
@@ -314,7 +314,7 @@ dig DS example.com +dnssec
 
 
 
-## 4.3 RRSIG
+### 4.3 RRSIG
 
 RRSIG records contain digital signatures over DNS resource-record sets (RRsets).
 
@@ -344,7 +344,7 @@ An RRSIG does not sign a single record in isolation. It signs an RRset: records 
 
 This matters when diagnosing DNSSEC failures. Modifying one record in a signed RRset requires the affected signature to be regenerated.
 
-## 4.4 NSEC
+### 4.4 NSEC
 
 NSEC provides authenticated denial of existence.
 
@@ -370,7 +370,7 @@ NSEC therefore allows a validating resolver to authenticate negative answers.
 
 However, traditional NSEC can expose zone contents through zone walking.
 
-## 4.5 NSEC3 and the Role of Cryptographic Salt
+### 4.5 NSEC3 and the Role of Cryptographic Salt
 
 Traditional NSEC records allow "zone walking" because each record points directly to the next plaintext domain name in canonical order. 
 
@@ -390,7 +390,7 @@ An NSEC3 record contains:
 5. **Next hashed owner name:** Base32-encoded hash of the next name in the sorted hash ring.
 6. **Type bitmap:** Resource record types that exist at the original name.
 
-## 4.6 NSEC3PARAM
+### 4.6 NSEC3PARAM
 
 NSEC3PARAM specifies the parameters used by authoritative servers to calculate and serve NSEC3 records:
 
@@ -426,11 +426,11 @@ The difference is important:
 
 ---
 
-# 5. KSK, ZSK and CSK
+## 5. KSK, ZSK and CSK
 
 DNSSEC deployments may use separate keys for signing DNSKEY records and ordinary zone data.
 
-## 5.1 Zone Signing Key (ZSK)
+### 5.1 Zone Signing Key (ZSK)
 
 The ZSK signs ordinary DNS RRsets, such as:
 
@@ -444,7 +444,7 @@ Its public key is published in DNSKEY.
 
 The private key must be protected because compromise could allow an attacker to produce fraudulent signatures for zone data.
 
-## 5.2 Key Signing Key (KSK)
+### 5.2 Key Signing Key (KSK)
 
 The KSK signs the DNSKEY RRset.
 
@@ -454,7 +454,7 @@ The KSK therefore participates in the delegation chain of trust.
 
 Because the DS record must be updated at the parent during a KSK rollover, KSK operations require coordination with the registrar or parent-zone operator.
 
-## 5.3 Combined Signing Key (CSK)
+### 5.3 Combined Signing Key (CSK)
 
 A CSK performs both roles:
 
@@ -465,7 +465,7 @@ This simplifies key management but combines the roles that can otherwise be sepa
 
 Modern BIND's default DNSSEC policy may use a combined key rather than a separate KSK and ZSK. Do not assume that every current DNSSEC deployment has two different keys.
 
-## 5.4 Comparison
+### 5.4 Comparison
 
 | Key | Signs | Parent DS reference |
 |--------|--------|--------|
@@ -481,7 +481,7 @@ A useful examination mnemonic:
 
 ---
 
-# 6. Traditional BIND DNSSEC administration
+## 6. Traditional BIND DNSSEC administration
 
 The examination lists several traditional utilities:
 
@@ -496,7 +496,7 @@ dnssec-dsfromkey
 
 These are important to understand even though modern BIND offers automated signing policies.
 
-## 6.1 Generate a ZSK
+### 6.1 Generate a ZSK
 
 A traditional command:
 
@@ -525,7 +525,7 @@ The `.private` file contains private key material and must be protected.
 
 The algorithm and key-size options depend on the selected algorithm. Do not assume that `-b` has the same interpretation for every algorithm.
 
-## 6.2 Generate a KSK
+### 6.2 Generate a KSK
 
 A KSK can be generated with:
 
@@ -544,7 +544,7 @@ The `-f KSK` option marks the generated key as a key-signing key.
 
 For modern algorithm choices, follow the current BIND and DNSSEC algorithm guidance. The example is illustrative of the command structure, not a universal algorithm recommendation.
 
-## 6.3 Sign a zone
+### 6.3 Sign a zone
 
 The traditional utility is:
 
@@ -582,7 +582,7 @@ The signed zone contains DNSSEC records such as:
 - RRSIG
 - NSEC or NSEC3
 
-## 6.4 Generate a DS record
+### 6.4 Generate a DS record
 
 Use:
 
@@ -600,7 +600,7 @@ A common operational failure is signing the child zone correctly but failing to 
 
 The child zone then appears correctly signed when queried directly, but the public chain of trust remains incomplete.
 
-## 6.5 Manage key timing
+### 6.5 Manage key timing
 
 The utility:
 
@@ -639,7 +639,7 @@ man dnssec-settime
 
 
 
-## 6.6 Verify generated files
+### 6.6 Verify generated files
 
 Inspect the key:
 
@@ -663,7 +663,7 @@ For production, key storage, backups, access control and auditability are as imp
 
 ---
 
-# 7. Modern BIND DNSSEC management: dnssec-policy
+## 7. Modern BIND DNSSEC management: dnssec-policy
 
 The traditional tools are still important for understanding DNSSEC, manual signing and the examination.
 
@@ -671,7 +671,7 @@ However, current BIND provides a more automated method: **Key and Signing Policy
 
 BIND 9.16 introduced `dnssec-policy`. ISC documents it as the modern replacement for `auto-dnssec`; the latter was removed in the 9.19 development series. [ISC Knowledgebase](https://kb.isc.org/docs/dnssec-key-and-signing-policy)[BIND 9 9.20.31 documentation](https://bind9.readthedocs.io/en/stable/chapter5.html)
 
-## 7.1 Enable automatic signing
+### 7.1 Enable automatic signing
 
 A modern authoritative zone configuration can look like this:
 
@@ -701,7 +701,7 @@ BIND can then:
 
 The default policy is intended to provide suitable modern defaults, but production operators should still review the policy and understand its timing behaviour.
 
-## 7.2 Inspect DNSSEC key status
+### 7.2 Inspect DNSSEC key status
 
 Use:
 
@@ -715,7 +715,7 @@ Depending on BIND version, the output reports information about keys and DNSSEC 
 
 Also inspect the key files in the configured key directory.
 
-## 7.3 Why automatic signing still requires operational care
+### 7.3 Why automatic signing still requires operational care
 
 Automatic signing does not eliminate the need for a correct delegation chain.
 
@@ -727,7 +727,7 @@ ISC documents that ZSK rollovers can be automatic, whereas KSK/CSK rollover invo
 
 ---
 
-# 8. DNSSEC key rollover
+## 8. DNSSEC key rollover
 
 Key rollover means replacing an existing signing key with a new one.
 
@@ -738,7 +738,7 @@ This is necessary because:
 - A private key may be compromised.
 - Cryptographic policy may change.
 
-## 8.1 ZSK rollover
+### 8.1 ZSK rollover
 
 A ZSK rollover is generally simpler because the parent does not publish a DS record for the ZSK.
 
@@ -753,7 +753,7 @@ A simplified pre-publication rollover:
 
 The waiting periods are critical. DNS caching can cause some resolvers to retain old key information.
 
-## 8.2 KSK rollover
+### 8.2 KSK rollover
 
 KSK rollover is more complex because the parent zone contains the DS record.
 
@@ -770,7 +770,7 @@ A simplified sequence:
 
 A premature removal can break validation.
 
-## 8.3 Key rollover and TTLs
+### 8.3 Key rollover and TTLs
 
 TTL values affect the safety of rollover.
 
@@ -789,7 +789,7 @@ Rollover timing must account for:
 - Propagation delays.
 - Parent-zone update behaviour.
 
-## 8.4 Signature expiration and re-signing
+### 8.4 Signature expiration and re-signing
 
 RRSIG records have inception and expiration timestamps.
 
@@ -803,7 +803,7 @@ This is one of the main operational advantages of `dnssec-policy`.
 
 ---
 
-# 9. Configure BIND as an authoritative DNSSEC server
+## 9. Configure BIND as an authoritative DNSSEC server
 
 The following is a modern BIND example.
 
@@ -819,7 +819,7 @@ Secondary:  192.0.2.54
 
 These are documentation-only addresses.
 
-## 9.1 Zone file
+### 9.1 Zone file
 
 Example:
 
@@ -850,7 +850,7 @@ mail    IN A   192.0.2.20
 
 The SOA serial must be increased whenever the authoritative zone data is changed, according to the zone-management method in use.
 
-## 9.2 BIND configuration
+### 9.2 BIND configuration
 
 A simplified modern configuration:
 
@@ -907,7 +907,7 @@ On RHEL-family systems, common locations include:
 
 
 
-## 9.3 Validate configuration
+### 9.3 Validate configuration
 
 ```
 named-checkconf
@@ -955,7 +955,7 @@ journalctl -u bind9 -f
 
 
 
-## 9.4 Verify DNSSEC records
+### 9.4 Verify DNSSEC records
 
 Query DNSKEY:
 
@@ -985,13 +985,13 @@ For a signed zone, expect DNSSEC-related records in the answer and/or additional
 
 ---
 
-# 10. Configure BIND as a validating recursive resolver
+## 10. Configure BIND as a validating recursive resolver
 
 A recursive resolver can validate DNSSEC on behalf of its clients.
 
 This is distinct from signing an authoritative zone.
 
-## 10.1 Enable validation
+### 10.1 Enable validation
 
 A modern BIND configuration:
 
@@ -1029,11 +1029,11 @@ dnssec-validation no;
 
 disables validation and should not be used on a resolver intended to provide DNSSEC validation.
 
-## 10.2 DO and AD bits
+### 10.2 DO and AD bits
 
 Two DNS header flags are especially important.
 
-### DO — DNSSEC OK
+#### DO — DNSSEC OK
 
 The DO bit is carried in the EDNS OPT pseudo-record.
 
@@ -1051,7 +1051,7 @@ The query requests DNSSEC-related records.
 
 DO does not mean that the client has validated the signatures.
 
-### AD — Authenticated Data
+#### AD — Authenticated Data
 
 The AD bit indicates that the recursive resolver considers the answer authenticated.
 
@@ -1082,7 +1082,7 @@ Do not confuse DO with AD:
 
 A validating resolver must be trusted by the client for the AD flag to be meaningful. A malicious or untrusted resolver could set it incorrectly.
 
-## 10.3 Use delv for validation diagnostics
+### 10.3 Use delv for validation diagnostics
 
 `delv` is a DNSSEC-aware diagnostic tool distributed with BIND.
 
@@ -1106,7 +1106,7 @@ delv -v example.com A
 
 This is particularly useful when `dig` shows a DNS answer but the resolver's validation state is unclear.
 
-## 10.4 Deliberately test a bogus domain
+### 10.4 Deliberately test a bogus domain
 
 A validating resolver should reject DNSSEC-bogus data.
 
@@ -1136,13 +1136,13 @@ This is useful for diagnosis, but should not be treated as a security fix.
 
 ---
 
-# 11. CAA — Certificate Authority Authorisation
+## 11. CAA — Certificate Authority Authorisation
 
 CAA records allow a domain owner to specify which certificate authorities are authorised to issue certificates for that domain.
 
 CAA is defined by RFC 8659.
 
-## 11.1 Why CAA exists
+### 11.1 Why CAA exists
 
 Without CAA, a certificate authority may issue a certificate for a domain if its validation requirements are satisfied.
 
@@ -1174,7 +1174,7 @@ example.com. IN CAA 0 iodef "mailto:security@example.com"
 
 
 
-## 11.2 Important CAA tags
+### 11.2 Important CAA tags
 
 | Tag | Purpose |
 |--------|--------|
@@ -1194,7 +1194,7 @@ example.com. IN CAA 128 issue "ca.example.net"
 
 An unknown critical property can cause a compliant CA to refuse issuance.
 
-## 11.3 Query CAA
+### 11.3 Query CAA
 
 ```
 dig example.com CAA
@@ -1210,13 +1210,13 @@ DNSSEC can authenticate the CAA record when the zone is signed and validated.
 
 ---
 
-# 12. DANE — DNS-Based Authentication of Named Entities
+## 12. DANE — DNS-Based Authentication of Named Entities
 
 DANE allows DNS to publish certificate association information using TLSA records.
 
 It is defined by RFC 6698 and uses DNSSEC to authenticate the TLSA record.
 
-## 12.1 Why DANE exists
+### 12.1 Why DANE exists
 
 Traditional TLS certificate validation commonly depends on a public CA ecosystem.
 
@@ -1231,7 +1231,7 @@ The TLSA record is authenticated through DNSSEC.
 
 Without DNSSEC validation, DANE's security model is undermined.
 
-## 12.2 TLSA record structure
+### 12.2 TLSA record structure
 
 A TLSA record has four main components:
 
@@ -1258,7 +1258,7 @@ The fields are:
 | Matching type | `1` | SHA-256 digest |
 | Association data | `ABCDEF...` | Certificate or public-key association data |
 
-### Certificate usage
+#### Certificate usage
 
 | Value | Meaning |
 |--------|--------|
@@ -1267,14 +1267,14 @@ The fields are:
 | 2 | DANE-TA |
 | 3 | DANE-EE |
 
-### Selector
+#### Selector
 
 | Value | Meaning |
 |--------|--------|
 | 0 | Full certificate |
 | 1 | SubjectPublicKeyInfo |
 
-### Matching type
+#### Matching type
 
 | Value | Meaning |
 |--------|--------|
@@ -1282,7 +1282,7 @@ The fields are:
 | 1 | SHA-256 |
 | 2 | SHA-512 |
 
-## 12.3 Generate TLSA association data
+### 12.3 Generate TLSA association data
 
 A common method for generating a SHA-256 association with the SubjectPublicKeyInfo is:
 
@@ -1298,7 +1298,7 @@ The output digest is used as the TLSA association data for selector 1 and matchi
 
 The exact command must match the intended TLSA selector and matching type.
 
-## 12.4 Query TLSA
+### 12.4 Query TLSA
 
 For HTTPS:
 
@@ -1318,7 +1318,7 @@ dig _25._tcp.mail.example.com TLSA +dnssec
 
 DANE is especially relevant to SMTP security because it can authenticate mail server TLS certificates using DNSSEC-protected TLSA records.
 
-## 12.5 DANE operational considerations
+### 12.5 DANE operational considerations
 
 Certificate changes require corresponding TLSA updates.
 
@@ -1333,7 +1333,7 @@ A safe deployment should:
 
 ---
 
-# 13. TSIG — Transaction Signatures
+## 13. TSIG — Transaction Signatures
 
 TSIG provides authentication and integrity protection for selected DNS messages.
 
@@ -1348,7 +1348,7 @@ TSIG is based on a shared secret and a message authentication code.
 
 Unlike DNSSEC, TSIG does not establish a public-key chain of trust for ordinary DNS records.
 
-## 13.1 Generate a TSIG key
+### 13.1 Generate a TSIG key
 
 BIND provides:
 
@@ -1381,7 +1381,7 @@ The secret must be protected.
 
 Do not paste production TSIG secrets into command history, tickets or configuration-management logs.
 
-## 13.2 Configure a primary server
+### 13.2 Configure a primary server
 
 Example:
 
@@ -1403,7 +1403,7 @@ zone "example.test" {
 
 
 
-## 13.3 Configure a secondary server
+### 13.3 Configure a secondary server
 
 ```
 key "transfer-key" {
@@ -1428,7 +1428,7 @@ This allows the secondary server to authenticate zone-transfer communication usi
 
 Exact configuration syntax may vary slightly across BIND releases.
 
-## 13.4 TSIG and DNSSEC are different
+### 13.4 TSIG and DNSSEC are different
 
 | Property | DNSSEC | TSIG |
 |--------|--------|--------|
@@ -1443,11 +1443,11 @@ TSIG is not a substitute for DNSSEC.
 
 ---
 
-# 14. DNS over TLS, DNS over HTTPS and Multicast DNS
+## 14. DNS over TLS, DNS over HTTPS and Multicast DNS
 
 These technologies are included as awareness topics.
 
-## 14.1 DNS over TLS (DoT)
+### 14.1 DNS over TLS (DoT)
 
 DNS over TLS encrypts DNS transport using TLS.
 
@@ -1459,7 +1459,7 @@ DoT does not itself authenticate DNS data in the DNSSEC sense.
 
 A DoT connection may be encrypted even when the DNS answer is not DNSSEC-validated.
 
-## 14.2 DNS over HTTPS (DoH)
+### 14.2 DNS over HTTPS (DoH)
 
 DNS over HTTPS transports DNS messages over HTTPS, commonly using HTTP/2 or HTTP/3.
 
@@ -1469,7 +1469,7 @@ DoH can make DNS traffic resemble ordinary HTTPS traffic, which has implications
 
 Again, DoH does not replace DNSSEC.
 
-## 14.3 Comparison
+### 14.3 Comparison
 
 | Technology | Encryption | DNS data authentication |
 |--------|--------|--------|
@@ -1480,7 +1480,7 @@ Again, DoH does not replace DNSSEC.
 | DNSSEC + DoT | Yes | Yes |
 | DNSSEC + DoH | Yes | Yes |
 
-## 14.4 Multicast DNS (mDNS)
+### 14.4 Multicast DNS (mDNS)
 
 mDNS enables name resolution on a local link without a conventional central DNS server.
 
@@ -1515,7 +1515,7 @@ On enterprise networks, mDNS should be controlled according to actual service-di
 
 ---
 
-# 15. Practical lab: DNSSEC using BIND
+## 15. Practical lab: DNSSEC using BIND
 
 This lab creates an isolated authoritative DNSSEC zone.
 
@@ -1528,7 +1528,7 @@ Assumptions:
 
 For a modern deployment, use KASP. The traditional tools are covered separately in the command examples above.
 
-## Lab A — Install BIND
+### Lab A — Install BIND
 
 Debian/Ubuntu:
 
@@ -1547,7 +1547,7 @@ named -v
 
 
 
-## Lab B — Create a zone file
+### Lab B — Create a zone file
 
 Create:
 
@@ -1578,7 +1578,7 @@ mail    IN A  192.0.2.20
 
 
 
-## Lab C — Configure the zone
+### Lab C — Configure the zone
 
 In the appropriate BIND configuration file, add:
 
@@ -1596,7 +1596,7 @@ zone "example.test" {
 
 For a purely local lab, ensure that the authoritative service listens on loopback or a dedicated lab interface.
 
-## Lab D — Validate and reload
+### Lab D — Validate and reload
 
 ```
 sudo named-checkconf
@@ -1625,7 +1625,7 @@ sudo journalctl -u bind9 -f
 
 Allow time for the signing process to generate keys and signatures.
 
-## Lab E — Inspect DNSKEY and RRSIG
+### Lab E — Inspect DNSKEY and RRSIG
 
 Query:
 
@@ -1645,7 +1645,7 @@ dig @127.0.0.1 www.example.test A +dnssec
 
 You should see DNSSEC-related records when the zone is signed and the server is configured to serve them.
 
-## Lab F — Test authenticated denial of existence
+### Lab F — Test authenticated denial of existence
 
 Query a nonexistent name:
 
@@ -1659,7 +1659,7 @@ Inspect the NSEC or NSEC3 proof returned by the server.
 
 The result should contain authenticated denial-of-existence information for a signed zone.
 
-## Lab G — Test validation with delv
+### Lab G — Test validation with delv
 
 ```
 delv @127.0.0.1 www.example.test A
@@ -1673,7 +1673,7 @@ You need an appropriate local trust anchor or an isolated validating resolver co
 
 This distinction is important: seeing DNSKEY and RRSIG records is not by itself proof that a public recursive resolver trusts the zone.
 
-## Lab H — Examine key files
+### Lab H — Examine key files
 
 Find the generated key files:
 
@@ -1696,7 +1696,7 @@ sudo ls -l /var/cache/bind/
 
 Do not copy private keys into world-readable locations.
 
-## Lab I — Test a validating resolver
+### Lab I — Test a validating resolver
 
 For a separate local recursive resolver, use a configuration such as:
 
@@ -1746,9 +1746,9 @@ A correctly operating validating resolver should normally return `SERVFAIL`.
 
 ---
 
-# 16. Troubleshooting scenarios
+## 16. Troubleshooting scenarios
 
-## Scenario 1 — A signed zone returns SERVFAIL
+### Scenario 1 — A signed zone returns SERVFAIL
 
 Symptoms:
 
@@ -1797,7 +1797,7 @@ Compare the parent DS with the child's DNSKEY.
 
 Do not disable DNSSEC validation as the first response to a failure. Determine whether the chain is genuinely broken.
 
-## Scenario 2 — Zone is signed but parent DS is missing
+### Scenario 2 — Zone is signed but parent DS is missing
 
 The authoritative server returns DNSKEY and RRSIG records, but validating resolvers cannot establish the chain of trust.
 
@@ -1814,7 +1814,7 @@ If the child is signed but the parent does not publish the correct DS record, th
 
 The fix is to publish the correct DS through the parent-zone operator or registrar.
 
-## Scenario 3 — KSK rollover causes validation failure
+### Scenario 3 — KSK rollover causes validation failure
 
 Likely causes:
 
@@ -1837,7 +1837,7 @@ Inspect BIND's DNSSEC key status and logs.
 
 Do not manually delete old key files during an incomplete rollover.
 
-## Scenario 4 — RRSIG records have expired
+### Scenario 4 — RRSIG records have expired
 
 A validating resolver may reject the zone.
 
@@ -1863,7 +1863,7 @@ A clock error can cause signatures to appear not yet valid or already expired.
 
 For modern BIND KASP-managed zones, inspect policy and signing status rather than manually running legacy signing commands against a zone that BIND is already managing.
 
-## Scenario 5 — BIND refuses to load a signed zone
+### Scenario 5 — BIND refuses to load a signed zone
 
 Check:
 
@@ -1891,7 +1891,7 @@ Possible causes:
 - Incorrect inline-signing configuration.
 - Conflicting old and new DNSSEC management directives.
 
-## Scenario 6 — Recursive resolver returns answers without AD
+### Scenario 6 — Recursive resolver returns answers without AD
 
 Possible causes:
 
@@ -1920,7 +1920,7 @@ dig @127.0.0.1 example.com A +dnssec
 
 Use `delv` for deeper validation diagnostics.
 
-## Scenario 7 — Zone transfer fails after enabling TSIG
+### Scenario 7 — Zone transfer fails after enabling TSIG
 
 Check:
 
@@ -1935,7 +1935,7 @@ Inspect logs on both primary and secondary.
 
 A TSIG authentication failure is different from a DNSSEC signature validation failure.
 
-## Scenario 8 — DANE validation fails after certificate renewal
+### Scenario 8 — DANE validation fails after certificate renewal
 
 Likely causes:
 
@@ -1950,7 +1950,7 @@ Before certificate renewal, publish the new TLSA association and allow the relev
 
 ---
 
-# 17. Key facts and terminology
+## 17. Key facts and terminology
 
 | Term | Meaning |
 |--------|--------|
@@ -1997,7 +1997,7 @@ Before certificate renewal, publish the new TLSA association and allow the relev
 
 ---
 
-# 18. Exam-style questions
+## 18. Exam-style questions
 
 Try to answer before reading the explanations.
 
@@ -2143,7 +2143,7 @@ D. TSIG encrypts DNS traffic, while DNSSEC does not.
 
 ---
 
-### Fill-in-the-Blank Questions
+> Fill-in-the-Blank Questions
 
 ### Question 11
 Which BIND utility command is used to cryptographically sign a zone file with active KSK and ZSK keys?
@@ -2165,7 +2165,7 @@ In an `NSEC3` or `NSEC3PARAM` resource record, which single character indicates 
 
 ---
 
-# 19. Authoritative references
+## 19. Authoritative references
 
 1. **LPI — Official LPIC-3 Security 303-300 objectives, version 3.0:** [Official exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/)
 2. **ISC — BIND 9 DNSSEC documentation:** [BIND 9.20 DNSSEC guide](https://bind9.readthedocs.io/en/stable/chapter5.html)
