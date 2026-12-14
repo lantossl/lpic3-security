@@ -2193,6 +2193,7 @@ In an `NSEC3` or `NSEC3PARAM` resource record, which single character indicates 
 | Completed | [331.1 — X.509 Certificates and Public Key Infrastructures](331-1-x509-certificates-pki.md) |
 | Completed | [331.2 — X.509 Certificates for Encryption, Signing and Authentication](331-2-certificates-for-signing-and-authentication.md) |
 | Completed | [331.3 — Encrypted File Systems](331-3-encrypted-file-systems.md) |
-| **Completed** | **331.4 — DNS and Cryptography** |
+| Completed | [331.4 — DNS and Cryptography](331-4-dns-and-cryptography.md) |
+| **Next Chapter** | [332.1 — Host Hardening](../332-Host-Security/332-1-host-hardening.md) |
 
 **Practical checkpoint:** Create a locally signed BIND zone, inspect its DNSKEY and RRSIG records, and explain how a parent DS record completes the trust chain. Then configure a recursive resolver with `dnssec-validation auto` and demonstrate the difference between a secure answer and a DNSSEC-bogus answer.

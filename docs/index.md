@@ -33,6 +33,11 @@ This guide provides technical lessons, practical laboratory exercises, real-worl
 - [**331.4 — DNS and Cryptography**](331-Cryptography/331-4-dns-and-cryptography.md) *(Weight: 5)*  
   DNSSEC architecture, BIND 9 implementation, KSK/ZSK key generation (`dnssec-keygen`), zone signing (`dnssec-signzone`), authenticated denial of existence with NSEC and salted NSEC3, DS and trust anchors, TSIG, DANE/TLSA, and DoT/DoH.
 
+### Topic 332: Host Security
+
+- [**332.1 — Host Hardening**](332-Host-Security/332-1-host-hardening.md) *(Weight: 5)*  
+  BIOS/UEFI and GRUB 2 security, service reduction, Linux capabilities (`getcap`, `setcap`, `capsh`), ASLR, DEP/NX, Exec-Shield, USBGuard device authorization, OpenSSH certificate authorities, chroot isolation, systemd sandboxing, Meltdown/Spectre mitigations, polkit, and virtualization vs. containerization security boundaries.
+
 
 
 
