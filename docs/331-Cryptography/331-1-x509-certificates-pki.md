@@ -1388,7 +1388,7 @@ D. CT automatically revokes certificates that domain owners do not recognise.
 
 ---
 
-### Fill-in-the-Blank Questions
+> Fill-in-the-Blank Questions
 
 ### Question 11
 Which OpenSSL subcommand is used to manage an active CA database and revoke issued certificates?
