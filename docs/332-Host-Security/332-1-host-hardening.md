@@ -32,9 +32,9 @@ After completing this lesson, you should be able to:
 
 ---
 
-# 2. Firmware and bootloader security
+## 2. Firmware and bootloader security
 
-## 2.1 Why boot security matters
+### 2.1 Why boot security matters
 
 An attacker who gains control before the operating system starts may be able to:
 
@@ -78,7 +78,7 @@ Applications
 
 The layers are related but distinct. A GRUB password, for example, protects GRUB's interactive editing and boot-selection interface. It does not independently establish a cryptographically verified boot chain.
 
-## 2.2 BIOS and UEFI hardening
+### 2.2 BIOS and UEFI hardening
 
 Important firmware settings include:
 
@@ -152,7 +152,7 @@ efibootmgr -v
 
 A machine booted in legacy BIOS mode will not expose the normal UEFI runtime interface.
 
-## 2.3 GRUB 2 security
+### 2.3 GRUB 2 security
 
 GRUB 2 supports password protection for menu entries and administrative functions.
 
@@ -265,9 +265,9 @@ For systems using TPM2-bound LUKS unlocking, the trust chain and PCR policy are 
 
 ---
 
-# 3. Disable unused software and services
+## 3. Disable unused software and services
 
-## 3.1 Attack surface reduction
+### 3.1 Attack surface reduction
 
 Every unnecessary service adds potential attack surface.
 
@@ -315,7 +315,7 @@ systemctl list-sockets
 
 A service may be activated on demand through a socket even when its service process is not continuously running.
 
-## 3.2 Disable unnecessary services
+### 3.2 Disable unnecessary services
 
 For example:
 
@@ -346,7 +346,7 @@ Understand the distinction:
 
 A disabled service may still be started manually or by another unit. A masked service is more strongly blocked.
 
-## 3.3 Remove unnecessary packages
+### 3.3 Remove unnecessary packages
 
 Debian/Ubuntu:
 
@@ -375,7 +375,7 @@ dnf repoquery --whatrequires package-name
 
 Avoid removing libraries or utilities simply because they are not currently running. A package may be a required dependency of another application.
 
-## 3.4 Network exposure
+### 3.4 Network exposure
 
 Check local listening sockets:
 
@@ -402,11 +402,11 @@ This is not a complete security boundary: firewall rules, network namespaces and
 
 ---
 
-# 4. Linux capabilities
+## 4. Linux capabilities
 
 This is one of the most important parts of objective 332.1.
 
-## 4.1 Why capabilities exist
+### 4.1 Why capabilities exist
 
 Traditional Unix privileges largely revolve around the distinction between root and unprivileged users.
 
@@ -425,7 +425,7 @@ This allows an application to receive a specific privilege without running with 
 
 Capabilities are documented in `capabilities(7)`.
 
-## 4.2 Capability sets
+### 4.2 Capability sets
 
 Linux processes have several capability sets.
 
@@ -443,7 +443,7 @@ A process can possess a capability in its permitted set without currently having
 
 The bounding set restricts which capabilities can be gained during execution, but does not retroactively erase capabilities already present in all other sets.
 
-## 4.3 Inspect process capabilities
+### 4.3 Inspect process capabilities
 
 Inspect the current shell:
 
@@ -485,7 +485,7 @@ getcap -r /usr/bin 2>/dev/null
 
 The command searches for files with extended capability attributes.
 
-## 4.4 File capabilities
+### 4.4 File capabilities
 
 A program may receive a capability through an extended filesystem attribute.
 
@@ -532,7 +532,7 @@ Also consider:
 - Whether the application can be replaced or modified.
 - Whether the program really needs the capability.
 
-## 4.5 Drop capabilities
+### 4.5 Drop capabilities
 
 Suppose an application requires no special Linux capabilities.
 
@@ -580,9 +580,9 @@ A process can still access any resources permitted by:
 
 ---
 
-# 5. ASLR, DEP and Exec-Shield
+## 5. ASLR, DEP and Exec-Shield
 
-## 5.1 Address Space Layout Randomization
+### 5.1 Address Space Layout Randomization
 
 ASLR randomizes memory locations used by a process.
 
@@ -646,7 +646,7 @@ sudo sysctl --system
 
 
 
-## 5.2 Position Independent Executables
+### 5.2 Position Independent Executables
 
 ASLR is most effective when executable code can be loaded at randomized addresses.
 
@@ -672,7 +672,7 @@ Type: DYN
 
 However, `ET_DYN` is also used for shared libraries, so inspect the complete ELF context rather than relying solely on this field.
 
-## 5.3 DEP and NX
+### 5.3 DEP and NX
 
 Data Execution Prevention (DEP) is the general concept of preventing execution from memory regions intended for data.
 
@@ -710,7 +710,7 @@ The `x` flag indicates executable permission.
 
 DEP/NX does not prevent all code execution attacks. For example, return-oriented programming can reuse existing executable code.
 
-## 5.4 Exec-Shield
+### 5.4 Exec-Shield
 
 Exec-Shield was an early Linux security technology associated particularly with Red Hat's historical hardening work.
 
@@ -726,7 +726,7 @@ Its functionality overlaps with or was superseded by later kernel and compiler m
 
 **Examination distinction:** LPI explicitly lists Exec-Shield, so understand its historical purpose. Do not expect to find an active `exec-shield` sysctl on a modern Debian or Ubuntu kernel.
 
-## 5.5 Combined protection
+### 5.5 Combined protection
 
 | Mechanism | Main protection |
 |--------|--------|
@@ -741,9 +741,9 @@ These mechanisms complement each other. None independently eliminates memory-cor
 
 ---
 
-# 6. USBGuard
+## 6. USBGuard
 
-## 6.1 Threat model
+### 6.1 Threat model
 
 Malicious USB devices can impersonate legitimate device classes.
 
@@ -756,7 +756,7 @@ Examples include:
 
 USBGuard implements USB device authorization policies using Linux kernel USB authorization support. [USBGuard](https://usbguard.github.io/)[USBGuard](https://usbguard.github.io/documentation/rule-language)
 
-## 6.2 Installation
+### 6.2 Installation
 
 Debian/Ubuntu:
 
@@ -784,7 +784,7 @@ sudo usbguard list-devices
 
 
 
-## 6.3 Configuration files
+### 6.3 Configuration files
 
 The principal files are:
 
@@ -815,7 +815,7 @@ With this configuration:
 
 These settings are documented in the USBGuard configuration reference. [USBGuard](https://usbguard.github.io/documentation/configuration)[GitHub](https://github.com/USBGuard/usbguard/blob/main/doc/man/usbguard-daemon.conf.5.adoc)
 
-## 6.4 Generate an initial policy
+### 6.4 Generate an initial policy
 
 Before enabling USBGuard on a physical machine, generate a policy that preserves access to required devices.
 
@@ -840,7 +840,7 @@ The generated policy allows devices currently attached to the system. It should 
 
 The USBGuard documentation specifically warns that initial policy generation is important to avoid locking out keyboards and mice. [GitHub](https://github.com/USBGuard/usbguard)[USBGuard](https://usbguard.github.io/documentation/rule-language)
 
-## 6.5 Example rules
+### 6.5 Example rules
 
 Allow a particular vendor/product pair:
 
@@ -872,7 +872,7 @@ Device identity may include:
 
 A vendor/product pair alone is not strong cryptographic authentication. A malicious device can spoof identifiers.
 
-## 6.6 Dynamic management
+### 6.6 Dynamic management
 
 List devices:
 
@@ -900,7 +900,7 @@ usbguard --help
 
 The exact CLI subcommands differ by USBGuard version.
 
-## 6.7 USBGuard security limitations
+### 6.7 USBGuard security limitations
 
 USBGuard controls USB authorization; it is not a general endpoint detection system.
 
@@ -918,11 +918,11 @@ For remote servers, ensure that a USBGuard policy cannot disable the only availa
 
 ---
 
-# 7. OpenSSH Certificate Authority
+## 7. OpenSSH Certificate Authority
 
 This is an important practical security capability.
 
-## 7.1 Why use SSH certificates?
+### 7.1 Why use SSH certificates?
 
 Traditional SSH host authentication often relies on clients maintaining individual host keys in `known_hosts`.
 
@@ -941,7 +941,7 @@ OpenSSH certificates can be used for:
 - User authentication.
 - Host authentication.
 
-## 7.2 Create a user CA
+### 7.2 Create a user CA
 
 Generate a CA key:
 
@@ -964,7 +964,7 @@ ssh_user_ca.pub
 
 The private key must be protected. It should normally reside on a restricted signing system, not be copied to every server.
 
-## 7.3 Create a user key
+### 7.3 Create a user key
 
 For a test user:
 
@@ -1015,7 +1015,7 @@ ssh-keygen -L -f alice-cert.pub
 
 The certificate includes its serial, key ID, principals, validity interval and signing CA information.
 
-## 7.4 Configure servers to trust the user CA
+### 7.4 Configure servers to trust the user CA
 
 Copy the public CA key to the server:
 
@@ -1061,7 +1061,7 @@ sudo systemctl reload sshd
 
 The server now trusts certificates signed by this CA, subject to other SSH authorization policy.
 
-## 7.5 Principals and authorization
+### 7.5 Principals and authorization
 
 A certificate can include multiple principals.
 
@@ -1093,7 +1093,7 @@ This allows the administrator to control which certificate principals can authen
 
 Without careful principal restrictions, a trusted CA may be able to issue certificates for a broader set of identities than intended.
 
-## 7.6 Host certificates
+### 7.6 Host certificates
 
 Create a separate host CA:
 
@@ -1160,7 +1160,7 @@ This is placed in a suitable `known_hosts` file.
 
 The client can now validate host certificates issued by the trusted CA for matching hostnames.
 
-## 7.7 Separate user and host CAs
+### 7.7 Separate user and host CAs
 
 A production design should normally separate user and host signing authorities.
 
@@ -1204,9 +1204,9 @@ Use separate, protected CA keys and maintain a controlled signing process.
 
 ---
 
-# 8. chroot environments
+## 8. chroot environments
 
-## 8.1 What chroot does
+### 8.1 What chroot does
 
 The `chroot()` system call changes the root directory used for pathname resolution by a process and its descendants.
 
@@ -1222,7 +1222,7 @@ Within that process, `/srv/jail` appears as `/`.
 
 The process cannot resolve ordinary absolute filesystem paths outside the new root through its normal pathname resolution.
 
-## 8.2 Prepare a basic chroot
+### 8.2 Prepare a basic chroot
 
 A basic environment requires:
 
@@ -1245,7 +1245,7 @@ Copy the shell and dependencies into a test directory, preserving paths.
 
 A manually constructed chroot is easy to misconfigure.
 
-## 8.3 Limitations
+### 8.3 Limitations
 
 A chroot is not a complete security boundary.
 
@@ -1264,7 +1264,7 @@ Processes may also retain open file descriptors pointing outside the new root.
 
 A chroot should therefore be considered a filesystem-root restriction, not a modern container or virtual machine.
 
-## 8.4 Modern alternatives
+### 8.4 Modern alternatives
 
 For stronger isolation, consider:
 
@@ -1279,7 +1279,7 @@ The appropriate boundary depends on the threat model.
 
 ---
 
-# 9. systemd service hardening
+## 9. systemd service hardening
 
 This is arguably the most operationally valuable part of the objective.
 
@@ -1298,7 +1298,7 @@ These include:
 
 The authoritative reference is `systemd.exec(5)`. [freedesktop.org](https://freedesktop.org/software/systemd/man/latest/systemd.exec.html)[GitHub](https://github.com/systemd/systemd/blob/main/man/systemd.exec.xml)
 
-## 9.1 Inspect a service's security exposure
+### 9.1 Inspect a service's security exposure
 
 Use:
 
@@ -1314,7 +1314,7 @@ It is a heuristic, not a proof of security.
 
 A lower exposure score does not necessarily mean a service is safe, and applying every possible restriction can break legitimate functionality.
 
-## 9.2 Capability restrictions
+### 9.2 Capability restrictions
 
 Example:
 
@@ -1345,7 +1345,7 @@ AmbientCapabilities=CAP_NET_BIND_SERVICE
 
 This can permit a non-root service to bind to a privileged port, subject to the rest of the system configuration.
 
-## 9.3 System-call filtering
+### 9.3 System-call filtering
 
 Linux seccomp restricts which system calls a process can invoke.
 
@@ -1389,7 +1389,7 @@ System-call filtering is not a replacement for capability restrictions or MAC.
 
 A syscall filter can reduce the available kernel interface, but it does not determine whether an otherwise permitted syscall should access a particular file or network resource.
 
-## 9.4 Filesystem protection
+### 9.4 Filesystem protection
 
 Useful directives:
 
@@ -1425,7 +1425,7 @@ StateDirectory=myapp
 
 systemd can create and manage a state directory for the service.
 
-## 9.5 Device access
+### 9.5 Device access
 
 Use:
 
@@ -1441,7 +1441,7 @@ It is useful for services that do not require access to host hardware.
 
 Do not enable it for services that legitimately require access to particular devices without testing.
 
-## 9.6 Private temporary directories
+### 9.6 Private temporary directories
 
 ```
 PrivateTmp=yes
@@ -1455,7 +1455,7 @@ Other services cannot normally access the same temporary files through their own
 
 This helps reduce cross-service interference and information disclosure.
 
-## 9.7 Network isolation
+### 9.7 Network isolation
 
 ```
 PrivateNetwork=yes
@@ -1471,7 +1471,7 @@ The service receives an isolated network environment, normally with loopback onl
 
 This is useful for services that must not communicate over the host network.
 
-## 9.8 Combined service example
+### 9.8 Combined service example
 
 Suppose a local data-processing service:
 
@@ -1528,7 +1528,7 @@ For example:
 
 A hardened unit that cannot perform its required function is not a successful deployment.
 
-## 9.9 Apply an override
+### 9.9 Apply an override
 
 Use:
 
@@ -1582,9 +1582,9 @@ Filesystem namespace restrictions are not a complete IPC security boundary. [fre
 
 ---
 
-# 10. Meltdown and Spectre mitigations
+## 10. Meltdown and Spectre mitigations
 
-## 10.1 Background
+### 10.1 Background
 
 Meltdown and Spectre are classes of vulnerabilities involving speculative execution and microarchitectural side channels.
 
@@ -1597,7 +1597,7 @@ The security implications include:
 - Potential cross-process information disclosure.
 - Potential cross-VM information disclosure, depending on CPU architecture and vulnerability.
 
-## 10.2 Meltdown
+### 10.2 Meltdown
 
 Meltdown (CVE-2017-5754) exploited speculative execution behaviour to access information that should have been protected by privilege boundaries on affected processors.
 
@@ -1607,7 +1607,7 @@ KPTI separates user-space and kernel-space page-table mappings more strictly.
 
 The trade-off can include increased overhead during system calls and context switches.
 
-## 10.3 Spectre
+### 10.3 Spectre
 
 Spectre exploits speculative execution and branch prediction behaviour.
 
@@ -1625,7 +1625,7 @@ Examples include:
 
 The Linux kernel documentation describes the mitigation mechanisms and their hardware dependencies. [The Linux Kernel documentation](https://kernel.org/doc/html/v6.18/admin-guide/hw-vuln/spectre.html)[GitHub](https://github.com/torvalds/linux/blob/master/Documentation/admin-guide/hw-vuln/spectre.rst)
 
-## 10.4 Check current mitigation status
+### 10.4 Check current mitigation status
 
 On many Linux systems:
 
@@ -1655,7 +1655,7 @@ dmesg | grep -Ei 'spectre|meltdown|mitigation'
 
 
 
-## 10.5 Kernel command-line controls
+### 10.5 Kernel command-line controls
 
 Some mitigations can be controlled through kernel boot parameters.
 
@@ -1675,7 +1675,7 @@ The exact available options depend on:
 
 ---
 
-# 11. polkit
+## 11. polkit
 
 polkit is an authorization framework used by system services to determine whether an unprivileged process may perform a privileged operation.
 
@@ -1691,7 +1691,7 @@ For example:
 
 polkit separates the privileged operation from the authorization decision.
 
-## 11.1 Architecture
+### 11.1 Architecture
 
 A simplified flow:
 
@@ -1717,7 +1717,7 @@ polkit is not a replacement for Unix permissions, Linux capabilities, SELinux or
 
 It provides an authorization decision framework for actions exposed by services.
 
-## 11.2 Inspect polkit
+### 11.2 Inspect polkit
 
 Check the service:
 
@@ -1747,9 +1747,9 @@ A poorly written rule can allow privilege escalation.
 
 ---
 
-# 12. Virtualization and containerization
+## 12. Virtualization and containerization
 
-## 12.1 Virtual machines
+### 12.1 Virtual machines
 
 A virtual machine typically provides a stronger isolation boundary than a normal process or container because it runs a separate guest kernel.
 
@@ -1792,7 +1792,7 @@ Risks include:
 - Management-plane compromise.
 - Side-channel vulnerabilities.
 
-## 12.2 Containers
+### 12.2 Containers
 
 Containers share the host kernel.
 
@@ -1823,7 +1823,7 @@ Cgroups             Cgroups
 
 Containers provide process and resource isolation, but a kernel vulnerability can potentially affect multiple containers and the host.
 
-## 12.3 Comparison
+### 12.3 Comparison
 
 | Feature | Virtual machine | Container |
 |--------|--------|--------|
@@ -1838,7 +1838,7 @@ A container is not automatically secure because it runs in a container runtime.
 
 A privileged container, for example, can have extensive access to host resources.
 
-## 12.4 Harden container workloads
+### 12.4 Harden container workloads
 
 Important controls include:
 
@@ -1872,13 +1872,13 @@ This is an illustrative baseline, not a complete production policy.
 
 ---
 
-# 13. Practical lab
+## 13. Practical lab
 
 The following exercises use a disposable Debian 12 or Ubuntu VM.
 
 Do not experiment with GRUB authentication, USBGuard enforcement or kernel mitigation changes on a remote production host.
 
-## Lab A — Inspect the current security posture
+### Lab A — Inspect the current security posture
 
 Collect:
 
@@ -1904,7 +1904,7 @@ cat /sys/devices/system/cpu/vulnerabilities/*
 
 Record the results.
 
-## Lab B — Capabilities
+### Lab B — Capabilities
 
 Inspect a program:
 
@@ -1944,7 +1944,7 @@ sudo setcap -r ./test-server
 
 
 
-## Lab C — systemd sandboxing
+### Lab C — systemd sandboxing
 
 Create a test service that writes to `/var/lib/hardening-lab`.
 
@@ -2012,7 +2012,7 @@ Now try to modify `/etc/hosts` from the service.
 
 The service should not be able to modify it because the filesystem is protected.
 
-## Lab D — SSH certificates
+### Lab D — SSH certificates
 
 On a disposable client/server pair:
 
@@ -2027,7 +2027,7 @@ On a disposable client/server pair:
 
 Do not use the same CA key for user and host certificates in a production architecture.
 
-## Lab E — USBGuard
+### Lab E — USBGuard
 
 On a physical test machine with local console access:
 
@@ -2043,7 +2043,7 @@ Do not apply a default-deny policy before ensuring that the keyboard, mouse and 
 
 ---
 
-# 14. Troubleshooting scenarios
+## 14. Troubleshooting scenarios
 
 ### Scenario 1 — A systemd service fails after hardening
 
@@ -2220,7 +2220,7 @@ A container with access to `/var/run/docker.sock` may effectively control the ho
 
 ---
 
-# 15. Key facts and terminology
+## 15. Key facts and terminology
 
 | Term | Remember |
 |--------|--------|
@@ -2255,7 +2255,7 @@ A container with access to `/var/run/docker.sock` may effectively control the ho
 
 ---
 
-# 16. Exam-style questions
+## 16. Exam-style questions
 
 Try to answer before looking at the explanation.
 
@@ -2455,7 +2455,7 @@ Which daemon provides rule-based authorization to protect Linux hosts against ro
 
 ---
 
-# 17. Authoritative references
+## 17. Authoritative references
 
 The following are useful for deeper study and command-level verification.
 
