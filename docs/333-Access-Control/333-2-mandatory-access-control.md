@@ -37,9 +37,9 @@ By the end of this lesson, you should be able to\:
 
 ---
 
-# 2\. Why Mandatory Access Control?
+## 2\. Why Mandatory Access Control?
 
-## 2.1 The limitations of DAC
+### 2.1 The limitations of DAC
 
 In the previous lesson, we examined Discretionary Access Control.
 
@@ -88,7 +88,7 @@ The policy is enforced by the operating system rather than being left to the dis
 SELinux provides this additional security layer. [Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/using_selinux/getting-started-with-selinux?utm_source=chatgpt.com)[Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/selinux_users_and_administrators_guide/chap-security-enhanced_linux-introduction?utm_source=chatgpt.com)
 
 
-## 2.2 DAC and MAC work together
+### 2.2 DAC and MAC work together
 
 An important point for the exam\:
 
@@ -112,11 +112,11 @@ It is also why a DAC denial does not necessarily produce an SELinux AVC denial i
 
 ---
 
-# 3\. Access-control models
+## 3\. Access-control models
 
 Four concepts are particularly important.
 
-## 3.1 Discretionary Access Control (DAC)
+### 3.1 Discretionary Access Control (DAC)
 
 DAC grants access based on object ownership and permissions.
 
@@ -132,7 +132,7 @@ chmod 640 /srv/application/config.ini
 
 The owner controls the discretionary permissions.
 
-## 3.2 Mandatory Access Control (MAC)
+### 3.2 Mandatory Access Control (MAC)
 
 MAC enforces a centrally defined security policy.
 
@@ -142,7 +142,7 @@ For example, a process confined to a web-server domain cannot read an SSH privat
 
 The administrator defines policy, and the kernel enforces it.
 
-## 3.3 Role-Based Access Control (RBAC)
+### 3.3 Role-Based Access Control (RBAC)
 
 RBAC controls which roles users or security identities may assume and which permissions are associated with those roles.
 
@@ -152,7 +152,7 @@ For example, an administrator role may be authorized to enter administrative dom
 
 RBAC is particularly useful for restricting which kinds of administrative tasks a user may perform.
 
-## 3.4 Type Enforcement (TE)
+### 3.4 Type Enforcement (TE)
 
 Type Enforcement is the central access-control mechanism in the commonly used SELinux targeted policy.
 
@@ -186,7 +186,7 @@ This separation of process and object types is fundamental to understanding SELi
 
 ---
 
-# 4\. SELinux architecture
+## 4\. SELinux architecture
 
 SELinux is implemented through Linux kernel security mechanisms and user-space policy management tools.
 
@@ -231,7 +231,7 @@ The Access Vector Cache avoids repeatedly evaluating the complete policy for ide
 
 ---
 
-# 5\. SELinux security contexts
+## 5\. SELinux security contexts
 
 Every relevant process and filesystem object has a security context.
 
@@ -274,7 +274,7 @@ system_u:object_r:httpd_sys_content_t:s0
 | Type | `httpd_sys_content_t` | Object type |
 | Level | `s0` | MLS/MCS security level |
 
-## 5.1 SELinux user
+### 5.1 SELinux user
 
 SELinux users are separate from ordinary Linux users.
 
@@ -301,7 +301,7 @@ The exact mappings depend on the distribution and installed policy.
 
 SELinux users determine which roles and security levels are available to the identity.
 
-## 5.2 Role
+### 5.2 Role
 
 The role determines which domains a SELinux user may enter.
 
@@ -325,7 +325,7 @@ is commonly used for filesystem objects.
 
 Roles are particularly relevant to RBAC and controlled administrative transitions.
 
-## 5.3 Type
+### 5.3 Type
 
 The type is usually the most important field in a typical targeted SELinux policy.
 
@@ -347,7 +347,7 @@ A process in domain `httpd_t` may be permitted to read `httpd_sys_content_t`, bu
 
 The exact permissions depend on the installed policy.
 
-## 5.4 Security level
+### 5.4 Security level
 
 The fourth field is used by MLS or MCS policy mechanisms.
 
@@ -372,7 +372,7 @@ They are especially relevant to environments requiring compartmentalization or s
 
 ---
 
-# 6\. SELinux operating modes
+## 6\. SELinux operating modes
 
 SELinux has three familiar operating modes.
 
@@ -409,7 +409,7 @@ echo $?
 
 Exit status `0` indicates SELinux is enabled.
 
-## 6.1 Enforcing mode
+### 6.1 Enforcing mode
 
 ```
 sudo setenforce 1
@@ -421,7 +421,7 @@ The kernel enforces the loaded SELinux policy.
 
 Unauthorized operations are denied.
 
-## 6.2 Permissive mode
+### 6.2 Permissive mode
 
 ```
 sudo setenforce 0
@@ -435,7 +435,7 @@ This is useful for controlled troubleshooting and policy development.
 
 It is not a recommended permanent security configuration.
 
-## 6.3 Persistent mode configuration
+### 6.3 Persistent mode configuration
 
 On many RHEL-family systems\:
 
@@ -468,7 +468,7 @@ For production systems, avoid disabling SELinux as a troubleshooting shortcut.
 
 ---
 
-# 7\. SELinux policy types
+## 7\. SELinux policy types
 
 The policy type determines the security policy loaded by SELinux.
 
@@ -478,7 +478,7 @@ Common policy configurations include\:
 - MLS.
 - Minimum, where supported by the distribution.
 
-## 7.1 Targeted policy
+### 7.1 Targeted policy
 
 The targeted policy confines selected services and processes.
 
@@ -488,7 +488,7 @@ This is the most common configuration on RHEL-family systems.
 
 The fact that a process is unconfined does not mean that SELinux is disabled.
 
-## 7.2 MLS policy
+### 7.2 MLS policy
 
 Multi-Level Security supports security classifications and ordered levels.
 
@@ -500,7 +500,7 @@ MLS is more complex than ordinary targeted policy and is not generally required 
 
 ---
 
-# 8\. SELinux file contexts
+## 8\. SELinux file contexts
 
 A common source of SELinux problems is an incorrect file label.
 
@@ -539,7 +539,7 @@ httpd_sys_content_t
 
 
 
-## 8.1 Temporary context change with chcon
+### 8.1 Temporary context change with chcon
 
 A quick way to change the label is\:
 
@@ -555,7 +555,7 @@ However, this is generally not the correct long-term solution.
 
 A later relabel operation or `restorecon` can restore the default label associated with the path.
 
-## 8.2 Persistent mapping with semanage fcontext
+### 8.2 Persistent mapping with semanage fcontext
 
 Create a persistent file-context rule\:
 
@@ -596,7 +596,7 @@ The distinction is essential\:
 A persistent mapping is the preferred solution for a non-standard application path. [Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/htmlsingle/selinux_users_and_administrators_guide/sect-managing_confined_services-identity_management-configuration_examples?utm_source=chatgpt.com)[Red Hat Documentation](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/pdf/selinux_users_and_administrators_guide/Red_Hat_Enterprise_Linux-7-SELinux_Users_and_Administrators_Guide-en-US.pdf?utm_source=chatgpt.com#page=41)
 
 
-## 8.3 Restore default labels
+### 8.3 Restore default labels
 
 If a file has been manually relabelled\:
 
@@ -626,7 +626,7 @@ The `-n` option prevents modification and is useful for checking what would chan
 
 ---
 
-# 9\. SELinux Booleans
+## 9\. SELinux Booleans
 
 SELinux Booleans allow administrators to enable or disable selected policy features without writing a new policy module.
 
@@ -692,7 +692,7 @@ Do not assume that a particular Boolean exists on every distribution or policy v
 
 Always inspect the available policy.
 
-## 9.1 Security implications
+### 9.1 Security implications
 
 A Boolean can make a service more functional while also broadening its permissions.
 
@@ -710,7 +710,7 @@ Before enabling a Boolean\:
 
 ---
 
-# 10\. SELinux roles and transitions
+## 10\. SELinux roles and transitions
 
 SELinux uses roles to restrict which process domains a user can enter.
 
@@ -752,7 +752,7 @@ setcon
 
 
 
-## 10.1 newrole
+### 10.1 newrole
 
 `newrole` is used to enter another SELinux role or security context where the policy permits it.
 
@@ -766,7 +766,7 @@ newrole -r sysadm_r
 
 The exact availability and permitted role transitions depend on policy and configuration.
 
-## 10.2 runcon
+### 10.2 runcon
 
 `runcon` starts a program in a specified security context.
 
@@ -780,7 +780,7 @@ runcon -t some_domain_t command
 
 This is useful for controlled testing, but the transition must be permitted by policy.
 
-## 10.3 setcon
+### 10.3 setcon
 
 `setcon` changes the current process security context, subject to SELinux policy and privilege requirements.
 
@@ -790,7 +790,7 @@ It is a lower-level operation and is not the routine mechanism for changing ordi
 
 ---
 
-# 11\. Diagnosing SELinux denials
+## 11\. Diagnosing SELinux denials
 
 This is one of the most important operational skills in SELinux administration.
 
@@ -798,7 +798,7 @@ A service fails, its Unix permissions appear correct, and the administrator susp
 
 The correct approach is to inspect evidence.
 
-## 11.1 Audit logs
+### 11.1 Audit logs
 
 SELinux denials are commonly recorded as AVC events.
 
@@ -828,7 +828,7 @@ sudo journalctl -t setroubleshoot
 
 The exact logging arrangement depends on whether `auditd`, `setroubleshoot` and related packages are installed.
 
-## 11.2 Understanding an AVC denial
+### 11.2 Understanding an AVC denial
 
 An example denial might resemble\:
 
@@ -859,7 +859,7 @@ The correct solution may be to place the application log in an appropriate locat
 
 It is not automatically appropriate to grant `httpd_t` broad write access to all `var_log_t` objects.
 
-## 11.3 audit2why
+### 11.3 audit2why
 
 Use\:
 
@@ -878,7 +878,7 @@ It can identify issues such as\:
 - Disabled policy Booleans.
 - Policy constraints.
 
-## 11.4 audit2allow
+### 11.4 audit2allow
 
 The utility\:
 
@@ -931,7 +931,7 @@ Always understand the operation and its security implications before installing 
 
 ---
 
-# 12\. SELinux administration commands
+## 12\. SELinux administration commands
 
 The following commands are explicitly relevant to the LPI objective.
 
@@ -966,7 +966,7 @@ On Debian-based systems, package names and the installed policy tooling differ.
 
 ---
 
-# 13\. AppArmor
+## 13\. AppArmor
 
 AppArmor is another Linux Mandatory Access Control system.
 
@@ -983,7 +983,7 @@ For example, a profile can specify\:
 
 AppArmor is commonly associated with Ubuntu and SUSE distributions, although availability and default use vary.
 
-## 13.1 AppArmor profiles
+### 13.1 AppArmor profiles
 
 Typical profile locations include\:
 
@@ -1023,7 +1023,7 @@ AppArmor is within the LPI objective as an awareness topic. You should understan
 
 ---
 
-# 14\. Smack
+## 14\. Smack
 
 Smack stands for Simplified Mandatory Access Control Kernel.
 
@@ -1048,7 +1048,7 @@ For the exam, understand that Smack is a separate MAC implementation and that it
 
 ---
 
-# 15\. SELinux versus AppArmor versus Smack
+## 15\. SELinux versus AppArmor versus Smack
 
 | Characteristic | SELinux | AppArmor | Smack |
 |--------|--------|--------|--------|
@@ -1064,7 +1064,7 @@ The most important exam point is that **SELinux is the main detailed implementat
 
 ---
 
-# 16\. Practical laboratory
+## 16\. Practical laboratory
 
 Use a disposable RHEL-compatible VM with SELinux enabled and an installed targeted policy.
 
@@ -1072,7 +1072,7 @@ Do not attempt to convert a production system from disabled SELinux to enforcing
 
 For a Debian/Ubuntu lab, SELinux can be installed and configured, but the package and policy setup differs. The following exercises assume a RHEL-family system such as Rocky Linux, AlmaLinux or RHEL.
 
-## Lab A — Inspect SELinux status
+### Lab A — Inspect SELinux status
 
 Run\:
 
@@ -1108,7 +1108,7 @@ Record\:
 - Whether SELinux is enabled.
 - Whether the system is using targeted policy.
 
-## Lab B — Inspect process and file contexts
+### Lab B — Inspect process and file contexts
 
 Inspect the Apache process\:
 
@@ -1134,7 +1134,7 @@ Identify\:
 - SELinux role.
 - SELinux user.
 
-## Lab C — Change enforcement mode
+### Lab C — Change enforcement mode
 
 Switch to permissive\:
 
@@ -1156,7 +1156,7 @@ getenforce
 
 Do not leave the lab machine in permissive mode unless you have a specific reason.
 
-## Lab D — Correct an incorrect file label
+### Lab D — Correct an incorrect file label
 
 Create a test directory\:
 
@@ -1205,7 +1205,7 @@ ls -Z /srv/lpic-web/*
 
 This demonstrates the difference between a temporary label change and a persistent file-context mapping.
 
-## Lab E — Inspect SELinux Booleans
+### Lab E — Inspect SELinux Booleans
 
 List all Booleans\:
 
@@ -1249,7 +1249,7 @@ sudo setsebool httpd_can_network_connect off
 
 Only do this if the original state was `off`\.
 
-## Lab F — Analyze an AVC denial
+### Lab F — Analyze an AVC denial
 
 Generate a controlled denial in a disposable environment by attempting an operation that the current policy explicitly prohibits.
 
@@ -1283,9 +1283,9 @@ The purpose of this exercise is to understand the denial and identify the correc
 
 ---
 
-# 17\. Troubleshooting scenarios
+## 17\. Troubleshooting scenarios
 
-## Scenario 1 — Apache cannot read website files
+### Scenario 1 — Apache cannot read website files
 
 Symptoms\:
 
@@ -1314,7 +1314,7 @@ A likely problem is an incorrect file type.
 
 If website files have been copied into a non-standard location, define a persistent file-context mapping using `semanage fcontext` and apply it with `restorecon`\.
 
-## Scenario 2 — SELinux denial after moving a service directory
+### Scenario 2 — SELinux denial after moving a service directory
 
 Symptoms\:
 
@@ -1346,7 +1346,7 @@ restorecon -Rv /new/location
 
 The appropriate type depends on the service and the operation it needs to perform.
 
-## Scenario 3 — A label change disappears after relabeling
+### Scenario 3 — A label change disappears after relabeling
 
 Cause\:
 
@@ -1363,7 +1363,7 @@ restorecon -Rv /path
 
 `restorecon` applies the configured expected label, while `semanage fcontext` defines the persistent mapping.
 
-## Scenario 4 — Service still fails after enabling a Boolean
+### Scenario 4 — Service still fails after enabling a Boolean
 
 Possible causes\:
 
@@ -1375,7 +1375,7 @@ Possible causes\:
 
 Inspect the actual AVC event instead of enabling unrelated Booleans.
 
-## Scenario 5 — No AVC denial appears
+### Scenario 5 — No AVC denial appears
 
 Possible explanations\:
 
@@ -1397,7 +1397,7 @@ sestatus
 
 Do not assume that every `Permission denied` error is an SELinux denial.
 
-## Scenario 6 — The system boots with SELinux disabled
+### Scenario 6 — The system boots with SELinux disabled
 
 Inspect\:
 
@@ -1424,7 +1424,7 @@ Do not simply switch to enforcing mode on a system whose filesystems have not be
 
 ---
 
-# 18\. Key facts to remember
+## 18\. Key facts to remember
 
 1. SELinux implements Mandatory Access Control.
 2. DAC and SELinux are complementary; SELinux does not override DAC denials.
@@ -1447,7 +1447,7 @@ Do not simply switch to enforcing mode on a system whose filesystems have not be
 
 ---
 
-# 19\. Exam-style questions
+## 19\. Exam-style questions
 
 ### Question 1
 
@@ -1617,7 +1617,7 @@ D. `semanage login`
 
 ---
 
-# 20\. Authoritative references
+## 20\. Authoritative references
 
 1. **LPI — LPIC-3 Security 303-300, version 3.0\:** [Official exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/?utm_source=chatgpt.com)\. This is the definitive source for exam scope and objective weighting.
 2. **Red Hat Enterprise Linux 10 — Using SELinux\:** [SELinux architecture and administration](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/using_selinux/getting-started-with-selinux?utm_source=chatgpt.com)\. Useful for current operational concepts.
