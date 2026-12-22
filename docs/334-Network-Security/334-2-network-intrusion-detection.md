@@ -40,7 +40,7 @@ By the end of this lesson, you should be able to\:
 
 ---
 
-# 2\. Network monitoring versus intrusion detection
+## 2\. Network monitoring versus intrusion detection
 
 Before looking at individual tools, it is important to distinguish four different security functions.
 
@@ -62,7 +62,7 @@ For example, consider a Linux web server that suddenly starts communicating with
 
 No individual tool provides the entire picture.
 
-## 2.1 IDS architecture
+### 2.1 IDS architecture
 
 A typical network intrusion detection deployment looks like this\:
 
@@ -92,7 +92,7 @@ The network interface used by an IDS generally needs to observe traffic without 
 
 A SPAN port or network TAP is therefore commonly used.
 
-### SPAN versus TAP
+#### SPAN versus TAP
 
 **SPAN — Switched Port Analyzer**
 
@@ -130,7 +130,7 @@ For a high-throughput production IDS, the capture architecture is just as import
 
 ---
 
-# 3\. Bandwidth monitoring with ntop
+## 3\. Bandwidth monitoring with ntop
 
 The official LPI objective includes `ntop`\.
 
@@ -150,7 +150,7 @@ It supports\:
 
 The upstream documentation describes its ability to monitor traffic using packet capture and flow protocols such as NetFlow, sFlow and IPFIX. [ntopng User's Guide](https://www.ntop.org/guides/ntopng/what_is_ntopng.html?utm_source=chatgpt.com)[ntop](https://www.ntop.org/products/traffic-analysis/ntopng/?utm_source=chatgpt.com)
 
-## 3.1 Packet-based monitoring
+### 3.1 Packet-based monitoring
 
 In packet-based monitoring, ntopng receives copies of packets from an interface.
 
@@ -181,7 +181,7 @@ ip -br link
 
 The monitoring host needs sufficient processing capacity to inspect the traffic.
 
-## 3.2 Flow-based monitoring
+### 3.2 Flow-based monitoring
 
 Instead of sending individual packets, network devices can export summarized flow information.
 
@@ -212,7 +212,7 @@ Flow records can contain\:
 
 A flow record does not necessarily contain the actual application payload.
 
-### NetFlow versus sFlow
+#### NetFlow versus sFlow
 
 NetFlow implementations can export aggregated flow records, depending on version and configuration.
 
@@ -224,7 +224,7 @@ This distinction matters\:
 - Sampling reduces the monitoring load but may miss short-lived or low-volume events.
 - Packet capture offers deeper visibility but requires more bandwidth and processing capacity.
 
-## 3.3 Bandwidth calculation
+### 3.3 Bandwidth calculation
 
 Bandwidth is a rate, not simply a byte counter.
 
@@ -256,7 +256,7 @@ One byte contains eight bits.
 
 ntopng calculates throughput from successive traffic observations and displays statistics for hosts, interfaces and other network entities. [ntopng v.7.1.261018 documentation](https://www.ntop.org/guides/ntopng/basic_concepts/stats.html?utm_source=chatgpt.com)
 
-## 3.4 Useful monitoring metrics
+### 3.4 Useful monitoring metrics
 
 For security investigations, monitor more than total bandwidth.
 
@@ -283,7 +283,7 @@ A sudden increase in bandwidth is not necessarily an attack. It could also be\:
 
 Traffic monitoring provides evidence, not automatic conclusions.
 
-## 3.5 Example operational design
+### 3.5 Example operational design
 
 For a production Linux environment, a reasonable architecture is\:
 
@@ -297,7 +297,7 @@ This reduces dependence on packet capture at every individual node.
 
 ---
 
-# 4\. Snort — network intrusion detection and prevention
+## 4\. Snort — network intrusion detection and prevention
 
 
 
@@ -316,13 +316,13 @@ It can be used in\:
 
 The distinction between IDS and IPS is fundamental.
 
-### IDS
+#### IDS
 
 An intrusion detection system observes traffic and generates alerts.
 
 It normally does not directly block the traffic.
 
-### IPS
+#### IPS
 
 An intrusion prevention system can take action against detected traffic.
 
@@ -332,13 +332,13 @@ An inline IPS must be positioned in the traffic path.
 
 A passive IDS can operate using a SPAN port or TAP.
 
-## 4.1 Snort processing architecture
+### 4.1 Snort processing architecture
 
 A simplified Snort processing pipeline\:
 
 The detection engine is particularly important because rules determine what constitutes suspicious traffic.
 
-## 4.2 Snort 2 versus Snort 3
+### 4.2 Snort 2 versus Snort 3
 
 The official LPI objective does not restrict the candidate to a particular Snort major version.
 
@@ -361,7 +361,7 @@ For examination purposes, recognize the older `/etc/snort/*` configuration layou
 
 For practical deployments, verify which Snort generation and package your distribution actually supplies.
 
-## 4.3 Snort installation
+### 4.3 Snort installation
 
 On Debian or Ubuntu, first check the available package\:
 
@@ -403,7 +403,7 @@ The `-T` option tests the configuration without starting normal packet processin
 
 The actual configuration path depends on installation method.
 
-## 4.4 Snort rule structure
+### 4.4 Snort rule structure
 
 A Snort rule has two principal sections\:
 
@@ -433,7 +433,7 @@ action protocol source_ip source_port direction destination_ip destination_port 
 
 
 
-### Rule header
+#### Rule header
 
 The header determines\:
 
@@ -445,7 +445,7 @@ The header determines\:
 - Destination address.
 - Destination port.
 
-### Rule body
+#### Rule body
 
 The body defines detection conditions and metadata.
 
@@ -467,7 +467,7 @@ Common options include\:
 
 Snort 3's official rule guide describes the header and body distinction and the rule-processing model. [Snort 3 Rule Writing Guide](https://docs.snort.org/rules/?utm_source=chatgpt.com)
 
-## 4.5 Rule actions
+### 4.5 Rule actions
 
 Common Snort 3 actions include\:
 
@@ -487,7 +487,7 @@ For example, a `drop` rule in a passive IDS deployment cannot be assumed to bloc
 
 Snort's official action documentation explains these distinctions. [Snort 3 Rule Writing Guide](https://docs.snort.org/rules/headers/actions?utm_source=chatgpt.com)
 
-## 4.6 Important rule variables
+### 4.6 Important rule variables
 
 A common configuration includes\:
 
@@ -519,7 +519,7 @@ If `HOME_NET` is incorrectly configured, the IDS might\:
 - Classify traffic in the wrong direction.
 - Miss attacks against protected systems.
 
-## 4.7 A practical custom rule
+### 4.7 A practical custom rule
 
 For a controlled laboratory, create a rule that detects a known test string in HTTP traffic.
 
@@ -575,7 +575,7 @@ Remember that HTTP over TLS encrypts application payloads. A network IDS cannot 
 
 This is an important limitation in modern environments.
 
-## 4.8 Snort rule identifiers
+### 4.8 Snort rule identifiers
 
 The `sid` option identifies a rule.
 
@@ -596,7 +596,7 @@ This allows rule changes to be tracked without changing the rule's fundamental i
 
 Do not reuse an existing SID for an unrelated custom rule.
 
-## 4.9 Snort rule management
+### 4.9 Snort rule management
 
 Rules must be maintained continuously.
 
@@ -619,7 +619,7 @@ A production rule-management workflow should include\:
 6. Monitoring false positives.
 7. Recording rule versions.
 
-### PulledPork
+#### PulledPork
 
 The LPI objective explicitly mentions\:
 
@@ -655,7 +655,7 @@ PulledPork is associated with older Snort rule-management workflows. Do not assu
 
 For modern deployments, use the rule-distribution and update mechanisms supported by the selected Snort version and rule provider.
 
-### snort-stat
+#### snort-stat
 
 The objective also names\:
 
@@ -675,9 +675,9 @@ Availability and exact behavior are distribution- and package-dependent.
 
 ---
 
-# 5\. Snort operational modes and troubleshooting
+## 5\. Snort operational modes and troubleshooting
 
-## 5.1 Validate configuration
+### 5.1 Validate configuration
 
 Before starting Snort\:
 
@@ -691,7 +691,7 @@ This checks whether the configuration can be loaded.
 
 A syntax error in a Lua configuration file can prevent the IDS from starting.
 
-## 5.2 Process a PCAP file
+### 5.2 Process a PCAP file
 
 A common Snort 3 test\:
 
@@ -711,7 +711,7 @@ It is useful for\:
 - Incident investigation.
 - Comparing rule revisions.
 
-## 5.3 Live capture
+### 5.3 Live capture
 
 A simplified live-capture command\:
 
@@ -725,7 +725,7 @@ The interface must have suitable packet-capture access.
 
 In production, a dedicated monitoring interface is generally preferable.
 
-## 5.4 Output configuration
+### 5.4 Output configuration
 
 Snort can produce alerts and logs in several formats.
 
@@ -746,7 +746,7 @@ A typical architecture sends IDS alerts to\:
 - SIEM.
 - A security event processing pipeline.
 
-## 5.5 False positives and false negatives
+### 5.5 False positives and false negatives
 
 **False positive\:** legitimate traffic is reported as malicious.
 
@@ -775,7 +775,7 @@ A high-quality IDS deployment needs both accurate rules and reliable traffic vis
 
 ---
 
-# 6\. OpenVAS and Greenbone Vulnerability Management
+## 6\. OpenVAS and Greenbone Vulnerability Management
 
 
 
@@ -801,7 +801,7 @@ The web interface provides a user-facing management environment.
 
 The current Greenbone architecture describes the communication between these components and the use of vulnerability-test feeds. [greenbone.github.io](https://greenbone.github.io/docs/latest/index.html?utm_source=chatgpt.com)[Greenbone Community Documentation](https://greenbone.github.io/docs/latest/architecture.html?utm_source=chatgpt.com)
 
-## 6.1 OpenVAS architecture
+### 6.1 OpenVAS architecture
 
 **Greenbone Security Assistant**
 
@@ -823,13 +823,13 @@ ospd-openvas and scanner engine
 
 Services, operating systems and applications
 
-### GMP
+#### GMP
 
 Greenbone Management Protocol.
 
 It is used to communicate with the vulnerability-management component.
 
-### OSP
+#### OSP
 
 Open Scanner Protocol.
 
@@ -839,7 +839,7 @@ These protocols should not be confused.
 
 ---
 
-# 7\. NASL — Network Attack Scripting Language
+## 7\. NASL — Network Attack Scripting Language
 
 NASL is an important exam topic.
 
@@ -869,7 +869,7 @@ NASL is not simply a general-purpose shell scripting language.
 
 It is a language and runtime designed for vulnerability testing.
 
-## 7.1 Vulnerability tests
+### 7.1 Vulnerability tests
 
 Greenbone uses Vulnerability Tests (VTs).
 
@@ -890,7 +890,7 @@ A finding should not automatically be interpreted as proof that a system is expl
 
 Some checks are based on version information and may be affected by vendor backports or inaccurate service banners.
 
-## 7.2 NASL example
+### 7.2 NASL example
 
 The following is an illustrative, non-deployable NASL-style example showing the general structure of a vulnerability test\:
 
@@ -916,7 +916,7 @@ A production VT must also handle\:
 - Appropriate reporting.
 - Safe execution.
 
-## 7.3 NASL and modern Greenbone
+### 7.3 NASL and modern Greenbone
 
 An important current architectural development is the Notus Scanner.
 
@@ -932,7 +932,7 @@ For modern operational work, understand the distinction between NASL-based vulne
 
 ---
 
-# 8\. OpenVAS installation and feed management
+## 8\. OpenVAS installation and feed management
 
 The traditional OpenVAS installation process and modern Greenbone Community Edition deployment are different.
 
@@ -940,7 +940,7 @@ Older distributions commonly used individual OpenVAS packages.
 
 Modern Greenbone installations use a larger integrated component architecture.
 
-## 8.1 Traditional utilities in the LPI syllabus
+### 8.1 Traditional utilities in the LPI syllabus
 
 The following commands are explicitly listed in the official objective.
 
@@ -963,7 +963,7 @@ For the exam, recognize their functions.
 
 For current operations, use the documented Greenbone feed synchronization and service management mechanisms.
 
-## 8.2 Modern Greenbone feed synchronization
+### 8.2 Modern Greenbone feed synchronization
 
 Modern Greenbone installations use\:
 
@@ -998,7 +998,7 @@ This distinction matters.
 
 A successful download does not necessarily mean the scanner is already using the new data.
 
-## 8.3 Feed synchronization troubleshooting
+### 8.3 Feed synchronization troubleshooting
 
 Common problems\:
 
@@ -1042,13 +1042,13 @@ Do not assume all Greenbone installations use identical service names or paths.
 
 ---
 
-# 9\. Vulnerability scanning methodology
+## 9\. Vulnerability scanning methodology
 
 A vulnerability scanner does not simply scan ports and declare a system secure or insecure.
 
 A structured scan normally includes several stages.
 
-## 9.1 Asset identification
+### 9.1 Asset identification
 
 Identify the target systems.
 
@@ -1062,7 +1062,7 @@ Examples\:
 
 The scanner should not be given an unrestricted target range without authorization.
 
-## 9.2 Port and service discovery
+### 9.2 Port and service discovery
 
 The scanner identifies reachable services.
 
@@ -1076,7 +1076,7 @@ Examples\:
 
 Service identification helps determine which vulnerability tests are relevant.
 
-## 9.3 Vulnerability testing
+### 9.3 Vulnerability testing
 
 The scanner executes relevant tests against the identified services and systems.
 
@@ -1089,7 +1089,7 @@ Tests may check\:
 - Known application vulnerabilities.
 - TLS configuration weaknesses.
 
-## 9.4 Result classification
+### 9.4 Result classification
 
 Findings are generally assigned severity levels.
 
@@ -1108,7 +1108,7 @@ A proper risk assessment considers\:
 - Business impact.
 - Existing compensating controls.
 
-## 9.5 Remediation and verification
+### 9.5 Remediation and verification
 
 After remediation\:
 
@@ -1122,7 +1122,7 @@ A vulnerability scanner should be part of an ongoing security-management process
 
 ---
 
-# 10\. Safe practical laboratory
+## 10\. Safe practical laboratory
 
 The following laboratory is designed for an isolated environment.
 
@@ -1134,7 +1134,7 @@ Use\:
 - No production IP ranges.
 - No external systems without explicit authorization.
 
-## Lab A — Install ntopng or inspect flow monitoring
+### Lab A — Install ntopng or inspect flow monitoring
 
 Check the installed package\:
 
@@ -1197,7 +1197,7 @@ Observe\:
 
 Calculate throughput from two observations and compare it with the displayed value.
 
-## Lab B — Snort rule validation
+### Lab B — Snort rule validation
 
 Install a suitable Snort 3 build using the official documentation.
 
@@ -1238,7 +1238,7 @@ Inspect the resulting alert.
 
 **Important\:** If the test uses HTTPS, the IDS will not normally see the plaintext string. Use unencrypted HTTP in the isolated lab for this particular exercise.
 
-## Lab C — Offline PCAP inspection
+### Lab C — Offline PCAP inspection
 
 Capture a small test session\:
 
@@ -1266,7 +1266,7 @@ Then modify the test rule and compare the results.
 
 This exercise teaches an important operational technique: reproduce detection problems using PCAP files before changing a production IDS.
 
-## Lab D — Vulnerability scanning
+### Lab D — Vulnerability scanning
 
 Deploy a disposable target VM with a deliberately exposed test service.
 
@@ -1302,7 +1302,7 @@ Inspect\:
 
 Do not scan the production network or public IP addresses without authorization.
 
-## Lab E — Understand feed freshness
+### Lab E — Understand feed freshness
 
 Record the current feed state and compare it with a later synchronization.
 
@@ -1316,9 +1316,9 @@ This demonstrates why feed synchronization is not just a file-download operation
 
 ---
 
-# 11\. Troubleshooting scenarios
+## 11\. Troubleshooting scenarios
 
-## Scenario 1 — Snort starts but produces no alerts
+### Scenario 1 — Snort starts but produces no alerts
 
 Possible causes\:
 
@@ -1352,7 +1352,7 @@ Inspect the packet capture independently with tcpdump.
 
 If tcpdump cannot see the traffic, Snort cannot inspect it either.
 
-## Scenario 2 — Snort generates too many alerts
+### Scenario 2 — Snort generates too many alerts
 
 This usually indicates poor rule tuning.
 
@@ -1369,7 +1369,7 @@ Do not simply disable the entire rule category.
 
 Instead, identify the specific rule and determine whether the event is genuinely malicious.
 
-## Scenario 3 — Snort misses an attack
+### Scenario 3 — Snort misses an attack
 
 Possible causes\:
 
@@ -1385,7 +1385,7 @@ Compare the packet capture with the rule conditions.
 
 Check the rule version and whether the relevant vulnerability is covered by the installed rule set.
 
-## Scenario 4 — ntopng shows substantially less traffic than the interface counters
+### Scenario 4 — ntopng shows substantially less traffic than the interface counters
 
 Possible causes\:
 
@@ -1408,7 +1408,7 @@ with ntopng interface statistics.
 
 Remember that sampled flow information is not equivalent to a complete packet capture.
 
-## Scenario 5 — Greenbone reports no vulnerabilities on an obviously outdated server
+### Scenario 5 — Greenbone reports no vulnerabilities on an obviously outdated server
 
 Possible causes\:
 
@@ -1426,7 +1426,7 @@ Check feed synchronization status.
 
 Do not interpret an empty vulnerability report as proof that a server is secure.
 
-## Scenario 6 — Greenbone feed synchronization succeeds, but results do not change
+### Scenario 6 — Greenbone feed synchronization succeeds, but results do not change
 
 Possible causes\:
 
@@ -1439,9 +1439,9 @@ Verify both feed download and component processing.
 
 ---
 
-# 12\. Key facts to remember for the exam
+## 12\. Key facts to remember for the exam
 
-## Network monitoring
+### Network monitoring
 
 - ntopng provides traffic and bandwidth visibility.
 - NetFlow, sFlow and IPFIX provide flow information.
@@ -1449,7 +1449,7 @@ Verify both feed download and component processing.
 - Bandwidth is calculated as a data-volume difference divided by elapsed time.
 - Sampling may cause small or short-lived events to be missed.
 
-## Snort
+### Snort
 
 - Snort is an IDS and IPS.
 - Passive IDS does not normally block traffic.
@@ -1463,7 +1463,7 @@ Verify both feed download and component processing.
 - `snort-stat` is associated with historical statistics reporting.
 - Rule updates and validation are essential operational tasks.
 
-## OpenVAS
+### OpenVAS
 
 - OpenVAS is part of the Greenbone vulnerability-management ecosystem.
 - NASL is used to implement vulnerability tests.
@@ -1476,9 +1476,9 @@ Verify both feed download and component processing.
 
 ---
 
-# 13\. Exam-style questions
+## 13\. Exam-style questions
 
-### Question 1
+#### Question 1
 
 Which of the following is primarily used for bandwidth and network traffic monitoring?
 
@@ -1494,7 +1494,7 @@ D. AIDE
 
 ntopng monitors network traffic and provides statistics about hosts, protocols, flows and throughput. OpenVAS is a vulnerability scanner, FreeRADIUS provides AAA, and AIDE is a host integrity-monitoring tool.
 
-### Question 2
+#### Question 2
 
 What is the primary difference between an IDS and an IPS?
 
@@ -1510,7 +1510,7 @@ D. IDS is host-based; IPS is always network-based.
 
 An IDS primarily detects and reports suspicious activity. An IPS can actively prevent traffic from reaching its destination.
 
-### Question 3
+#### Question 3
 
 Which part of a Snort rule specifies the action, protocol, source, destination and direction?
 
@@ -1526,7 +1526,7 @@ D. Rule revision.
 
 The header determines the traffic to which the rule applies and the action to take. The body contains detection options and metadata.
 
-### Question 4
+#### Question 4
 
 What is the purpose of the `sid` option in a Snort rule?
 
@@ -1542,7 +1542,7 @@ D. Specify the destination interface.
 
 SID means signature identifier. It uniquely identifies a rule within the applicable rule set.
 
-### Question 5
+#### Question 5
 
 Which configuration technology is used by Snort 3?
 
@@ -1558,7 +1558,7 @@ D. TOML.
 
 Snort 3 uses Lua-based configuration, unlike the traditional Snort 2 configuration model.
 
-### Question 6
+#### Question 6
 
 Which tool is explicitly associated with historical Snort rule management?
 
@@ -1574,7 +1574,7 @@ D. auditctl.
 
 PulledPork is a historical Snort rule-management tool used to download and process rule sets.
 
-### Question 7
+#### Question 7
 
 What does NASL stand for in the OpenVAS ecosystem?
 
@@ -1590,7 +1590,7 @@ D. Network Authentication Security Language.
 
 NASL is the scripting language historically used for writing network vulnerability tests in the OpenVAS ecosystem.
 
-### Question 8
+#### Question 8
 
 What is the purpose of vulnerability-test feed synchronization?
 
@@ -1606,7 +1606,7 @@ D. Encrypt all network connections.
 
 Greenbone feeds provide vulnerability tests and related security information, including CVE and CPE data and management objects. The downloaded information must also be processed by the relevant components.
 
-### Question 9
+#### Question 9
 
 Which protocol is standardized for exporting IP flow information?
 
@@ -1622,7 +1622,7 @@ D. SNMPv1.
 
 IPFIX is the IETF-standardized IP Flow Information Export protocol. It supports the export of network flow records.
 
-### Question 10
+#### Question 10
 
 A vulnerability scanner reports no vulnerabilities on an outdated server. What is the most appropriate conclusion?
 
@@ -1640,7 +1640,7 @@ A scan result depends on the scanner's data, configuration, visibility and detec
 
 ---
 
-# 14\. Authoritative documentation
+## 14\. Authoritative documentation
 
 The following references are particularly useful for deeper study and practical implementation.
 
@@ -1664,7 +1664,7 @@ The following references are particularly useful for deeper study and practical 
 
 ---
 
-## Progress
+### Progress
 
 **Topic 334 — Network Security**
 
