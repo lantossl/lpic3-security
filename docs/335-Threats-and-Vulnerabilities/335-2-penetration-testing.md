@@ -33,7 +33,7 @@ This lesson follows that scope without introducing additional examination object
 
 ---
 
-# 1\. Learning objectives
+## 1\. Learning objectives
 
 By the end of this lesson, you should be able to\:
 
@@ -55,9 +55,9 @@ By the end of this lesson, you should be able to\:
 
 ---
 
-# 2\. Penetration testing fundamentals
+## 2\. Penetration testing fundamentals
 
-## 2.1 What is penetration testing?
+### 2.1 What is penetration testing?
 
 A penetration test is an authorized security assessment in which a tester attempts to identify and validate vulnerabilities by simulating realistic attack techniques.
 
@@ -96,7 +96,7 @@ The distinction is important\:
 
 **A penetration test evaluates the security of a system through controlled attempts to exploit weaknesses, rather than merely identifying potential weaknesses.**
 
-## 2.2 Penetration testing versus vulnerability scanning
+### 2.2 Penetration testing versus vulnerability scanning
 
 | Characteristic | Vulnerability scanning | Penetration testing |
 |--------|--------|--------|
@@ -117,7 +117,7 @@ For example, Debian and Ubuntu often backport security fixes without changing th
 
 This is particularly relevant when interpreting Nmap results.
 
-## 2.3 Types of penetration tests
+### 2.3 Types of penetration tests
 
 Three common testing models describe how much information the tester receives before starting.
 
@@ -178,7 +178,7 @@ You investigate whether the account can access other users' data or obtain privi
 
 ---
 
-# 3\. Legal and ethical implications
+## 3\. Legal and ethical implications
 
 (Critical operational requirement)
 
@@ -195,7 +195,7 @@ This is especially important when testing\:
 - Customer environments.
 - Production services.
 
-## 3.1 Rules of engagement
+### 3.1 Rules of engagement
 
 A professional penetration test should have a written agreement defining its boundaries.
 
@@ -217,7 +217,7 @@ For cloud infrastructure, authorization from the customer may not be sufficient 
 
 The relevant cloud-provider penetration-testing policy must also be considered.
 
-## 3.2 Data protection
+### 3.2 Data protection
 
 Penetration testing can expose\:
 
@@ -232,7 +232,7 @@ Collected information must be handled according to the agreed engagement terms a
 
 A tester should collect only the evidence needed to substantiate findings.
 
-## 3.3 Destructive testing
+### 3.3 Destructive testing
 
 Some techniques can cause service disruption or data loss.
 
@@ -250,13 +250,13 @@ Unless explicitly authorized and safely coordinated, these activities should be 
 
 ---
 
-# 4\. Phases of penetration testing
+## 4\. Phases of penetration testing
 
 LPI explicitly includes the phases of penetration testing in this objective.
 
 A traditional model contains the following stages.
 
-## Penetration-testing lifecycle
+### Penetration-testing lifecycle
 
 1. **Information gathering**
 
@@ -279,7 +279,7 @@ A traditional model contains the following stages.
 
 The actual professional engagement also includes preparation, reporting and remediation verification. The sequence above is the traditional attack-oriented phase list specifically reflected in the LPI objective.
 
-## 4.1 Information gathering
+### 4.1 Information gathering
 
 Information gathering is the process of collecting information about a target before attempting exploitation.
 
@@ -346,7 +346,7 @@ Nmap is the principal tool specifically required by this objective.
 
 Active reconnaissance can generate security alerts and may be logged by firewalls, intrusion-detection systems and application servers.
 
-## 4.2 Enumeration
+### 4.2 Enumeration
 
 Enumeration is a more detailed investigation of discovered services and resources.
 
@@ -374,7 +374,7 @@ Questions include\:
 
 Enumeration is more specific than simply discovering open ports.
 
-## 4.3 Gaining access
+### 4.3 Gaining access
 
 This phase validates whether identified vulnerabilities can actually be exploited.
 
@@ -391,7 +391,7 @@ Successful exploitation does not automatically mean the tester should proceed to
 
 The test should stop at the agreed evidence threshold.
 
-## 4.4 Privilege escalation
+### 4.4 Privilege escalation
 
 After gaining an initial foothold, the tester evaluates whether the obtained privileges can be increased.
 
@@ -428,7 +428,7 @@ getcap -r / 2>/dev/null
 
 The objective is to establish whether the security boundary between the initial account and more privileged accounts is effective.
 
-## 4.5 Access maintenance
+### 4.5 Access maintenance
 
 This phase evaluates whether an attacker could retain access after the initial compromise.
 
@@ -444,7 +444,7 @@ In a professional test, persistence should normally be demonstrated with a harml
 
 For example, a controlled test might establish whether an unauthorized SSH public key would be accepted in a disposable environment.
 
-## 4.6 Covering tracks
+### 4.6 Covering tracks
 
 This phase concerns methods attackers may use to conceal their activities.
 
@@ -492,7 +492,7 @@ journalctl -u ssh --since today
 
 ---
 
-# 5\. Nmap — Network Mapper
+## 5\. Nmap — Network Mapper
 
 (Major practical component of objective 335.2)
 
@@ -509,7 +509,7 @@ It is designed to identify\:
 
 Official documentation: [Nmap Reference Guide](https://nmap.org/book/man.html?utm_source=chatgpt.com)\.
 
-## 5.1 Installation
+### 5.1 Installation
 
 Debian and Ubuntu\:
 
@@ -530,7 +530,7 @@ nmap --version
 
 Nmap is also available on Kali Linux.
 
-## 5.2 Basic syntax
+### 5.2 Basic syntax
 
 ```bash
 nmap [scan_type] [options] target
@@ -571,7 +571,7 @@ A target can be\:
 - A network range.
 - A list of targets.
 
-## 5.3 Host discovery
+### 5.3 Host discovery
 
 Host discovery determines which systems appear to be active.
 
@@ -603,7 +603,7 @@ This is useful when firewalls block discovery probes but permit access to specif
 
 However, scanning all ports of a large network with `-Pn` can be unnecessarily expensive.
 
-## 5.4 Port scanning
+### 5.4 Port scanning
 
 Nmap's central function is identifying the state of TCP and UDP ports.
 
@@ -651,7 +651,7 @@ sudo nmap -sS -sU -p T:22,80,443,U:53,123 192.168.10.10
 
 The explicit port specification makes the test more controlled than scanning every TCP and UDP port.
 
-## 5.5 Nmap port states
+### 5.5 Nmap port states
 
 Nmap uses six principal port states.
 
@@ -672,11 +672,11 @@ Likewise, `open` does not necessarily mean that the service is vulnerable.
 
 ---
 
-# 6\. Nmap scan methods
+## 6\. Nmap scan methods
 
 Understanding scan methods is particularly important for the examination.
 
-## 6.1 TCP SYN scan — `-sS`
+### 6.1 TCP SYN scan — `-sS`
 
 ```bash
 sudo nmap -sS 192.168.10.10
@@ -720,7 +720,7 @@ Advantages\:
 
 It generally requires raw-packet privileges.
 
-## 6.2 TCP connect scan — `-sT`
+### 6.2 TCP connect scan — `-sT`
 
 ```bash
 nmap -sT 192.168.10.10
@@ -745,7 +745,7 @@ Disadvantages\:
 
 If you run Nmap as an ordinary user, it may select a TCP connect scan automatically.
 
-## 6.3 UDP scan — `-sU`
+### 6.3 UDP scan — `-sU`
 
 ```bash
 sudo nmap -sU 192.168.10.10
@@ -770,7 +770,7 @@ UDP scanning is frequently slower than TCP scanning because many open UDP servic
 
 Examples of UDP services include DNS, NTP, SNMP and DHCP.
 
-## 6.4 FIN scan — `-sF`
+### 6.4 FIN scan — `-sF`
 
 ```bash
 sudo nmap -sF 192.168.10.10
@@ -788,7 +788,7 @@ Under traditional TCP behavior\:
 
 Therefore, the scan cannot reliably distinguish open from filtered ports.
 
-## 6.5 NULL scan — `-sN`
+### 6.5 NULL scan — `-sN`
 
 ```bash
 sudo nmap -sN 192.168.10.10
@@ -800,7 +800,7 @@ Sends a TCP packet with no control flags set.
 
 The expected behavior is similar to FIN scanning.
 
-## 6.6 Xmas scan — `-sX`
+### 6.6 Xmas scan — `-sX`
 
 ```bash
 sudo nmap -sX 192.168.10.10
@@ -822,7 +822,7 @@ Modern operating systems, stateful firewalls and middleboxes may behave differen
 
 These techniques should not be considered universally reliable or inherently stealthy.
 
-## 6.7 TCP ACK scan — `-sA`
+### 6.7 TCP ACK scan — `-sA`
 
 ```bash
 sudo nmap -sA 192.168.10.10
@@ -845,7 +845,7 @@ This is a common examination trap.
 
 ---
 
-# 7\. Service and version detection
+## 7\. Service and version detection
 
 Finding an open port is only the first step.
 
@@ -882,7 +882,7 @@ Nmap can still identify it as SSH through protocol detection.
 
 Official explanation: [Nmap service detection technique](https://nmap.org/book/vscan-technique.html?utm_source=chatgpt.com)\.
 
-## 7.1 Version-detection intensity
+### 7.1 Version-detection intensity
 
 Nmap supports different version-detection intensities.
 
@@ -918,7 +918,7 @@ nmap -sV --version-all 192.168.10.10
 
 ---
 
-# 8\. Operating-system detection
+## 8\. Operating-system detection
 
 Nmap can attempt to identify the operating system by analyzing how the target responds to specially constructed network probes.
 
@@ -992,7 +992,7 @@ A result such as `Linux 5.x` should be interpreted as a fingerprint-based estima
 
 ---
 
-# 9\. Nmap Scripting Engine — NSE
+## 9\. Nmap Scripting Engine — NSE
 
 (Explicitly required by objective 335.2)
 
@@ -1004,7 +1004,7 @@ They are distributed with Nmap and can also be developed by users.
 
 Official documentation: [Nmap Scripting Engine reference](https://nmap.org/book/nse.html?utm_source=chatgpt.com)\.
 
-## 9.1 NSE script categories
+### 9.1 NSE script categories
 
 Important categories include\:
 
@@ -1029,7 +1029,7 @@ Not all categories are mutually exclusive.
 
 A script can belong to more than one category.
 
-## 9.2 Run default scripts
+### 9.2 Run default scripts
 
 ```bash
 nmap -sC 192.168.10.10
@@ -1051,7 +1051,7 @@ However, do not assume that every default script is completely passive.
 
 Always inspect the script documentation and behavior before running it against sensitive infrastructure.
 
-## 9.3 Run a specific script
+### 9.3 Run a specific script
 
 Example\:
 
@@ -1073,7 +1073,7 @@ nmap --script ssh-hostkey -p 22 192.168.10.10
 
 This retrieves SSH host-key information.
 
-## 9.4 Select scripts by category
+### 9.4 Select scripts by category
 
 ```bash
 nmap --script safe 192.168.10.10
@@ -1103,7 +1103,7 @@ Some vulnerability scripts actively test targets and may have operational conseq
 
 Never assume that a script is harmless merely because it is included in Nmap.
 
-## 9.5 Script arguments
+### 9.5 Script arguments
 
 Some scripts accept additional parameters.
 
@@ -1125,7 +1125,7 @@ nmap --script http-title --script-args http.useragent="Security-Audit" 192.168.1
 
 The available arguments depend on the selected script.
 
-## 9.6 Locate and inspect NSE scripts
+### 9.6 Locate and inspect NSE scripts
 
 Find the installed script directory\:
 
@@ -1169,7 +1169,7 @@ nmap --script-help ssh-hostkey
 
 This is particularly useful when preparing a controlled assessment.
 
-## 9.7 Update NSE scripts
+### 9.7 Update NSE scripts
 
 On Debian and Ubuntu, NSE scripts are normally supplied by the distribution's Nmap package.
 
@@ -1198,13 +1198,13 @@ This distinction is important.
 
 ---
 
-# 10\. Nmap output and reporting
+## 10\. Nmap output and reporting
 
 A professional security assessment must preserve reproducible results.
 
 Nmap supports several output formats.
 
-## Normal output
+### Normal output
 
 ```bash
 nmap -oN scan.txt 192.168.10.10
@@ -1212,7 +1212,7 @@ nmap -oN scan.txt 192.168.10.10
 
 
 
-## XML output
+### XML output
 
 ```bash
 nmap -oX scan.xml 192.168.10.10
@@ -1222,7 +1222,7 @@ nmap -oX scan.xml 192.168.10.10
 
 XML is useful for automated processing and integration with other security tools.
 
-## Grepable output
+### Grepable output
 
 ```bash
 nmap -oG scan.gnmap 192.168.10.10
@@ -1234,7 +1234,7 @@ This is a legacy output format.
 
 It remains relevant for examination familiarity and older scripts, but XML or other structured formats are generally preferable for new automation.
 
-## All formats simultaneously
+### All formats simultaneously
 
 ```bash
 nmap -oA audit-results 192.168.10.10
@@ -1252,7 +1252,7 @@ audit-results.gnmap
 
 
 
-## Timing and performance
+### Timing and performance
 
 Nmap offers six predefined timing templates.
 
@@ -1279,7 +1279,7 @@ A higher timing template generally increases scan speed but may also increase tr
 
 ---
 
-# 11\. Metasploit Framework
+## 11\. Metasploit Framework
 
 (Explicitly required by objective 335.2)
 
@@ -1298,7 +1298,7 @@ It provides\:
 
 Official documentation: [Metasploit — Running Modules](https://docs.metasploit.com/docs/using-metasploit/basics/using-metasploit.html?utm_source=chatgpt.com)\.
 
-## 11.1 Metasploit architecture
+### 11.1 Metasploit architecture
 
 The primary user interface is `msfconsole`\.
 
@@ -1347,7 +1347,7 @@ The database is useful for maintaining information across longer engagements.
 
 However, the framework can also be used without a configured database.
 
-## 11.2 Metasploit module types
+### 11.2 Metasploit module types
 
 This is one of the most important parts of the objective.
 
@@ -1444,7 +1444,7 @@ Evasion modules attempt to avoid detection by security controls.
 
 Their presence is one reason penetration-testing frameworks must be used carefully and within explicitly authorized environments.
 
-## 11.3 Important Metasploit commands
+### 11.3 Important Metasploit commands
 
 Start the framework\:
 
@@ -1538,7 +1538,7 @@ The exact availability and naming of modules can change between Metasploit relea
 
 For exam preparation, understand the architecture and module roles rather than memorizing the availability of individual exploits.
 
-## 11.4 Auxiliary scanner example
+### 11.4 Auxiliary scanner example
 
 The following example performs service-version enumeration against a test SSH service.
 
@@ -1556,7 +1556,7 @@ A typical scanner module uses a target address and port.
 
 The important point is that the module is performing information gathering, not exploiting a vulnerability.
 
-## 11.5 Integration with other security tools
+### 11.5 Integration with other security tools
 
 Metasploit can work with information collected by external tools.
 
@@ -1573,11 +1573,11 @@ This avoids repeating discovery work and provides a more consistent view of the 
 
 ---
 
-# 12\. Kali Linux, Armitage and SET
+## 12\. Kali Linux, Armitage and SET
 
 These three technologies are explicitly named in the LPI objective as awareness-level topics.
 
-## 12.1 Kali Linux
+### 12.1 Kali Linux
 
 
 Kali Linux is a Debian-based distribution designed for penetration testing, security auditing, digital forensics and related security work.
@@ -1612,7 +1612,7 @@ For a professional security environment\:
 
 Kali is a toolkit distribution, not a security guarantee.
 
-## 12.2 Armitage
+### 12.2 Armitage
 
 
 Armitage is a graphical interface for Metasploit.
@@ -1634,7 +1634,7 @@ Its current packaging and compatibility should not be assumed identical across K
 
 Kali's package documentation: [Armitage package information](https://www.kali.org/tools/armitage/?trk=article-ssr-frontend-pulse_little-text-block&utm_source=chatgpt.com)\.
 
-## 12.3 Social Engineer Toolkit — SET
+### 12.3 Social Engineer Toolkit — SET
 
 
 Social Engineer Toolkit (SET) is an open-source framework intended for authorized social-engineering security assessments.
@@ -1655,11 +1655,11 @@ The Kali package documentation identifies the current tool and its installation 
 
 ---
 
-# 13\. Practical laboratory
+## 13\. Practical laboratory
 
 The following labs are designed for a controlled environment.
 
-## Lab assumptions
+### Lab assumptions
 
 Use two isolated virtual machines\:
 
@@ -1690,7 +1690,7 @@ Target:   192.168.56.20
 
 Do not use these example addresses if they conflict with your existing virtual network.
 
-## Lab A — Discover the target
+### Lab A — Discover the target
 
 From the attacker VM\:
 
@@ -1729,7 +1729,7 @@ Questions\:
 - Which are filtered?
 - Does the result match the target firewall configuration?
 
-## Lab B — Identify services
+### Lab B — Identify services
 
 Execute\:
 
@@ -1772,7 +1772,7 @@ dpkg -l | grep -E 'openssh-server|nginx'
 
 
 
-## Lab C — Compare TCP scan methods
+### Lab C — Compare TCP scan methods
 
 Run\:
 
@@ -1813,7 +1813,7 @@ You should be able to identify the difference between\:
 
 The exact logging behavior depends on the application and operating system.
 
-## Lab D — NSE discovery
+### Lab D — NSE discovery
 
 Run\:
 
@@ -1857,7 +1857,7 @@ Identify\:
 - Whether it performs intrusive actions.
 - Which ports it targets.
 
-## Lab E — Metasploit reconnaissance
+### Lab E — Metasploit reconnaissance
 
 Install Metasploit in your dedicated test environment if necessary.
 
@@ -1893,9 +1893,9 @@ No exploitation is required for this exercise.
 
 ---
 
-# 14\. Troubleshooting Nmap
+## 14\. Troubleshooting Nmap
 
-## Scenario 1 — Nmap reports every host as down
+### Scenario 1 — Nmap reports every host as down
 
 Command\:
 
@@ -1943,7 +1943,7 @@ nmap -Pn 192.168.56.20
 
 If this works, host discovery was likely the problem rather than complete network inaccessibility.
 
-## Scenario 2 — Nmap reports a port as filtered
+### Scenario 2 — Nmap reports a port as filtered
 
 Example\:
 
@@ -1971,7 +1971,7 @@ For example, compare scanning from\:
 
 This helps determine where filtering occurs.
 
-## Scenario 3 — Nmap reports an unexpected service version
+### Scenario 3 — Nmap reports an unexpected service version
 
 Possible explanations\:
 
@@ -2008,7 +2008,7 @@ Note that `sshd -V` writes version information to standard error on common OpenS
 
 Compare the scanner's results with the installed package version and security advisories.
 
-## Scenario 4 — OS detection is inaccurate
+### Scenario 4 — OS detection is inaccurate
 
 Possible causes\:
 
@@ -2030,7 +2030,7 @@ The option increases the willingness to provide a best-guess identification.
 
 It does not guarantee accuracy.
 
-## Scenario 5 — NSE script produces unexpected results
+### Scenario 5 — NSE script produces unexpected results
 
 Inspect\:
 
@@ -2060,9 +2060,9 @@ Remember that this rebuilds the local script database, not the Nmap installation
 
 ---
 
-# 15\. Key facts and examination terminology
+## 15\. Key facts and examination terminology
 
-## Penetration-testing methodology
+### Penetration-testing methodology
 
 | Term | Meaning |
 |--------|--------|
@@ -2074,7 +2074,7 @@ Remember that this rebuilds the local script database, not the Nmap installation
 | Persistence | Maintaining access over time |
 | Covering tracks | Concealing evidence of activity |
 
-## Nmap options
+### Nmap options
 
 | Option | Meaning |
 |--------|--------|
@@ -2100,7 +2100,7 @@ Remember that this rebuilds the local script database, not the Nmap installation
 | `-oG` | Grepable output |
 | `-oA` | Save all principal output formats |
 
-## Metasploit module types
+### Metasploit module types
 
 | Type | Key function |
 |--------|--------|
@@ -2114,7 +2114,7 @@ Remember that this rebuilds the local script database, not the Nmap installation
 
 ---
 
-# 16\. Exam-style questions
+## 16\. Exam-style questions
 
 These questions are original practice questions, not official LPI examination questions.
 
@@ -2122,7 +2122,7 @@ These questions are original practice questions, not official LPI examination qu
 
 ---
 
-# 17\. Authoritative references and further reading
+## 17\. Authoritative references and further reading
 
 The following documentation is particularly relevant to the practical aspects of this objective.
 
@@ -2154,7 +2154,7 @@ The following documentation is particularly relevant to the practical aspects of
 
 ---
 
-# Progress
+## Progress
 
 **Topic 335 — Threats and Vulnerability Assessment**
 
