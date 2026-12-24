@@ -38,6 +38,53 @@ jobs:
         with:
           path: site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact visibility
+        uses: actions/github-script@v8
+        env:
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        with:
+          script: |
+            // deploy-pages lists artifacts through the Actions results service, not the REST API.
+            const token = process.env.ACTIONS_RUNTIME_TOKEN;
+            const resultsUrl = process.env.ACTIONS_RESULTS_URL;
+            if (!token || !resultsUrl) {
+              throw new Error('Actions artifact service credentials are unavailable');
+            }
+            const claims = JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString());
+            const scope = claims.scp?.split(' ').find(value => value.startsWith('Actions.Results:'));
+            const parts = scope?.split(':');
+            if (parts?.length !== 3 || !parts[1] || !parts[2]) {
+              throw new Error('Actions artifact service scope is invalid');
+            }
+            const url = new URL('/twirp/github.actions.results.api.v1.ArtifactService/ListArtifacts', resultsUrl);
+            for (let attempt = 0; attempt <= 12; attempt++) {
+              const response = await fetch(url, {
+                method: 'POST',
+                headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+                body: JSON.stringify({ workflowRunBackendId: parts[1], workflowJobRunBackendId: parts[2] }),
+                signal: AbortSignal.timeout(10000)
+              });
+              if (!response.ok) {
+                throw new Error(`Artifact listing failed with HTTP ${response.status}`);
+              }
+              const result = await response.json();
+              if (result.artifacts !== undefined && !Array.isArray(result.artifacts)) {
+                throw new Error('Artifact listing returned an invalid response');
+              }
+              const matches = (result.artifacts || []).filter(artifact => artifact.name === process.env.ARTIFACT_NAME);
+              if (matches.length === 1) {
+                core.info(`Pages artifact ${process.env.ARTIFACT_NAME} is visible`);
+                return;
+              }
+              if (matches.length > 1) {
+                throw new Error(`Multiple artifacts named ${process.env.ARTIFACT_NAME} found`);
+              }
+              if (attempt < 12) {
+                core.info('Pages artifact not yet visible; retrying in 10 seconds');
+                await new Promise(resolve => setTimeout(resolve, 10000));
+              }
+            }
+            throw new Error(`Pages artifact ${process.env.ARTIFACT_NAME} was not visible after 120 seconds`);
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5.0.1
