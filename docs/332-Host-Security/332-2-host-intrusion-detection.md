@@ -2299,9 +2299,9 @@ Do not accept the local database as trusted merely because AIDE can read it.
 
 ---
 
-## 18\. Exam-style questions
+## 18. Exam-style questions
 
-Try to answer each question before reading the explanation.
+Try to answer before looking at the explanation.
 
 ### Question 1
 
@@ -2315,9 +2315,10 @@ C. `auditd`
 
 D. `auditctl`
 
-**Answer: B — ausearch**
+??? success "Reveal Answer"
+    **Answer: B — ausearch**
 
-`ausearch` searches the audit logs. `aureport` generates summaries, while `auditctl` manages audit configuration and rules.
+    `ausearch` searches the audit logs. `aureport` generates summaries, while `auditctl` manages audit configuration and rules.
 
 ### Question 2
 
@@ -2337,9 +2338,10 @@ C. Enables immutable audit configuration.
 
 D. Rotates the audit log.
 
-**Answer: C — Immutable audit mode**
+??? success "Reveal Answer"
+    **Answer: C — Immutable audit mode**
 
-The audit subsystem remains enabled and its configuration cannot be changed until reboot.
+    The audit subsystem remains enabled and its configuration cannot be changed until reboot.
 
 ### Question 3
 
@@ -2353,9 +2355,10 @@ C. `rkhunter --check`
 
 D. `rkhunter --clean`
 
-**Answer: B — rkhunter --propupd**
+??? success "Reveal Answer"
+    **Answer: B — rkhunter --propupd**
 
-`--propupd` updates the stored properties of monitored files. It should only be used after changes have been verified as legitimate.
+    `--propupd` updates the stored properties of monitored files. It should only be used after changes have been verified as legitimate.
 
 ### Question 4
 
@@ -2369,9 +2372,10 @@ C. AIDE
 
 D. `pam_tty_audit.so`
 
-**Answer: C — AIDE**
+??? success "Reveal Answer"
+    **Answer: C — AIDE**
 
-AIDE compares current filesystem attributes with a stored baseline database.
+    AIDE compares current filesystem attributes with a stored baseline database.
 
 ### Question 5
 
@@ -2385,9 +2389,10 @@ C. `rpm --checksig`
 
 D. `rpm --rebuilddb`
 
-**Answer: A — rpm -Va**
+??? success "Reveal Answer"
+    **Answer: A — rpm -Va**
 
-`rpm -Va` verifies installed package files. `rpm --checksig` checks the signature and digest information of an RPM package file.
+    `rpm -Va` verifies installed package files. `rpm --checksig` checks the signature and digest information of an RPM package file.
 
 ### Question 6
 
@@ -2401,9 +2406,10 @@ C. Verify package checksums.
 
 D. Detect kernel rootkits.
 
-**Answer: B — Terminal input auditing**
+??? success "Reveal Answer"
+    **Answer: B — Terminal input auditing**
 
-It can record terminal input through PAM. This creates privacy and sensitive-data handling concerns.
+    It can record terminal input through PAM. This creates privacy and sensitive-data handling concerns.
 
 ### Question 7
 
@@ -2417,9 +2423,10 @@ C. It compares current filesystem attributes with a stored baseline.
 
 D. It provides kernel-level real-time malware prevention.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-AIDE is an integrity-monitoring tool. It detects differences but does not prevent them or identify an attacker automatically.
+    AIDE is an integrity-monitoring tool. It detects differences but does not prevent them or identify an attacker automatically.
 
 ### Question 8
 
@@ -2433,9 +2440,10 @@ C. A replacement for the Linux Audit kernel subsystem.
 
 D. A file-integrity database.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-OpenSCAP supports machine-readable security assessment and compliance workflows using SCAP content such as XCCDF and OVAL.
+    OpenSCAP supports machine-readable security assessment and compliance workflows using SCAP content such as XCCDF and OVAL.
 
 ### Question 9
 
@@ -2449,9 +2457,10 @@ C. A sufficiently privileged attacker may replace both monitored files and the b
 
 D. AIDE only works with RPM.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-An attacker with root access may tamper with AIDE, its configuration and its database. Protecting a reference copy outside the monitored host strengthens the trust model.
+    An attacker with root access may tamper with AIDE, its configuration and its database. Protecting a reference copy outside the monitored host strengthens the trust model.
 
 ### Question 10
 
@@ -2465,11 +2474,12 @@ C. `aureport`
 
 D. `oscap`
 
-**Answer: A — debsums**
+??? success "Reveal Answer"
+    **Answer: A — debsums**
 
-`debsums` checks Debian package files against available MD5 checksum information. It is useful for detecting changes but does not provide a complete trusted-chain verification by itself.
+    `debsums` checks Debian package files against available MD5 checksum information. It is useful for detecting changes but does not provide a complete trusted-chain verification by itself.
 
----
+    ---
 
 ## 19\. Authoritative references
 

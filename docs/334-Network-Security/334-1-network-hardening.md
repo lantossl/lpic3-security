@@ -1814,7 +1814,9 @@ iw dev
 
 ---
 
-## 14\. Exam-style questions
+## 14. Exam-style questions
+
+Try to answer before looking at the explanation.
 
 ### Question 1
 
@@ -1828,9 +1830,10 @@ C. WEP
 
 D. EAP-MD5
 
-**Answer: B — SAE**
+??? success "Reveal Answer"
+    **Answer: B — SAE**
 
-SAE is a password-authenticated key exchange mechanism used by WPA3-Personal. It improves resistance to offline password-guessing attacks compared with traditional WPA2-Personal PSK authentication.
+    SAE is a password-authenticated key exchange mechanism used by WPA3-Personal. It improves resistance to offline password-guessing attacks compared with traditional WPA2-Personal PSK authentication.
 
 ### Question 2
 
@@ -1844,9 +1847,10 @@ C. Router, firewall, proxy
 
 D. Client, CA, OCSP responder
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-The supplicant requests network access, the authenticator controls access, and the authentication server performs the authentication decision.
+    The supplicant requests network access, the authenticator controls access, and the authentication server performs the authentication decision.
 
 ### Question 3
 
@@ -1860,9 +1864,10 @@ C. 443 and 444
 
 D. 500 and 4500
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-UDP 1812 is used for authentication and UDP 1813 for accounting. UDP 3799 is commonly used for Dynamic Authorization.
+    UDP 1812 is used for authentication and UDP 1813 for accounting. UDP 3799 is commonly used for Dynamic Authorization.
 
 ### Question 4
 
@@ -1876,9 +1881,10 @@ C. The client's filesystem permissions.
 
 D. The server's default route metric.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-FreeRADIUS must recognize the requesting device as an authorized client. Its source address must match the configured client definition.
+    FreeRADIUS must recognize the requesting device as an authorized client. Its source address must match the configured client definition.
 
 ### Question 5
 
@@ -1892,9 +1898,10 @@ C. `icmp6`
 
 D. `tcp port 1812`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-DHCPv4 uses UDP ports 67 and 68.
+    DHCPv4 uses UDP ports 67 and 68.
 
 ### Question 6
 
@@ -1908,9 +1915,10 @@ C. Display filters permanently delete packets.
 
 D. Capture filters are only available in Wireshark's GUI.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Capture filters use libpcap/BPF syntax. Display filters use Wireshark's own protocol-field filtering language.
+    Capture filters use libpcap/BPF syntax. Display filters use Wireshark's own protocol-field filtering language.
 
 ### Question 7
 
@@ -1924,9 +1932,10 @@ C. 135
 
 D. 136
 
-**Answer: B — 134**
+??? success "Reveal Answer"
+    **Answer: B — 134**
 
-Type 133 is Router Solicitation, type 134 is Router Advertisement, type 135 is Neighbor Solicitation, and type 136 is Neighbor Advertisement.
+    Type 133 is Router Solicitation, type 134 is Router Advertisement, type 135 is Neighbor Solicitation, and type 136 is Neighbor Advertisement.
 
 ### Question 8
 
@@ -1940,9 +1949,10 @@ C. Replace DNS.
 
 D. Prevent all IPv6 traffic.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-DHCP snooping is a Layer 2 switch feature that distinguishes trusted and untrusted ports and can block unauthorized DHCP server responses.
+    DHCP snooping is a Layer 2 switch feature that distinguishes trusted and untrusted ports and can block unauthorized DHCP server responses.
 
 ### Question 9
 
@@ -1956,9 +1966,10 @@ C. Disable IPv6 Neighbor Discovery.
 
 D. Replace DHCPv6.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-RA Guard helps prevent unauthorized devices from advertising themselves as IPv6 routers. It must be implemented with attention to IPv6 extension headers and fragmentation.
+    RA Guard helps prevent unauthorized devices from advertising themselves as IPv6 routers. It must be implemented with attention to IPv6 extension headers and fragmentation.
 
 ### Question 10
 
@@ -1972,11 +1983,12 @@ C. It replaces the Linux routing subsystem.
 
 D. It is a DHCP server.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Kismet is a wireless monitoring and intrusion-detection tool. Raw 802.11 packet capture normally requires monitor-mode-capable hardware and driver support.
+    Kismet is a wireless monitoring and intrusion-detection tool. Raw 802.11 packet capture normally requires monitor-mode-capable hardware and driver support.
 
----
+    ---
 
 ## 15\. Authoritative references
 

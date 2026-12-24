@@ -1816,9 +1816,9 @@ And verify the kernel interface directly.
 
 ---
 
-## 16\. Exam-style questions
+## 16. Exam-style questions
 
-Try to answer before reading the explanation.
+Try to answer before looking at the explanation.
 
 ### Question 1
 
@@ -1832,9 +1832,10 @@ C. A soft limit is permanent; a hard limit is temporary.
 
 D. A hard limit only applies to CPU usage.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-A process can generally raise its soft limit up to its hard limit, but cannot raise the hard limit without the appropriate privilege.
+    A process can generally raise its soft limit up to its hard limit, but cannot raise the hard limit without the appropriate privilege.
 
 ### Question 2
 
@@ -1848,9 +1849,10 @@ C. `pam_env.so`
 
 D. `pam_systemd.so`
 
-**Answer: B — pam\_limits.so**
+??? success "Reveal Answer"
+    **Answer: B — pam\_limits.so**
 
-The module applies resource limits during PAM session establishment.
+    The module applies resource limits during PAM session establishment.
 
 ### Question 3
 
@@ -1864,9 +1866,10 @@ C. It replaces the Linux process model.
 
 D. It only supports CPU accounting.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Cgroup v2 provides a unified hierarchy with a consistent interface for resource control.
+    Cgroup v2 provides a unified hierarchy with a consistent interface for resource control.
 
 ### Question 4
 
@@ -1880,9 +1883,10 @@ C. `pids.max`
 
 D. `io.max`
 
-**Answer: C — pids.max**
+??? success "Reveal Answer"
+    **Answer: C — pids.max**
 
-The PIDs controller limits the number of tasks, including threads, in the cgroup and its descendants.
+    The PIDs controller limits the number of tasks, including threads, in the cgroup and its descendants.
 
 ### Question 5
 
@@ -1896,9 +1900,10 @@ C. The number of CPU cores available.
 
 D. The maximum CPU temperature.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`CPUWeight` is a relative scheduling weight. `CPUQuota` is used for a CPU bandwidth limit.
+    `CPUWeight` is a relative scheduling weight. `CPUQuota` is used for a CPU bandwidth limit.
 
 ### Question 6
 
@@ -1912,9 +1917,10 @@ C. Slice
 
 D. Timer
 
-**Answer: C — Slice**
+??? success "Reveal Answer"
+    **Answer: C — Slice**
 
-Slices provide the hierarchy used to group and apply aggregate resource policies to services and scopes.
+    Slices provide the hierarchy used to group and apply aggregate resource policies to services and scopes.
 
 ### Question 7
 
@@ -1928,9 +1934,10 @@ C. A scope can only control CPU usage.
 
 D. There is no functional difference.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-A service is managed as a service lifecycle by systemd. A scope groups externally created processes under systemd's resource-management hierarchy.
+    A service is managed as a service lifecycle by systemd. A scope groups externally created processes under systemd's resource-management hierarchy.
 
 ### Question 8
 
@@ -1952,9 +1959,10 @@ C. It can use 150 CPU cores.
 
 D. It receives 150% of every CPU on the host.
 
-**Answer: A**
+??? success "Reveal Answer"
+    **Answer: A**
 
-The quota represents CPU time relative to one CPU. It does not pin the service to particular cores.
+    The quota represents CPU time relative to one CPU. It does not pin the service to particular cores.
 
 ### Question 9
 
@@ -1968,9 +1976,10 @@ C. `ulimit -a`
 
 D. `cgmanager`
 
-**Answer: B — systemd-cgls**
+??? success "Reveal Answer"
+    **Answer: B — systemd-cgls**
 
-`systemd-cgls` displays the cgroup tree. `systemd-cgtop` provides a dynamic resource-usage view.
+    `systemd-cgls` displays the cgroup tree. `systemd-cgtop` provides a dynamic resource-usage view.
 
 ### Question 10
 
@@ -1984,11 +1993,12 @@ C. `MemoryMax` only limits swap.
 
 D. `MemoryHigh` limits the number of processes.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`MemoryHigh` applies memory pressure and reclaim behaviour when exceeded. `MemoryMax` establishes the hard maximum.
+    `MemoryHigh` applies memory pressure and reclaim behaviour when exceeded. `MemoryMax` establishes the hard maximum.
 
----
+    ---
 
 ## 17\. Authoritative references
 

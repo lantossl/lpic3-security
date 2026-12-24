@@ -1244,16 +1244,19 @@ For DNS-01, investigate the TXT record, DNS propagation, stale records and API p
 
 ## 15. Exam-style questions
 
-Try answering these before reading the explanations.
+Try to answer before looking at the explanation.
 
 ### Question 1
 
 Which statement best describes the purpose of an X.509 certificate?
 
-A. It encrypts the private key of the certificate subject.  
-B. It binds an identity to a public key and carries an issuer's signature.  
-C. It stores the complete certificate chain and all private keys.  
-D. It proves that the subject's computer is free of malware.  
+A. It encrypts the private key of the certificate subject.
+
+B. It binds an identity to a public key and carries an issuer's signature.
+
+C. It stores the complete certificate chain and all private keys.
+
+D. It proves that the subject's computer is free of malware.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1264,10 +1267,13 @@ D. It proves that the subject's computer is free of malware.
 
 Which extension identifies whether a certificate may act as a CA?
 
-A. Subject Alternative Name  
-B. Extended Key Usage  
-C. Basic Constraints  
-D. Authority Information Access  
+A. Subject Alternative Name
+
+B. Extended Key Usage
+
+C. Basic Constraints
+
+D. Authority Information Access
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1278,10 +1284,13 @@ D. Authority Information Access
 
 A server certificate contains `CN=www.example.test`, but no SAN extension. What is the correct modern operational approach?
 
-A. Rely on the CN because it always takes precedence.  
-B. Add the required DNS identity to SAN.  
-C. Add the DNS name to Key Usage.  
-D. Add the root CA name to SAN.  
+A. Rely on the CN because it always takes precedence.
+
+B. Add the required DNS identity to SAN.
+
+C. Add the DNS name to Key Usage.
+
+D. Add the root CA name to SAN.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1292,10 +1301,13 @@ D. Add the root CA name to SAN.
 
 What does successful CSR signature verification establish?
 
-A. The requester owns the requested domain.  
-B. The requester is authorised by the organisation.  
-C. The CSR was signed using the private key corresponding to its public key.  
-D. The CA has already issued a valid certificate.  
+A. The requester owns the requested domain.
+
+B. The requester is authorised by the organisation.
+
+C. The CSR was signed using the private key corresponding to its public key.
+
+D. The CA has already issued a valid certificate.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1306,10 +1318,13 @@ D. The CA has already issued a valid certificate.
 
 Which PKCS standard is associated with a certificate signing request?
 
-A. PKCS#1  
-B. PKCS#7  
-C. PKCS#10  
-D. PKCS#12  
+A. PKCS#1
+
+B. PKCS#7
+
+C. PKCS#10
+
+D. PKCS#12
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1320,10 +1335,13 @@ D. PKCS#12
 
 Which statement about a self-signed root certificate is correct?
 
-A. It is trusted by every Linux distribution automatically.  
-B. It is trusted because its issuer and subject are identical.  
-C. It becomes a trust anchor when explicitly trusted by the relying party.  
-D. It cannot issue intermediate certificates.  
+A. It is trusted by every Linux distribution automatically.
+
+B. It is trusted because its issuer and subject are identical.
+
+C. It becomes a trust anchor when explicitly trusted by the relying party.
+
+D. It cannot issue intermediate certificates.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1334,10 +1352,13 @@ D. It cannot issue intermediate certificates.
 
 Which OpenSSL command generates a CRL using a configured CA?
 
-A. `openssl req -gencrl`  
-B. `openssl ca -gencrl`  
-C. `openssl x509 -revoke`  
-D. `openssl verify -gencrl`  
+A. `openssl req -gencrl`
+
+B. `openssl ca -gencrl`
+
+C. `openssl x509 -revoke`
+
+D. `openssl verify -gencrl`
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1348,10 +1369,13 @@ D. `openssl verify -gencrl`
 
 What is the principal difference between CRL and OCSP?
 
-A. CRL is for RSA certificates; OCSP is for EC certificates.  
-B. CRL publishes a signed list of revoked certificates; OCSP provides an online certificate status response.  
-C. CRL is used only by browsers; OCSP is used only by servers.  
-D. CRL validates hostnames; OCSP validates IP addresses.  
+A. CRL is for RSA certificates; OCSP is for EC certificates.
+
+B. CRL publishes a signed list of revoked certificates; OCSP provides an online certificate status response.
+
+C. CRL is used only by browsers; OCSP is used only by servers.
+
+D. CRL validates hostnames; OCSP validates IP addresses.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1362,10 +1386,13 @@ D. CRL validates hostnames; OCSP validates IP addresses.
 
 Which ACME challenge is normally required for wildcard certificate issuance?
 
-A. HTTP-01  
-B. DNS-01  
-C. TLS-ALPN-01  
-D. OCSP-01  
+A. HTTP-01
+
+B. DNS-01
+
+C. TLS-ALPN-01
+
+D. OCSP-01
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1376,10 +1403,13 @@ D. OCSP-01
 
 Which statement about Certificate Transparency is correct?
 
-A. CT replaces certificate chain validation.  
-B. CT logs issue certificates on behalf of CAs.  
-C. CT makes publicly trusted certificate issuance more observable through auditable logs.  
-D. CT automatically revokes certificates that domain owners do not recognise.  
+A. CT replaces certificate chain validation.
+
+B. CT logs issue certificates on behalf of CAs.
+
+C. CT makes publicly trusted certificate issuance more observable through auditable logs.
+
+D. CT automatically revokes certificates that domain owners do not recognise.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1388,7 +1418,9 @@ D. CT automatically revokes certificates that domain owners do not recognise.
 
 ---
 
-> Fill-in-the-Blank Questions
+---
+
+### Fill-in-the-Blank Questions
 
 ### Question 11
 Which OpenSSL subcommand is used to manage an active CA database and revoke issued certificates?
@@ -1409,7 +1441,6 @@ Which X.509v3 extension must contain `CA:TRUE` for a certificate to sign other s
     **Answer:** `basicConstraints`
 
 ---
-
 ## 16. Authoritative references
 
 These are useful references for deeper study and command-level verification:

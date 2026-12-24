@@ -1447,7 +1447,9 @@ Do not simply switch to enforcing mode on a system whose filesystems have not be
 
 ---
 
-## 19\. Exam-style questions
+## 19. Exam-style questions
+
+Try to answer before looking at the explanation.
 
 ### Question 1
 
@@ -1461,9 +1463,10 @@ C. POSIX ACL
 
 D. Linux capabilities
 
-**Answer: B — Type Enforcement**
+??? success "Reveal Answer"
+    **Answer: B — Type Enforcement**
 
-Type Enforcement defines which process domains can perform specified operations on object types.
+    Type Enforcement defines which process domains can perform specified operations on object types.
 
 ### Question 2
 
@@ -1477,13 +1480,14 @@ C. Domain, capability, inode, mount
 
 D. User, group, owner, permission
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-A typical context follows the syntax\:
+    A typical context follows the syntax\:
 
-```
-user:role:type:level
-```
+    ```
+    user:role:type:level
+    ```
 
 
 
@@ -1499,9 +1503,10 @@ C. Apache cannot use supplementary groups.
 
 D. SELinux overrides all DAC permissions.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-SELinux may deny access even when DAC allows it. SELinux does not override DAC denials.
+    SELinux may deny access even when DAC allows it. SELinux does not override DAC denials.
 
 ### Question 4
 
@@ -1515,9 +1520,10 @@ C. `semanage fcontext`
 
 D. `setenforce`
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-`semanage fcontext` defines persistent file-context mappings. `restorecon` applies them.
+    `semanage fcontext` defines persistent file-context mappings. `restorecon` applies them.
 
 ### Question 5
 
@@ -1531,9 +1537,10 @@ C. Enforcing only checks DAC.
 
 D. Permissive disables the audit subsystem.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Permissive mode is useful for diagnostics and policy development, but is not equivalent to disabling SELinux.
+    Permissive mode is useful for diagnostics and policy development, but is not equivalent to disabling SELinux.
 
 ### Question 6
 
@@ -1547,9 +1554,10 @@ C. `getfacl -Z`
 
 D. `stat -Z`
 
-**Answer: A**
+??? success "Reveal Answer"
+    **Answer: A**
 
-`id -Z` displays the current process security context. `ps -eZ` is useful for inspecting many processes.
+    `id -Z` displays the current process security context. `ps -eZ` is useful for inspecting many processes.
 
 ### Question 7
 
@@ -1563,9 +1571,10 @@ C. It replaces the Linux DAC permission system.
 
 D. It is a filesystem.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-AppArmor uses profiles that specify allowed access to paths and other resources.
+    AppArmor uses profiles that specify allowed access to paths and other resources.
 
 ### Question 8
 
@@ -1579,9 +1588,10 @@ C. To disable DAC.
 
 D. To change file ownership recursively.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Booleans provide a controlled way to enable or disable selected policy features without creating an entirely new policy module.
+    Booleans provide a controlled way to enable or disable selected policy features without creating an entirely new policy module.
 
 ### Question 9
 
@@ -1595,9 +1605,10 @@ C. The file has no owner.
 
 D. The sticky bit overrides SELinux.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Use `semanage fcontext` to create a persistent mapping, then `restorecon` to apply it.
+    Use `semanage fcontext` to create a persistent mapping, then `restorecon` to apply it.
 
 ### Question 10
 
@@ -1611,11 +1622,12 @@ C. `restorecon`
 
 D. `semanage login`
 
-**Answer: A — audit2why**
+??? success "Reveal Answer"
+    **Answer: A — audit2why**
 
-`audit2why` analyses AVC denials and helps explain why an operation was blocked. `audit2allow` has a different purpose: generating policy rules.
+    `audit2why` analyses AVC denials and helps explain why an operation was blocked. `audit2allow` has a different purpose: generating policy rules.
 
----
+    ---
 
 ## 20\. Authoritative references
 

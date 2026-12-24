@@ -1963,11 +1963,9 @@ Identify which component owns the firewall configuration before changing persist
 
 ---
 
-## 18\. Exam-style questions
+## 18. Exam-style questions
 
-Try answering these before reading the explanations.
-
-**Knowledge check** (/10 answered)
+Try to answer before looking at the explanation.
 
 ---
 

@@ -1476,9 +1476,11 @@ Verify both feed download and component processing.
 
 ---
 
-## 13\. Exam-style questions
+## 13. Exam-style questions
 
-#### Question 1
+Try to answer before looking at the explanation.
+
+### Question 1
 
 Which of the following is primarily used for bandwidth and network traffic monitoring?
 
@@ -1490,11 +1492,12 @@ C. FreeRADIUS
 
 D. AIDE
 
-**Answer: B — ntopng**
+??? success "Reveal Answer"
+    **Answer: B — ntopng**
 
-ntopng monitors network traffic and provides statistics about hosts, protocols, flows and throughput. OpenVAS is a vulnerability scanner, FreeRADIUS provides AAA, and AIDE is a host integrity-monitoring tool.
+    ntopng monitors network traffic and provides statistics about hosts, protocols, flows and throughput. OpenVAS is a vulnerability scanner, FreeRADIUS provides AAA, and AIDE is a host integrity-monitoring tool.
 
-#### Question 2
+### Question 2
 
 What is the primary difference between an IDS and an IPS?
 
@@ -1506,11 +1509,12 @@ C. IDS monitors only UDP; IPS monitors only TCP.
 
 D. IDS is host-based; IPS is always network-based.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-An IDS primarily detects and reports suspicious activity. An IPS can actively prevent traffic from reaching its destination.
+    An IDS primarily detects and reports suspicious activity. An IPS can actively prevent traffic from reaching its destination.
 
-#### Question 3
+### Question 3
 
 Which part of a Snort rule specifies the action, protocol, source, destination and direction?
 
@@ -1522,11 +1526,12 @@ C. Rule SID.
 
 D. Rule revision.
 
-**Answer: A**
+??? success "Reveal Answer"
+    **Answer: A**
 
-The header determines the traffic to which the rule applies and the action to take. The body contains detection options and metadata.
+    The header determines the traffic to which the rule applies and the action to take. The body contains detection options and metadata.
 
-#### Question 4
+### Question 4
 
 What is the purpose of the `sid` option in a Snort rule?
 
@@ -1538,11 +1543,12 @@ C. Specify the TCP sequence number.
 
 D. Specify the destination interface.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-SID means signature identifier. It uniquely identifies a rule within the applicable rule set.
+    SID means signature identifier. It uniquely identifies a rule within the applicable rule set.
 
-#### Question 5
+### Question 5
 
 Which configuration technology is used by Snort 3?
 
@@ -1554,11 +1560,12 @@ C. Lua.
 
 D. TOML.
 
-**Answer: C — Lua**
+??? success "Reveal Answer"
+    **Answer: C — Lua**
 
-Snort 3 uses Lua-based configuration, unlike the traditional Snort 2 configuration model.
+    Snort 3 uses Lua-based configuration, unlike the traditional Snort 2 configuration model.
 
-#### Question 6
+### Question 6
 
 Which tool is explicitly associated with historical Snort rule management?
 
@@ -1570,11 +1577,12 @@ C. rkhunter.
 
 D. auditctl.
 
-**Answer: A — PulledPork**
+??? success "Reveal Answer"
+    **Answer: A — PulledPork**
 
-PulledPork is a historical Snort rule-management tool used to download and process rule sets.
+    PulledPork is a historical Snort rule-management tool used to download and process rule sets.
 
-#### Question 7
+### Question 7
 
 What does NASL stand for in the OpenVAS ecosystem?
 
@@ -1586,11 +1594,12 @@ C. Network Application Scanning Library.
 
 D. Network Authentication Security Language.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-NASL is the scripting language historically used for writing network vulnerability tests in the OpenVAS ecosystem.
+    NASL is the scripting language historically used for writing network vulnerability tests in the OpenVAS ecosystem.
 
-#### Question 8
+### Question 8
 
 What is the purpose of vulnerability-test feed synchronization?
 
@@ -1602,11 +1611,12 @@ C. Replace the scanner database with a backup.
 
 D. Encrypt all network connections.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-Greenbone feeds provide vulnerability tests and related security information, including CVE and CPE data and management objects. The downloaded information must also be processed by the relevant components.
+    Greenbone feeds provide vulnerability tests and related security information, including CVE and CPE data and management objects. The downloaded information must also be processed by the relevant components.
 
-#### Question 9
+### Question 9
 
 Which protocol is standardized for exporting IP flow information?
 
@@ -1618,11 +1628,12 @@ C. RADIUS.
 
 D. SNMPv1.
 
-**Answer: A — IPFIX**
+??? success "Reveal Answer"
+    **Answer: A — IPFIX**
 
-IPFIX is the IETF-standardized IP Flow Information Export protocol. It supports the export of network flow records.
+    IPFIX is the IETF-standardized IP Flow Information Export protocol. It supports the export of network flow records.
 
-#### Question 10
+### Question 10
 
 A vulnerability scanner reports no vulnerabilities on an outdated server. What is the most appropriate conclusion?
 
@@ -1634,11 +1645,12 @@ C. Verify feed freshness, scan configuration, target reachability and detection 
 
 D. Disable the firewall.
 
-**Answer: C**
+??? success "Reveal Answer"
+    **Answer: C**
 
-A scan result depends on the scanner's data, configuration, visibility and detection capabilities. An empty report does not prove the absence of vulnerabilities.
+    A scan result depends on the scanner's data, configuration, visibility and detection capabilities. An empty report does not prove the absence of vulnerabilities.
 
----
+    ---
 
 ## 14\. Authoritative documentation
 

@@ -1869,11 +1869,9 @@ A sudden CPU increase is not sufficient evidence of malware. Establish a baselin
 
 ---
 
-## 18\. Exam-style questions
+## 18. Exam-style questions
 
-Try answering these questions before revealing the explanations.
-
-**Knowledge check** (/10 answered)
+Try to answer before looking at the explanation.
 
 ---
 

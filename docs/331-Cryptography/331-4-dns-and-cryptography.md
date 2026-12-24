@@ -2005,10 +2005,13 @@ Try to answer before reading the explanations.
 
 Which DNSSEC record is normally published in a parent zone to authenticate a delegated child zone's DNSKEY?
 
-A. RRSIG  
-B. DNSKEY  
-C. DS  
-D. NSEC3PARAM  
+A. RRSIG
+
+B. DNSKEY
+
+C. DS
+
+D. NSEC3PARAM
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -2019,10 +2022,13 @@ D. NSEC3PARAM
 
 Which record contains the digital signature over a DNS RRset?
 
-A. DNSKEY  
-B. RRSIG  
-C. DS  
-D. CAA  
+A. DNSKEY
+
+B. RRSIG
+
+C. DS
+
+D. CAA
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -2033,10 +2039,13 @@ D. CAA
 
 What is the primary purpose of a KSK?
 
-A. Encrypt DNS queries.  
-B. Sign ordinary A and MX records only.  
-C. Sign the DNSKEY RRset.  
-D. Authenticate zone transfers using a shared secret.  
+A. Encrypt DNS queries.
+
+B. Sign ordinary A and MX records only.
+
+C. Sign the DNSKEY RRset.
+
+D. Authenticate zone transfers using a shared secret.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -2047,10 +2056,13 @@ D. Authenticate zone transfers using a shared secret.
 
 What does the DNSSEC DO bit indicate?
 
-A. The DNS response is authenticated.  
-B. The client requests DNSSEC records.  
-C. The resolver has disabled DNSSEC.  
-D. The DNS message is encrypted.  
+A. The DNS response is authenticated.
+
+B. The client requests DNSSEC records.
+
+C. The resolver has disabled DNSSEC.
+
+D. The DNS message is encrypted.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -2061,10 +2073,13 @@ D. The DNS message is encrypted.
 
 What is the principal purpose of NSEC3?
 
-A. Encrypt DNS responses.  
-B. Provide authenticated denial of existence using hashed owner names.  
-C. Authenticate zone transfers.  
-D. Publish certificate authority authorisation policies.  
+A. Encrypt DNS responses.
+
+B. Provide authenticated denial of existence using hashed owner names.
+
+C. Authenticate zone transfers.
+
+D. Publish certificate authority authorisation policies.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -2075,10 +2090,13 @@ D. Publish certificate authority authorisation policies.
 
 Which BIND utility traditionally generates DNSSEC key pairs?
 
-A. `rndc`  
-B. `dnssec-keygen`  
-C. `dnssec-dsfromkey`  
-D. `delv`  
+A. `rndc`
+
+B. `dnssec-keygen`
+
+C. `dnssec-dsfromkey`
+
+D. `delv`
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -2089,10 +2107,13 @@ D. `delv`
 
 Which modern BIND directive defines a DNSSEC key and signing policy?
 
-A. `auto-dnssec`  
-B. `dnssec-policy`  
-C. `dnssec-validation`  
-D. `allow-transfer`  
+A. `auto-dnssec`
+
+B. `dnssec-policy`
+
+C. `dnssec-validation`
+
+D. `allow-transfer`
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -2103,10 +2124,13 @@ D. `allow-transfer`
 
 What is the main purpose of a CAA record?
 
-A. To associate an SMTP service with a certificate.  
-B. To restrict which certificate authorities may issue certificates for a domain.  
-C. To authenticate DNS zone transfers.  
-D. To publish a DNSSEC public key.  
+A. To associate an SMTP service with a certificate.
+
+B. To restrict which certificate authorities may issue certificates for a domain.
+
+C. To authenticate DNS zone transfers.
+
+D. To publish a DNSSEC public key.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -2117,10 +2141,13 @@ D. To publish a DNSSEC public key.
 
 Which record is used by DANE to publish certificate association information?
 
-A. CAA  
-B. DS  
-C. TLSA  
-D. TSIG  
+A. CAA
+
+B. DS
+
+C. TLSA
+
+D. TSIG
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -2131,10 +2158,13 @@ D. TSIG
 
 Which statement correctly distinguishes TSIG from DNSSEC?
 
-A. TSIG uses public keys to sign every DNS RRset.  
-B. DNSSEC uses shared secrets for zone transfers.  
-C. TSIG uses shared-secret message authentication, while DNSSEC uses public-key signatures to authenticate DNS data.  
-D. TSIG encrypts DNS traffic, while DNSSEC does not.  
+A. TSIG uses public keys to sign every DNS RRset.
+
+B. DNSSEC uses shared secrets for zone transfers.
+
+C. TSIG uses shared-secret message authentication, while DNSSEC uses public-key signatures to authenticate DNS data.
+
+D. TSIG encrypts DNS traffic, while DNSSEC does not.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -2143,7 +2173,9 @@ D. TSIG encrypts DNS traffic, while DNSSEC does not.
 
 ---
 
-> Fill-in-the-Blank Questions
+---
+
+### Fill-in-the-Blank Questions
 
 ### Question 11
 Which BIND utility command is used to cryptographically sign a zone file with active KSK and ZSK keys?
@@ -2164,7 +2196,6 @@ In an `NSEC3` or `NSEC3PARAM` resource record, which single character indicates 
     **Answer:** `-` (hyphen)
 
 ---
-
 ## 19. Authoritative references
 
 1. **LPI — Official LPIC-3 Security 303-300 objectives, version 3.0:** [Official exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/)

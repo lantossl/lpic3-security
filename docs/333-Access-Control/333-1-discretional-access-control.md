@@ -1635,9 +1635,9 @@ Inspect process state and mount configuration rather than assuming `chmod u+s` a
 
 ---
 
-## 15\. Exam-style questions
+## 15. Exam-style questions
 
-Try to answer each question before opening the explanation.
+Try to answer before looking at the explanation.
 
 ### Question 1
 
@@ -1663,9 +1663,10 @@ C. `r--`
 
 D. `---`
 
-**Answer: C — r--**
+??? success "Reveal Answer"
+    **Answer: C — r--**
 
-The ACL mask limits Alice's named-user entry. The effective permissions are the intersection of `rwx` and `r--`\.
+    The ACL mask limits Alice's named-user entry. The effective permissions are the intersection of `rwx` and `r--`\.
 
 ### Question 2
 
@@ -1679,9 +1680,10 @@ C. Sticky bit
 
 D. Immutable attribute
 
-**Answer: B — SetGID**
+??? success "Reveal Answer"
+    **Answer: B — SetGID**
 
-SetGID on a directory causes new entries to inherit the directory's group ownership, subject to filesystem semantics.
+    SetGID on a directory causes new entries to inherit the directory's group ownership, subject to filesystem semantics.
 
 ### Question 3
 
@@ -1695,9 +1697,10 @@ C. `getfacl -b file`
 
 D. `chmod -A file`
 
-**Answer: B — setfacl -b**
+??? success "Reveal Answer"
+    **Answer: B — setfacl -b**
 
-The `-b` option removes extended ACL entries, retaining the base owner, group and other entries.
+    The `-b` option removes extended ACL entries, retaining the base owner, group and other entries.
 
 ### Question 4
 
@@ -1711,9 +1714,10 @@ C. Effective ACL
 
 D. System ACL
 
-**Answer: B — Default ACL**
+??? success "Reveal Answer"
+    **Answer: B — Default ACL**
 
-A default ACL is associated with a directory and influences ACLs on newly created child objects.
+    A default ACL is associated with a directory and influences ACLs on newly created child objects.
 
 ### Question 5
 
@@ -1727,9 +1731,10 @@ C. `security.`
 
 D. `system.`
 
-**Answer: C — security.**
+??? success "Reveal Answer"
+    **Answer: C — security.**
 
-SELinux file labels are commonly represented using the `security.selinux` extended attribute.
+    SELinux file labels are commonly represented using the `security.selinux` extended attribute.
 
 ### Question 6
 
@@ -1743,9 +1748,10 @@ C. Force all new files to inherit root ownership.
 
 D. Prevent file execution.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-The sticky bit restricts deletion and renaming in shared writable directories.
+    The sticky bit restricts deletion and renaming in shared writable directories.
 
 ### Question 7
 
@@ -1759,9 +1765,10 @@ C. `chown alice:r report.txt`
 
 D. `getfacl -m alice:r report.txt`
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-`setfacl -m` modifies an ACL entry. The `u:` prefix identifies a user ACL entry.
+    `setfacl -m` modifies an ACL entry. The `u:` prefix identifies a user ACL entry.
 
 ### Question 8
 
@@ -1783,9 +1790,10 @@ C. The file became immutable.
 
 D. The SetGID bit was removed.
 
-**Answer: B**
+??? success "Reveal Answer"
+    **Answer: B**
 
-The group permission bits correspond to the ACL mask when an extended ACL exists. Changing group permissions with `chmod` can therefore change the effective permissions of named users and groups.
+    The group permission bits correspond to the ACL mask when an extended ACL exists. Changing group permissions with `chmod` can therefore change the effective permissions of named users and groups.
 
 ### Question 9
 
@@ -1799,9 +1807,10 @@ C. `setfacl -l`
 
 D. `getfattr -l`
 
-**Answer: A — namei -l**
+??? success "Reveal Answer"
+    **Answer: A — namei -l**
 
-`namei -l` helps identify missing search permissions on ancestor directories.
+    `namei -l` helps identify missing search permissions on ancestor directories.
 
 ### Question 10
 
@@ -1815,11 +1824,12 @@ C. `-aAX`
 
 D. `-rH`
 
-**Answer: C — -aAX**
+??? success "Reveal Answer"
+    **Answer: C — -aAX**
 
-`-A` preserves ACLs and `-X` preserves extended attributes. `-a` provides archive-mode behaviour, including recursive copying and preservation of common metadata.
+    `-A` preserves ACLs and `-X` preserves extended attributes. `-a` provides archive-mode behaviour, including recursive copying and preservation of common metadata.
 
----
+    ---
 
 ## 16\. Authoritative references
 

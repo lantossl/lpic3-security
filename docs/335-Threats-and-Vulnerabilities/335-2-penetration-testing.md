@@ -2114,11 +2114,9 @@ Remember that this rebuilds the local script database, not the Nmap installation
 
 ---
 
-## 16\. Exam-style questions
+## 16. Exam-style questions
 
-These questions are original practice questions, not official LPI examination questions.
-
-**Knowledge check** (/10 answered)
+Try to answer before looking at the explanation.
 
 ---
 

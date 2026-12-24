@@ -1503,16 +1503,19 @@ If Apache terminates TLS before forwarding to an application server, ensure that
 
 ## 13. Exam-style questions
 
-Try to answer these before reading the explanations.
+Try to answer before looking at the explanation.
 
 ### Question 1
 
 What is the main purpose of SNI?
 
-A. To encrypt the HTTP Host header.  
-B. To allow a client to indicate the intended hostname during the TLS handshake.  
-C. To validate the server's certificate chain.  
-D. To provide client certificate authentication.  
+A. To encrypt the HTTP Host header.
+
+B. To allow a client to indicate the intended hostname during the TLS handshake.
+
+C. To validate the server's certificate chain.
+
+D. To provide client certificate authentication.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1523,10 +1526,13 @@ D. To provide client certificate authentication.
 
 Which Apache directive requires clients to present a valid certificate?
 
-A. `SSLVerifyClient optional`  
-B. `SSLVerifyClient none`  
-C. `SSLVerifyClient require`  
-D. `SSLVerifyClient optional_no_ca`  
+A. `SSLVerifyClient optional`
+
+B. `SSLVerifyClient none`
+
+C. `SSLVerifyClient require`
+
+D. `SSLVerifyClient optional_no_ca`
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1537,10 +1543,13 @@ D. `SSLVerifyClient optional_no_ca`
 
 Which Apache directive identifies the CA certificates used to validate client certificates?
 
-A. `SSLCertificateFile`  
-B. `SSLCACertificateFile`  
-C. `SSLCertificateKeyFile`  
-D. `SSLStaplingCache`  
+A. `SSLCertificateFile`
+
+B. `SSLCACertificateFile`
+
+C. `SSLCertificateKeyFile`
+
+D. `SSLStaplingCache`
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1551,10 +1560,13 @@ D. `SSLStaplingCache`
 
 Which statement about HSTS is correct?
 
-A. It is negotiated during the TLS handshake.  
-B. It is an HTTP response header that instructs browsers to use HTTPS.  
-C. It replaces the need for a valid server certificate.  
-D. It automatically enables OCSP stapling.  
+A. It is negotiated during the TLS handshake.
+
+B. It is an HTTP response header that instructs browsers to use HTTPS.
+
+C. It replaces the need for a valid server certificate.
+
+D. It automatically enables OCSP stapling.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1565,10 +1577,13 @@ D. It automatically enables OCSP stapling.
 
 What is the main security benefit of ephemeral Diffie–Hellman key exchange?
 
-A. It eliminates the need for server certificates.  
-B. It provides forward secrecy.  
-C. It encrypts the certificate itself.  
-D. It automatically enables client authentication.  
+A. It eliminates the need for server certificates.
+
+B. It provides forward secrecy.
+
+C. It encrypts the certificate itself.
+
+D. It automatically enables client authentication.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1579,10 +1594,13 @@ D. It automatically enables client authentication.
 
 Which directive is required in addition to `SSLUseStapling On` to configure the OCSP stapling cache?
 
-A. `SSLSessionCacheTimeout`  
-B. `SSLStaplingCache`  
-C. `SSLCertificateChainFile`  
-D. `SSLVerifyDepth`  
+A. `SSLSessionCacheTimeout`
+
+B. `SSLStaplingCache`
+
+C. `SSLCertificateChainFile`
+
+D. `SSLVerifyDepth`
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1593,10 +1611,13 @@ D. `SSLVerifyDepth`
 
 Which OpenSSL command is most appropriate for testing the certificate presented by a TLS server?
 
-A. `openssl ca`  
-B. `openssl req`  
-C. `openssl s_client`  
-D. `openssl genpkey`  
+A. `openssl ca`
+
+B. `openssl req`
+
+C. `openssl s_client`
+
+D. `openssl genpkey`
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1607,10 +1628,13 @@ D. `openssl genpkey`
 
 What is the purpose of the `-servername` option in `openssl s_client`?
 
-A. It sets the destination IP address.  
-B. It sends the SNI hostname.  
-C. It selects the client certificate.  
-D. It disables hostname verification.  
+A. It sets the destination IP address.
+
+B. It sends the SNI hostname.
+
+C. It selects the client certificate.
+
+D. It disables hostname verification.
 
 ??? success "Reveal Answer"
     **Answer: B**
@@ -1621,10 +1645,13 @@ D. It disables hostname verification.
 
 Which statement about TLS 1.3 cipher suites is correct?
 
-A. They encode RSA versus ECDSA authentication in the suite name.  
-B. They specify only the certificate authority.  
-C. They specify the AEAD algorithm and hash, while authentication and key exchange are negotiated separately.  
-D. They are identical in structure to TLS 1.2 cipher suites.  
+A. They encode RSA versus ECDSA authentication in the suite name.
+
+B. They specify only the certificate authority.
+
+C. They specify the AEAD algorithm and hash, while authentication and key exchange are negotiated separately.
+
+D. They are identical in structure to TLS 1.2 cipher suites.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1635,10 +1662,13 @@ D. They are identical in structure to TLS 1.2 cipher suites.
 
 Apache requires client certificates and validates them successfully. Does this automatically mean the client is authorised to administer the application?
 
-A. Yes, because certificate validation implies administrator privileges.  
-B. Yes, if the certificate contains a Common Name.  
-C. No, the application must still perform authorisation.  
-D. No, client certificates cannot be used for application identity.  
+A. Yes, because certificate validation implies administrator privileges.
+
+B. Yes, if the certificate contains a Common Name.
+
+C. No, the application must still perform authorisation.
+
+D. No, client certificates cannot be used for application identity.
 
 ??? success "Reveal Answer"
     **Answer: C**
@@ -1668,7 +1698,6 @@ When using `openssl s_client` to test a virtual host on a server hosting multipl
     **Answer:** `-servername`
 
 ---
-
 ## 14. Authoritative references
 
 1. **LPI — Official LPIC-3 Security 303-300 v3.0 objectives:** [Exam objectives](https://www.lpi.org/our-certifications/exam-303-objectives/)
