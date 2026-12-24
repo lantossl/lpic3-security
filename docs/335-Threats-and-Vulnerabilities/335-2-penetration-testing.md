@@ -2118,6 +2118,91 @@ Remember that this rebuilds the local script database, not the Nmap installation
 
 Try to answer before looking at the explanation.
 
+### Question 1
+
+Which Nmap option performs a TCP SYN scan?
+
+A. `-sT`
+
+B. `-sU`
+
+C. `-sS`
+
+D. `-sV`
+
+??? success "Reveal Answer"
+    **Answer: C — `-sS`.**
+
+    The `-sS` option performs a TCP SYN scan, often called a half-open scan. Nmap sends SYN packets and analyzes the responses without completing the normal TCP three-way handshake. Root or equivalent privileges are generally required for this scan type.
+
+### Question 2
+
+During an Nmap UDP scan, a port is reported as open|filtered. What does this state indicate?
+
+A. The port is definitely open and accepting UDP traffic.
+
+B. The port is definitely closed.
+
+C. Nmap cannot determine whether the port is open or filtered because it received no response that resolves the ambiguity.
+
+D. The target host is not reachable.
+
+??? success "Reveal Answer"
+    **Answer: C — Nmap cannot distinguish between open and filtered.**
+
+    UDP services frequently do not respond to unexpected or empty UDP probes. Firewalls may also silently discard packets. As a result, Nmap may be unable to determine whether the port is open or whether a filtering device is blocking the probe.
+
+### Question 3
+
+Which Nmap option enables service and version detection on discovered ports?
+
+A. `-O`
+
+B. `-sV`
+
+C. `-Pn`
+
+D. `-n`
+
+??? success "Reveal Answer"
+    **Answer: B — `-sV`.**
+
+    The `-sV` option probes discovered open ports to identify the services and, where possible, their versions. By comparison, `-O` attempts operating-system detection, `-Pn` skips host discovery, and `-n` disables DNS resolution.
+
+### Question 4
+
+Which type of Metasploit module is primarily intended to run additional actions on a system after access has already been obtained?
+
+A. Auxiliary module.
+
+B. Encoder module.
+
+C. Post module.
+
+D. NOP module.
+
+??? success "Reveal Answer"
+    **Answer: C — Post module.**
+
+    Metasploit Post modules perform post-exploitation activities on an already compromised system. Examples include gathering system information, inspecting user accounts and collecting additional information about the target environment.
+
+### Question 5
+
+What is an important security consideration when using Nmap's NSE vulnerability detection scripts?
+
+A. All NSE scripts are passive and cannot affect the target system.
+
+B. NSE scripts only identify operating-system versions.
+
+C. Some scripts can be intrusive and may affect the target, so their behavior and potential impact should be reviewed before execution.
+
+D. NSE scripts can only be executed against localhost.
+
+??? success "Reveal Answer"
+    **Answer: C — Some scripts can be intrusive.**
+
+    The Nmap Scripting Engine (NSE) supports a wide range of scripts, including discovery, enumeration and vulnerability detection. Scripts in the `vuln` category can perform intrusive checks. Always review individual scripts and obtain authorization before testing systems.
+
 ---
 
 ## 17\. Authoritative references and further reading

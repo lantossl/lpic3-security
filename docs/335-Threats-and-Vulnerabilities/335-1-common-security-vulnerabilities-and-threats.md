@@ -1873,6 +1873,91 @@ A sudden CPU increase is not sufficient evidence of malware. Establish a baselin
 
 Try to answer before looking at the explanation.
 
+### Question 1
+
+Which of the following best describes the primary purpose of a rootkit?
+
+A. To encrypt files and demand payment for their recovery.
+
+B. To conceal malicious activity and maintain privileged access to a compromised system.
+
+C. To capture network traffic for later analysis.
+
+D. To identify and patch vulnerable software automatically.
+
+??? success "Reveal Answer"
+    **Answer: B — To conceal malicious activity and maintain privileged access.**
+
+    A rootkit is designed to hide its presence and often provides persistent privileged access. It may conceal processes, files, network connections, or modifications to system components.
+
+### Question 2
+
+An attacker sends forged ARP replies on a local network, associating the attacker's MAC address with the IP address of the default gateway. What type of attack is this?
+
+A. DNS cache poisoning.
+
+B. ARP spoofing.
+
+C. IP fragmentation attack.
+
+D. TCP session hijacking.
+
+??? success "Reveal Answer"
+    **Answer: B — ARP spoofing.**
+
+    ARP spoofing (also called ARP poisoning) manipulates the mapping between IP addresses and MAC addresses. It can allow an attacker to intercept or modify traffic between network hosts, commonly as part of a man-in-the-middle attack.
+
+### Question 3
+
+Which of the following are examples of application-layer vulnerabilities or attacks? (Choose THREE.)
+
+A. SQL injection.
+
+B. Cross-site scripting (XSS).
+
+C. Cross-site request forgery (CSRF).
+
+D. ARP spoofing.
+
+??? success "Reveal Answer"
+    **Answer: A, B and C.**
+
+    SQL injection exploits insufficiently protected database queries. XSS injects malicious scripts into web content viewed by other users. CSRF tricks an authenticated user's browser into performing an unwanted action. ARP spoofing operates at the local network layer rather than being an application-layer vulnerability.
+
+### Question 4
+
+True or False: Using a unique cryptographic salt for each password significantly reduces the effectiveness of precomputed rainbow tables.
+
+A. True.
+
+B. False.
+
+C. Only when passwords contain special characters.
+
+D. Only when the password hash is generated with MD5.
+
+??? success "Reveal Answer"
+    **Answer: A — True.**
+
+    A unique salt changes the input used to calculate each password hash. Consequently, an attacker cannot efficiently reuse a single precomputed rainbow table against many differently salted password hashes. Strong, slow password-hashing algorithms such as Argon2id, bcrypt or scrypt provide additional protection.
+
+### Question 5
+
+What is the primary purpose of deploying a honeypot?
+
+A. To provide a highly available replacement for production services.
+
+B. To detect, observe and study unauthorized activity by presenting an attractive decoy system or service.
+
+C. To automatically block all incoming network connections.
+
+D. To distribute encryption keys securely between network hosts.
+
+??? success "Reveal Answer"
+    **Answer: B — To detect, observe and study unauthorized activity.**
+
+    A honeypot is a decoy system or service intended to attract attackers. Its activity can provide information about attack techniques, tools and behavior. It is not a substitute for production infrastructure or a general-purpose security control.
+
 ---
 
 ## 19\. Authoritative references
